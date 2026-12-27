@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>INS Owner Dashboard</title>
+<title>INS Digital Network</title>
 <style>
 body{font-family:Arial;background:#eee;text-align:center;padding:12px}
 .box{background:#fff;border-radius:15px;padding:18px;max-width:550px;margin:12px auto}
@@ -9,67 +9,40 @@ h1,h2{color:#1a237e}
 input,select,button{width:94%;padding:12px;margin:6px;font-size:16px;box-sizing:border-box}
 button{background:#1a237e;color:#fff;border:0;border-radius:8px}
 .green{background:#128c4a}.red{background:#c62828}.grey{background:#555}
-.cust{border:1px solid #ccc;border-radius:10px;padding:12px;margin:8px;text-align:left;line-height:1.6}
-.cust button{width:31%;padding:9px;font-size:14px}
-#dash{display:none}#msg{color:red}
+.card{border:1px solid #ccc;border-radius:10px;padding:12px;margin:8px;text-align:left;line-height:1.7}
+.card button{width:47%;padding:10px}
+#dash,#apply{display:none}#msg,#amsg{color:red}
 </style></head><body>
+
+<div class="box" id="apply">
+<h1>INS Digital Network</h1><p>New Account Form</p>
+<input id="aname" placeholder="Full Name">
+<input id="aphone" placeholder="Mobile Number">
+<input id="aaddr" placeholder="Address">
+<input id="aemail" type="email" placeholder="Email">
+<button onclick="sendReq()">Submit Request</button>
+<p id="amsg"></p>
+</div>
+
 <div class="box" id="box">
 <h1>INS Digital Network</h1><p>Owner Login</p>
 <input id="email" type="email" placeholder="Email">
 <input id="pass" type="password" placeholder="Password">
 <button onclick="login()">Login</button><p id="msg"></p>
 </div>
+
 <div id="dash">
 <div class="box"><h2>Owner Dashboard</h2>
 <p id="wel"></p><h3 id="stats"></h3>
 <button class="grey" onclick="firebase.auth().signOut()">Logout</button></div>
-<div class="box"><h2 id="formTitle">Add Customer</h2>
-<input id="cname" placeholder="Customer Name">
-<input id="cphone" placeholder="Mobile Number">
-<input id="cpkg" placeholder="Package">
-<input id="camt" type="number" placeholder="Amount">
-<select id="cpaid"><option value="Paid">Paid</option><option value="Pending">Pending</option></select>
-<label>Expiry Date</label>
-<input id="cexp" type="date">
-<button onclick="saveCust()" id="saveBtn">Save Customer</button>
-<button class="grey" onclick="clearForm()">Clear</button></div>
-<div class="box"><h2>Customer List</h2>
-<input id="search" placeholder="Search name or number" oninput="show()">
-<div id="list"></div></div>
-</div>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script>
-firebase.initializeApp({apiKey:"AIzaSyDt_jU5Q9ygBdIYyD371E0-UlpCmWlkNI8",authDomain:"ins-digital-network.firebaseapp.com",projectId:"ins-digital-network",storageBucket:"ins-digital-network.firebasestorage.app",messagingSenderId:"653022256355",appId:"1:653022256355:web:38ea8b5dd65014c19eb9d6"});
-var owner="insdigitalnetwork@gmail.com",editIndex=-1;
-function login(){msg.innerText="Please wait...";firebase.auth().signInWithEmailAndPassword(email.value,pass.value).catch(e=>msg.innerText="Wrong email or password")}
-firebase.auth().onAuthStateChanged(u=>{
-if(u&&u.email!=owner){firebase.auth().signOut();msg.innerText="Only owner allowed";return}
-box.style.display=u?"none":"block";dash.style.display=u?"block":"none";
-if(u){wel.innerText="Welcome: "+u.email;show()}
-});
-function get(){return JSON.parse(localStorage.getItem("cust")||"[]")}
-function set(a){localStorage.setItem("cust",JSON.stringify(a))}
-function saveCust(){
-if(!cname.value||!cphone.value){alert("Name and mobile likhen");return}
-var a=get(),c={n:cname.value,p:cphone.value,k:cpkg.value,m:Number(camt.value||0),s:cpaid.value,x:cexp.value};
-if(editIndex>=0)a[editIndex]=c;else a.push(c);
-set(a);clearForm();show();
-}
-function clearForm(){cname.value=cphone.value=cpkg.value=camt.value=cexp.value="";cpaid.value="Paid";editIndex=-1;formTitle.innerText="Add Customer";saveBtn.innerText="Save Customer"}
-function editCust(i){var c=get()[i];cname.value=c.n;cphone.value=c.p;cpkg.value=c.k;camt.value=c.m;cpaid.value=c.s;cexp.value=c.x;editIndex=i;formTitle.innerText="Edit Customer";saveBtn.innerText="Update Customer";window.scrollTo(0,300)}
-function delCust(i){if(confirm("Delete this customer?")){var a=get();a.splice(i,1);set(a);show()}}
-function wa(i){var c=get()[i],num=c.p.replace(/\D/g,"");if(num.startsWith("0"))num="92"+num.slice(1);var t=encodeURIComponent("Assalam o Alaikum "+c.n+", INS Digital Network ki taraf se yaad dehani hai. Package: "+c.k+", Amount: Rs "+c.m+", Status: "+c.s+", Expiry: "+c.x);window.open("https://wa.me/"+num+"?text="+t)}
-function show(){
-var a=get(),q=search.value.toLowerCase();
-var paid=a.filter(c=>c.s=="Paid").reduce((t,c)=>t+Number(c.m||0),0);
-var pend=a.filter(c=>c.s=="Pending").reduce((t,c)=>t+Number(c.m||0),0);
-stats.innerHTML="Total Customers: "+a.length+"<br>Received: Rs "+paid+"<br>Pending: Rs "+pend;
-var html="";
-a.forEach((c,i)=>{
-if(c.n.toLowerCase().includes(q)||c.p.includes(q)){
-html+="<div class='cust'><b>"+c.n+"</b><br>"+c.p+"<br>Package: "+c.k+"<br>Amount: Rs "+c.m+" ("+c.s+")<br>Expiry: "+(c.x||"-")+"<br><button onclick='editCust("+i+")'>Edit</button><button class='red' onclick='delCust("+i+")'>Delete</button><button class='green' onclick='wa("+i+")'>WhatsApp</button></div>";
-}});
-list.innerHTML=html||"No customer found";
-}
-</script></body></html>
+
+<div class="box"><h2>New Requests</h2><div id="reqs"></div></div>
+
+<div class="box"><h2>Monthly Payment</h2>
+<select id="pcust"></select>
+<input id="pmonth" type="month">
+<input id="pamt" type="number" placeholder="Amount">
+<select id="pstatus"><option>Paid</option><option>Pending</option></select>
+<button onclick="savePay()">Save Payment</button></div>
+
+<div class="box"><h2>Accounts</h2><div id="custs"></div></div>
