@@ -49,7 +49,11 @@ label{font-size:14px;color:#333}
 </div>
 
 <div id="step3" class="hidden">
-<p>A verification link has been sent to your email. Please click it, then fill this form.</p>
+<p>Complete your profile</p>
+<input id="fName" placeholder="First Name">
+<input id="lName" placeholder="Last Name">
+<label>Date of Birth</label>
+<input id="dob2" type="date">
 <input id="whatsapp" placeholder="WhatsApp Number">
 <input id="city" placeholder="City">
 <input id="country" placeholder="Country">
@@ -85,20 +89,22 @@ label{font-size:14px;color:#333}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 <script>
 const firebaseConfig={apiKey:"AIzaSyDt_jU5Q9ygBdIYyD371E0-UlpCmWlkNI8",authDomain:"ins-digital-network.firebaseapp.com",projectId:"ins-digital-network",storageBucket:"ins-digital-network.firebasestorage.app",messagingSenderId:"653022256355",appId:"1:653022256355:web:38ea8b5dd65014c19eb9d6"};
 firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(),db=firebase.firestore(),st=firebase.storage();
+const auth=firebase.auth(),db=firebase.firestore();
 const $=id=>document.getElementById(id);
 function show(a,b){$(a).classList.add('hidden');$(b).classList.remove('hidden')}
 function hideAll(){['step1','loginBox','step2','step3','done'].forEach(x=>$(x).classList.add('hidden'))}
 auth.onAuthStateChanged(async u=>{
  if(!u)return;
+ $('fName').value=localStorage.getItem('fn')||'';
+ $('lName').value=localStorage.getItem('ln')||'';
+ $('dob2').value=localStorage.getItem('dob')||'';
  try{
   const d=await db.collection('users').doc(u.uid).get();
   hideAll();$(d.exists?'done':'step3').classList.remove('hidden');
- }catch(e){}
+ }catch(e){hideAll();$('step3').classList.remove('hidden')}
 });
 function next1(){
  if(!$('firstName').value||!$('lastName').value||!$('dob').value){$('msg').textContent='Enter name and date of birth';return}
@@ -126,23 +132,32 @@ function idChange(){
  $('cnicBox').classList.toggle('hidden',!c);
  $('bformBox').classList.toggle('hidden',c);
 }
-async function up(file,name){
- if(!file)return '';
- const ref=st.ref('qaris/'+auth.currentUser.uid+'/'+name);
- await ref.put(file);return await ref.getDownloadURL();
+function img(file){
+ return new Promise(res=>{
+  if(!file)return res('');
+  const i=new Image();
+  i.onload=()=>{
+   const s=Math.min(1,700/i.width);
+   const c=document.createElement('canvas');
+   c.width=i.width*s;c.height=i.height*s;
+   c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+   res(c.toDataURL('image/jpeg',0.65));
+  };
+  i.src=URL.createObjectURL(file);
+ });
 }
 async function submitForm(){
  try{
   $('msg').textContent='Submitting, please wait...';
   const edu=[...document.querySelectorAll('.edu:checked')].map(x=>x.value);
   const data={
-   firstName:localStorage.getItem('fn')||'',lastName:localStorage.getItem('ln')||'',dob:localStorage.getItem('dob')||'',
+   firstName:$('fName').value,lastName:$('lName').value,dob:$('dob2').value,
    email:auth.currentUser.email,whatsapp:$('whatsapp').value,city:$('city').value,
    country:$('country').value,education:edu,idType:$('idType').value,
-   photo:await up($('photo').files[0],'photo'),
-   idFront:await up($('idFront').files[0],'idFront'),
-   idBack:await up($('idBack').files[0],'idBack'),
-   bform:await up($('bform').files[0],'bform'),
+   photo:await img($('photo').files[0]),
+   idFront:await img($('idFront').files[0]),
+   idBack:await img($('idBack').files[0]),
+   bform:await img($('bform').files[0]),
    role:'qari',status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()
   };
   await db.collection('users').doc(auth.currentUser.uid).set(data);
