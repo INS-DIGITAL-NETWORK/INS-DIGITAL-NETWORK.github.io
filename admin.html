@@ -1,67 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>INS Digital Network - Owner Login</title>
+<html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owner Dashboard</title>
 <style>
-body{font-family:Arial;background:#f2f2f2;margin:0;padding:20px;text-align:center}
-.box{background:white;max-width:400px;margin:40px auto;padding:25px;border-radius:12px;box-shadow:0 0 10px rgba(0,0,0,.15)}
-h1{color:#1a237e;font-size:24px}
-input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:16px}
-button{width:100%;padding:12px;margin-top:8px;background:#1a237e;color:white;border:none;border-radius:8px;font-size:18px}
-#dashboard{display:none}
-#msg{color:red}
-</style>
-</head>
-<body>
-<div class="box" id="loginBox">
-<h1>INS Digital Network</h1>
-<p>Owner Login</p>
-<input type="email" id="email" placeholder="Email">
-<input type="password" id="password" placeholder="Password">
-<button onclick="login()">Login</button>
-<p id="msg"></p>
+body{font-family:Arial;background:#eee;text-align:center;padding:15px}
+.box{background:#fff;border-radius:15px;padding:20px;max-width:500px;margin:15px auto}
+h1,h2{color:#1a237e}
+input,button{width:92%;padding:12px;margin:6px;font-size:16px;box-sizing:border-box}
+button{background:#1a237e;color:#fff;border:0;border-radius:8px}
+.cust{border:1px solid #ccc;border-radius:10px;padding:10px;margin:8px;text-align:left}
+#dash{display:none}#msg{color:red}
+</style></head><body>
+<div class="box" id="box">
+<h1>INS Digital Network</h1><p>Owner Login</p>
+<input id="email" type="email" placeholder="Email">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Login</button><p id="msg"></p>
 </div>
-<div class="box" id="dashboard">
-<h1>Owner Dashboard</h1>
-<p id="welcome"></p>
-<button onclick="logout()">Logout</button>
+<div id="dash">
+<div class="box"><h2>Owner Dashboard</h2>
+<p id="wel"></p><h3 id="total"></h3>
+<button onclick="firebase.auth().signOut()">Logout</button></div>
+<div class="box"><h2>Add Customer</h2>
+<input id="cname" placeholder="Customer Name">
+<input id="cphone" placeholder="Mobile Number">
+<input id="cpkg" placeholder="Package">
+<input id="camt" type="number" placeholder="Amount">
+<button onclick="addCust()">Save Customer</button></div>
+<div class="box"><h2>Customer List</h2><div id="list"></div></div>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyDt_jU5Q9ygBdIYyD371E0-UlpCmWlkNI8",
-  authDomain: "ins-digital-network.firebaseapp.com",
-  projectId: "ins-digital-network",
-  storageBucket: "ins-digital-network.firebasestorage.app",
-  messagingSenderId: "653022256355",
-  appId: "1:653022256355:web:38ea8b5dd65014c19eb9d6"
-};
-firebase.initializeApp(firebaseConfig);
-function login(){
-  var email=document.getElementById("email").value;
-  var password=document.getElementById("password").value;
-  document.getElementById("msg").innerText="Please wait...";
-  firebase.auth().signInWithEmailAndPassword(email,password)
-  .catch(function(error){
-    document.getElementById("msg").innerText="Wrong email or password";
-  });
-}
-function logout(){
-  firebase.auth().signOut();
-}
-firebase.auth().onAuthStateChanged(function(user){
-  if(user){
-    document.getElementById("loginBox").style.display="none";
-    document.getElementById("dashboard").style.display="block";
-    document.getElementById("welcome").innerText="Welcome: "+user.email;
-  }else{
-    document.getElementById("loginBox").style.display="block";
-    document.getElementById("dashboard").style.display="none";
-  }
+firebase.initializeApp({apiKey:"AIzaSyDt_jU5Q9ygBdIYyD371E0-UlpCmWlkNI8",authDomain:"ins-digital-network.firebaseapp.com",projectId:"ins-digital-network",storageBucket:"ins-digital-network.firebasestorage.app",messagingSenderId:"653022256355",appId:"1:653022256355:web:38ea8b5dd65014c19eb9d6"});
+var owner="insdigitalnetwork@gmail.com";
+function login(){msg.innerText="Please wait...";firebase.auth().signInWithEmailAndPassword(email.value,pass.value).catch(e=>msg.innerText="Wrong email or password")}
+firebase.auth().onAuthStateChanged(u=>{
+if(u&&u.email!=owner){firebase.auth().signOut();msg.innerText="Only owner allowed";return}
+box.style.display=u?"none":"block";dash.style.display=u?"block":"none";
+if(u){wel.innerText="Welcome: "+u.email;show()}
 });
-</script>
-</body>
-</html>
+function get(){return JSON.parse(localStorage.getItem("cust")||"[]")}
+function addCust(){
+if(!cname.value||!cphone.value){alert("Name and mobile likhen");return}
+var a=get();a.push({n:cname.value,p:cphone.value,k:cpkg.value,m:camt.value});
+localStorage.setItem("cust",JSON.stringify(a));
+cname.value=cphone.value=cpkg.value=camt.value="";show();
+}
+function del(i){var a=get();a.splice(i,1);localStorage.setItem("cust",JSON.stringify(a));show()}
+function show(){
+var a=get();total.innerText="Total Customers: "+a.length;
+list.innerHTML=a.length?a.map((c,i)=>"<div class='cust'><b>"+c.n+"</b><br>"+c.p+"<br>"+c.k+" - Rs "+c.m+"<button onclick='del("+i+")'>Delete</button></div>").join(""):"No customer yet";
+}
+</script></body></html>
