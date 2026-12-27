@@ -7,66 +7,95 @@
 body{font-family:Arial;background:#eeeeee;text-align:center;padding:12px}
 .box{background:#ffffff;border-radius:15px;padding:18px;max-width:550px;margin:12px auto}
 h1,h2{color:#1a237e}
-input,select,button{width:94%;padding:12px;margin:6px;font-size:16px;box-sizing:border-box}
+input,select,button,textarea{width:94%;padding:12px;margin:6px;font-size:16px;box-sizing:border-box}
 button{background:#1a237e;color:#ffffff;border:0;border-radius:8px}
-.green{background:#128c4a}
-.red{background:#c62828}
-.grey{background:#555555}
-.card{border:1px solid #cccccc;border-radius:10px;padding:12px;margin:8px;text-align:left;line-height:1.7}
+.green{background:#128c4a}.red{background:#c62828}.grey{background:#555555}
+.big{padding:20px;font-size:20px;font-weight:bold}
+.card{border:1px solid #cccccc;border-radius:10px;padding:12px;margin:8px;text-align:left;line-height:1.7;word-break:break-word}
 .card button{width:47%;padding:10px}
-#dashBox{display:none}
-#applyBox{display:none}
-#msg{color:red}
-#amsg{color:red}
+.card img{width:100%;border-radius:8px;margin:6px 0}
+label{display:block;text-align:left;margin:8px 3% 0;font-weight:bold}
+#dashBox{display:none}#applyBox{display:none}
+#msg{color:red}#amsg{color:red}
+.chat{text-align:left;max-height:350px;overflow:auto}
+.mine{background:#dcf8c6;border-radius:10px;padding:8px;margin:6px 0 6px 40px}
+.their{background:#f1f1f1;border-radius:10px;padding:8px;margin:6px 40px 6px 0}
 </style>
 </head>
 <body>
 
 <div class="box" id="applyBox">
-<h1>INS Digital Network</h1>
-<p>New Account Form</p>
+<h1>INS Digital Network</h1><p>New Account Form</p>
 <input id="aname" placeholder="Full Name">
 <input id="aphone" placeholder="Mobile Number">
 <input id="aaddr" placeholder="Address">
 <input id="aemail" type="email" placeholder="Email">
-<button onclick="sendReq()">Submit Request</button>
-<p id="amsg"></p>
+<button onclick="sendReq()">Submit Request</button><p id="amsg"></p>
 </div>
 
 <div class="box" id="loginBox">
-<h1>INS Digital Network</h1>
-<p>Owner Login</p>
+<h1>INS Digital Network</h1><p>Owner Login</p>
 <input id="email" type="email" placeholder="Email">
 <input id="pass" type="password" placeholder="Password">
-<button onclick="login()">Login</button>
-<p id="msg"></p>
+<button onclick="login()">Login</button><p id="msg"></p>
 </div>
 
 <div id="dashBox">
 <div class="box">
-<h2>Owner Dashboard</h2>
-<p id="wel"></p>
-<h3 id="stats"></h3>
+<h2>Owner Dashboard</h2><p id="wel"></p><h3 id="stats"></h3>
+<button class="big" onclick="showBox('helpBox')">Helpline Chat</button>
 <button class="grey" onclick="logout()">Logout</button>
 </div>
-<div class="box">
-<h2>New Requests</h2>
-<div id="reqs"></div>
+
+<div class="box" id="helpBox" style="display:none">
+<h2>Helpline Chat</h2><div id="chats"></div>
+<div id="chatOpen"></div>
 </div>
+
+<div class="box">
+<h2>New Requests</h2><div id="reqs"></div>
+<h2>Qari Requests</h2><div id="qreqs"></div>
+<h2>Student Requests</h2><div id="sreqs"></div>
+</div>
+
 <div class="box">
 <h2>Monthly Payment</h2>
+<label>Qari ID</label><select id="pqari"></select>
+<label>Set Month</label><input id="pqmonth" type="month">
+<label>Student No.</label><input id="pqstudent" type="number" min="1" placeholder="Student No. 1, 2, 3">
+<label>Result</label>
+<select id="pqstatus"><option>Paid</option><option>Unpaid</option></select>
+<button onclick="saveQariPay()">Save Student Payment</button>
+<hr>
+<label>Monthly Income</label>
+<select id="incstatus"><option>Received</option><option>Not Received</option></select>
+<label>Income Amount</label>
+<input id="incamt" type="number" placeholder="Income Amount">
+<button class="green" onclick="saveIncome()">Save Monthly Income</button>
+<p id="paymsg"></p>
+</div>
+
+<div class="box">
+<h2>Old Monthly Payment</h2>
 <select id="pcust"></select>
 <input id="pmonth" type="month">
 <input id="pamt" type="number" placeholder="Amount">
-<select id="pstatus">
-<option>Paid</option>
-<option>Pending</option>
-</select>
+<select id="pstatus"><option>Paid</option><option>Pending</option></select>
 <button onclick="savePay()">Save Payment</button>
 </div>
+
 <div class="box">
-<h2>Accounts</h2>
-<div id="custs"></div>
+<h2>Description</h2>
+<textarea id="notes" rows="8" placeholder="Write notes here"></textarea>
+<button onclick="saveNotes()">Save Notes</button><p id="notemsg"></p>
+</div>
+
+<div class="box">
+<h2>Qari Records</h2><div id="qrecords"></div>
+</div>
+
+<div class="box">
+<h2>Accounts</h2><div id="custs"></div>
 </div>
 </div>
 
@@ -82,141 +111,250 @@ storageBucket:"ins-digital-network.firebasestorage.app",
 messagingSenderId:"653022256355",
 appId:"1:653022256355:web:38ea8b5dd65014c19eb9d6"
 });
-var db = firebase.firestore();
-var ownerEmail = "insdigitalnetwork@gmail.com";
-var customers = [];
-var payments = [];
-var isApply = window.location.search.indexOf("apply") > -1;
-if (isApply) {
-document.getElementById("applyBox").style.display = "block";
-document.getElementById("loginBox").style.display = "none";
+var db=firebase.firestore();
+var ownerEmail="insdigitalnetwork@gmail.com";
+var customers=[],payments=[],qaris=[],students=[],openChatId="";
+var isApply=window.location.search.indexOf("apply")>-1;
+if(isApply){
+document.getElementById("applyBox").style.display="block";
+document.getElementById("loginBox").style.display="none";
 }
-function sendReq() {
-var n = document.getElementById("aname").value;
-var p = document.getElementById("aphone").value;
-var a = document.getElementById("aaddr").value;
-var e = document.getElementById("aemail").value;
-var m = document.getElementById("amsg");
-if (!n || !p) { m.innerText = "Name and mobile likhen"; return; }
-m.innerText = "Please wait...";
-db.collection("requests").add({n:n,p:p,a:a,e:e,t:Date.now()}).then(function() {
-m.style.color = "green";
-m.innerText = "Request sent. Owner will approve your account.";
-}).catch(function(err) {
-m.innerText = "Error: " + err.message;
-});
+function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function showBox(id){var e=document.getElementById(id);e.style.display=e.style.display=="none"?"block":"none";if(id=="helpBox")loadChats()}
+function sendReq(){
+var n=aname.value,p=aphone.value,a=aaddr.value,e=aemail.value,m=amsg;
+if(!n||!p){m.innerText="Name and mobile likhen";return}
+m.innerText="Please wait...";
+db.collection("requests").add({n:n,p:p,a:a,e:e,t:Date.now()}).then(function(){
+m.style.color="green";m.innerText="Request sent. Owner will approve your account.";
+}).catch(function(err){m.innerText="Error: "+err.message});
 }
-function login() {
-var e = document.getElementById("email").value;
-var p = document.getElementById("pass").value;
-document.getElementById("msg").innerText = "Please wait...";
-firebase.auth().signInWithEmailAndPassword(e,p).catch(function() {
-document.getElementById("msg").innerText = "Wrong email or password";
+function login(){
+msg.innerText="Please wait...";
+firebase.auth().signInWithEmailAndPassword(email.value,pass.value).catch(function(){
+msg.innerText="Wrong email or password";
 });
 }
-function logout() {
-firebase.auth().signOut();
+function logout(){firebase.auth().signOut()}
+firebase.auth().onAuthStateChanged(function(u){
+if(isApply)return;
+if(u&&u.email!=ownerEmail){
+firebase.auth().signOut();msg.innerText="Only owner allowed";return;
 }
-firebase.auth().onAuthStateChanged(function(u) {
-if (isApply) { return; }
-if (u && u.email != ownerEmail) {
-firebase.auth().signOut();
-document.getElementById("msg").innerText = "Only owner allowed";
-return;
-}
-document.getElementById("loginBox").style.display = u ? "none" : "block";
-document.getElementById("dashBox").style.display = u ? "block" : "none";
-if (u) {
-document.getElementById("wel").innerText = "Welcome: " + u.email;
-loadAll();
-}
+loginBox.style.display=u?"none":"block";
+dashBox.style.display=u?"block":"none";
+if(u){wel.innerText="Welcome: "+u.email;loadAll()}
 });
-function loadAll() {
-db.collection("requests").get().then(function(r) {
-var html = r.empty ? "No new request" : "";
-r.forEach(function(d) {
-var c = d.data();
-html += "<div class='card'><b>" + c.n + "</b><br>" + c.p + "<br>" + (c.a||"") + "<br>" + (c.e||"") + "<br>";
-html += "<button class='green' onclick=\"acceptReq('" + d.id + "')\">Accept</button>";
-html += "<button class='red' onclick=\"rejectReq('" + d.id + "')\">Reject</button></div>";
+function loadAll(){
+db.collection("requests").get().then(function(r){
+var html=r.empty?"No new request":"";
+r.forEach(function(d){var c=d.data();
+html+="<div class='card'><b>"+esc(c.n)+"</b><br>"+esc(c.p)+"<br>"+esc(c.a)+"<br>"+esc(c.e)+"<br>";
+html+="<button class='green' onclick=\"acceptReq('"+d.id+"')\">Accept</button>";
+html+="<button class='red' onclick=\"rejectReq('"+d.id+"')\">Reject</button></div>";
 });
-document.getElementById("reqs").innerHTML = html;
-}).catch(function(err) {
-document.getElementById("reqs").innerHTML = "Database error: " + err.message;
-});
-db.collection("customers").get().then(function(cs) {
-customers = [];
-cs.forEach(function(d) {
-var c = d.data();
-c.id = d.id;
-customers.push(c);
-});
-db.collection("payments").get().then(function(ps) {
-payments = [];
-ps.forEach(function(d) {
-var p = d.data();
-p.id = d.id;
-payments.push(p);
-});
+reqs.innerHTML=html;
+}).catch(function(err){reqs.innerHTML="Database error: "+esc(err.message)});
+
+db.collection("customers").get().then(function(cs){
+customers=[];cs.forEach(function(d){var c=d.data();c.id=d.id;customers.push(c)});
+db.collection("payments").get().then(function(ps){
+payments=[];ps.forEach(function(d){var p=d.data();p.id=d.id;payments.push(p)});
 showCust();
 });
 });
+loadQaris();loadNotes();loadChats();
 }
-function acceptReq(id) {
-db.collection("requests").doc(id).get().then(function(d) {
-db.collection("customers").add(d.data()).then(function() {
+function loadQaris(){
+db.collection("qaris").get().then(function(qs){
+qaris=[];qs.forEach(function(d){var q=d.data();q.id=d.id;qaris.push(q)});
+qaris.sort(function(a,b){return Number(a.qariId||0)-Number(b.qariId||0)});
+db.collection("students").get().then(function(ss){
+students=[];ss.forEach(function(d){var s=d.data();s.id=d.id;students.push(s)});
+students.sort(function(a,b){return Number(a.studentNo||0)-Number(b.studentNo||0)});
+showQaris();
+});
+}).catch(function(err){qrecords.innerHTML="Database error: "+esc(err.message)});
+}
+function qariCard(q,buttons){
+var h="<div class='card'><b>"+esc(q.qariId)+" - "+esc(q.fullName)+"</b><br>";
+h+="Father: "+esc(q.fatherName)+"<br>Email: "+esc(q.email)+"<br>Password: "+esc(q.password);
+h+="<br>Mobile: "+esc(q.mobile)+"<br>CNIC: "+esc(q.cnic)+"<br>Date of Birth: "+esc(q.dob);
+h+="<br>Education: "+esc(q.education)+"<br>Address: "+esc(q.address);
+h+="<br>City: "+esc(q.city)+"<br>District: "+esc(q.district);
+h+="<br>Account Type: "+esc(q.accountType)+"<br>Account Provider: "+esc(q.accountProvider);
+h+="<br>Account Title: "+esc(q.accountTitle)+"<br>Account Number / IBAN: "+esc(q.accountNumber);
+h+="<br>TID: "+esc(q.tid)+"<br>Fee Date: "+esc(q.feeDate)+"<br>Status: "+esc(q.status);
+if(q.photo)h+="<br>Person Pic<img src='"+q.photo+"'>";
+if(q.cnicFront)h+="<br>CNIC Front<img src='"+q.cnicFront+"'>";
+if(q.cnicBack)h+="<br>CNIC Back<img src='"+q.cnicBack+"'>";
+if(q.feeSlip)h+="<br>Fee Slip<img src='"+q.feeSlip+"'>";
+if(buttons)h+=buttons;
+return h+"</div>";
+}
+function showQaris(){
+var pending=qaris.filter(function(q){return q.status=="pending"});
+qreqs.innerHTML=pending.length?"":"No Qari request";
+pending.forEach(function(q){
+qreqs.innerHTML+=qariCard(q,"<br><button class='green' onclick=\"approveQari('"+q.id+"')\">Approve</button><button class='red' onclick=\"rejectQari('"+q.id+"')\">Reject</button>");
+});
+var sp=students.filter(function(s){return s.status=="pending"});
+sreqs.innerHTML=sp.length?"":"No Student request";
+sp.forEach(function(s){
+sreqs.innerHTML+="<div class='card'><b>Qari ID: "+esc(s.qariId)+"</b><br>Student No.: "+esc(s.studentNo)+"<br>Student Name: "+esc(s.studentName)+"<br>Student Number: "+esc(s.studentMobile)+"<br>Qari Name: "+esc(s.qariName)+"<br><button class='green' onclick=\"approveStudent('"+s.id+"')\">Approve</button><button class='red' onclick=\"deleteStudent('"+s.id+"')\">Reject</button></div>";
+});
+pqari.innerHTML="";
+qaris.filter(function(q){return q.status=="approved"}).forEach(function(q){
+pqari.innerHTML+="<option value='"+esc(q.qariId)+"'>"+esc(q.qariId)+" - "+esc(q.fullName)+"</option>";
+});
+qrecords.innerHTML=qaris.length?"":"No Qari yet";
+qaris.forEach(function(q){
+qrecords.innerHTML+="<div class='card'><b>"+esc(q.qariId)+" - "+esc(q.fullName)+"</b><br>Father: "+esc(q.fatherName)+"<br>Status: "+esc(q.status)+"<br><button onclick=\"toggleRecord('"+q.id+"')\">Open Full Record</button><div id='rec_"+q.id+"' style='display:none'></div></div>";
+});
+}
+function toggleRecord(id){
+var box=document.getElementById("rec_"+id);
+if(box.style.display!="none"){box.style.display="none";return}
+var q=qaris.filter(function(x){return x.id==id})[0];
+var fields=[["fullName","Full Name"],["fatherName","Father Name"],["email","Email"],["password","Password"],["mobile","Mobile Number"],["cnic","CNIC / B-Form"],["dob","Date of Birth"],["education","Education"],["address","Address"],["city","City"],["district","District"],["accountType","Account Type"],["accountProvider","Account Provider"],["accountTitle","Account Title"],["accountNumber","Account Number / IBAN"],["tid","TID"],["feeDate","Fee Date"],["status","Status"]];
+var h=qariCard(q,"");
+fields.forEach(function(f){
+h+="<label>"+f[1]+"</label><input id='f_"+id+"_"+f[0]+"' value=\""+esc(q[f[0]])+"\">";
+});
+h+="<button class='green' onclick=\"saveQari('"+id+"')\">Save Changes</button>";
+h+="<button class='red' onclick=\"deleteQari('"+id+"')\">Delete Qari</button>";
+h+="<h3>Students</h3>";
+var list=students.filter(function(s){return String(s.qariId)==String(q.qariId)});
+h+=list.length?"":"No Student yet";
+list.forEach(function(s){
+h+="<div class='card'>Student No.: "+esc(s.studentNo)+"<br>"+esc(s.studentName)+"<br>"+esc(s.studentMobile)+"<br>Status: "+esc(s.status)+"<br><button class='red' onclick=\"deleteStudent('"+s.id+"')\">Delete Student</button></div>";
+});
+box.innerHTML=h;box.style.display="block";
+}
+function saveQari(id){
+var fields=["fullName","fatherName","email","password","mobile","cnic","dob","education","address","city","district","accountType","accountProvider","accountTitle","accountNumber","tid","feeDate","status"];
+var data={};
+fields.forEach(function(f){data[f]=document.getElementById("f_"+id+"_"+f).value});
+db.collection("qaris").doc(id).update(data).then(function(){alert("Saved");loadQaris()});
+}
+function approveQari(id){db.collection("qaris").doc(id).update({status:"approved"}).then(loadQaris)}
+function rejectQari(id){if(confirm("Reject this Qari?"))db.collection("qaris").doc(id).update({status:"rejected"}).then(loadQaris)}
+function approveStudent(id){db.collection("students").doc(id).update({status:"approved"}).then(loadQaris)}
+function deleteStudent(id){if(confirm("Delete this Student?"))db.collection("students").doc(id).delete().then(loadQaris)}
+function deleteQari(id){
+var q=qaris.filter(function(x){return x.id==id})[0];
+if(!confirm("Delete Qari and all his Students?"))return;
+var batch=db.batch();
+students.filter(function(s){return String(s.qariId)==String(q.qariId)}).forEach(function(s){
+batch.delete(db.collection("students").doc(s.id));
+});
+batch.delete(db.collection("qaris").doc(id));
+batch.commit().then(loadQaris);
+}
+function saveQariPay(){
+if(!pqari.value||!pqmonth.value||!pqstudent.value){alert("Qari ID, month and Student No. likhen");return}
+var id=pqari.value+"_"+pqmonth.value+"_"+pqstudent.value;
+db.collection("qariPayments").doc(id).set({
+qariId:pqari.value,month:pqmonth.value,studentNo:Number(pqstudent.value),status:pqstatus.value
+}).then(function(){paymsg.innerText="Student payment saved"});
+}
+function saveIncome(){
+if(!pqari.value||!pqmonth.value){alert("Qari ID and month likhen");return}
+var id=pqari.value+"_"+pqmonth.value;
+db.collection("qariIncome").doc(id).set({
+qariId:pqari.value,month:pqmonth.value,status:incstatus.value,amount:Number(incamt.value||0)
+}).then(function(){paymsg.innerText="Monthly income saved"});
+}
+function loadNotes(){
+db.collection("ownerNotes").doc("main").get().then(function(d){
+if(d.exists)notes.value=d.data().text||"";
+});
+}
+function saveNotes(){
+db.collection("ownerNotes").doc("main").set({text:notes.value}).then(function(){
+notemsg.innerText="Notes saved";
+});
+}
+function loadChats(){
+db.collection("helplineChats").get().then(function(cs){
+var list=[];
+cs.forEach(function(d){var c=d.data();c.id=d.id;if(!c.ownerDeleted)list.push(c)});
+list.sort(function(a,b){return (b.updatedAt||0)-(a.updatedAt||0)});
+chats.innerHTML=list.length?"":"No Helpline message yet";
+list.forEach(function(c){
+chats.innerHTML+="<div class='card'><b>"+esc(c.name||"Guest")+"</b><br>"+esc(c.email||c.mobile||"")+"<br>"+esc(c.lastMessage||"")+"<br><button onclick=\"openChat('"+c.id+"')\">Open Chat</button><button class='red' onclick=\"deleteChat('"+c.id+"')\">Delete</button></div>";
+});
+}).catch(function(err){chats.innerHTML="Database error: "+esc(err.message)});
+}
+function openChat(id){
+openChatId=id;
+db.collection("helplineChats").doc(id).collection("messages").orderBy("t").get().then(function(ms){
+var h="<div class='chat'>";
+ms.forEach(function(d){var m=d.data();
+h+="<div class='"+(m.from=="owner"?"mine":"their")+"'>"+esc(m.text)+"</div>";
+});
+h+="</div><input id='replyText' placeholder='Write reply'><button class='green' onclick='sendReply()'>Send Reply</button>";
+chatOpen.innerHTML=h;
+});
+}
+function sendReply(){
+var text=replyText.value.trim();if(!text||!openChatId)return;
+db.collection("helplineChats").doc(openChatId).collection("messages").add({
+from:"owner",text:text,t:Date.now()
+}).then(function(){
+db.collection("helplineChats").doc(openChatId).update({lastMessage:text,updatedAt:Date.now(),ownerDeleted:false});
+openChat(openChatId);loadChats();
+});
+}
+function deleteChat(id){
+if(confirm("Delete this chat from Owner side?")){
+db.collection("helplineChats").doc(id).update({ownerDeleted:true}).then(function(){
+chatOpen.innerHTML="";loadChats();
+});
+}
+}
+function acceptReq(id){
+db.collection("requests").doc(id).get().then(function(d){
+db.collection("customers").add(d.data()).then(function(){
 db.collection("requests").doc(id).delete().then(loadAll);
 });
 });
 }
-function rejectReq(id) {
-if (confirm("Reject this request?")) {
-db.collection("requests").doc(id).delete().then(loadAll);
+function rejectReq(id){
+if(confirm("Reject this request?"))db.collection("requests").doc(id).delete().then(loadAll);
 }
-}
-function savePay() {
-var cid = document.getElementById("pcust").value;
-var month = document.getElementById("pmonth").value;
-var amt = document.getElementById("pamt").value;
-var status = document.getElementById("pstatus").value;
-if (!cid || !month || !amt) { alert("Customer, month and amount likhen"); return; }
-db.collection("payments").add({cid:cid,month:month,amt:Number(amt),status:status}).then(function() {
-document.getElementById("pamt").value = "";
-loadAll();
+function savePay(){
+if(!pcust.value||!pmonth.value||!pamt.value){alert("Customer, month and amount likhen");return}
+db.collection("payments").add({cid:pcust.value,month:pmonth.value,amt:Number(pamt.value),status:pstatus.value}).then(function(){
+pamt.value="";loadAll();
 });
 }
-function showCust() {
-var sel = document.getElementById("pcust");
-sel.innerHTML = "";
-customers.forEach(function(c) {
-sel.innerHTML += "<option value='" + c.id + "'>" + c.n + " - " + c.p + "</option>";
+function showCust(){
+pcust.innerHTML="";
+customers.forEach(function(c){
+pcust.innerHTML+="<option value='"+c.id+"'>"+esc(c.n)+" - "+esc(c.p)+"</option>";
 });
-var year = new Date().getFullYear() + "";
-var totalPaid = 0;
-var totalPend = 0;
-payments.forEach(function(p) {
-if (p.status == "Paid") { totalPaid += p.amt; } else { totalPend += p.amt; }
+var year=new Date().getFullYear()+"",totalPaid=0,totalPend=0;
+payments.forEach(function(p){
+if(p.status=="Paid")totalPaid+=p.amt;else totalPend+=p.amt;
 });
-document.getElementById("stats").innerHTML = "Total Accounts: " + customers.length + "<br>Received: Rs " + totalPaid + "<br>Pending: Rs " + totalPend;
-var html = customers.length ? "" : "No account yet";
-customers.forEach(function(c) {
-var yPaid = 0;
-var yPend = 0;
-var hist = "";
-payments.forEach(function(p) {
-if (p.cid == c.id) {
-hist += p.month + ": Rs " + p.amt + " (" + p.status + ")<br>";
-if (p.month.indexOf(year) == 0 && p.status == "Paid") { yPaid += p.amt; }
-if (p.month.indexOf(year) == 0 && p.status == "Pending") { yPend += p.amt; }
+stats.innerHTML="Total Accounts: "+customers.length+"<br>Received: Rs "+totalPaid+"<br>Pending: Rs "+totalPend;
+var html=customers.length?"":"No account yet";
+customers.forEach(function(c){
+var yPaid=0,yPend=0,hist="";
+payments.forEach(function(p){
+if(p.cid==c.id){
+hist+=esc(p.month)+": Rs "+p.amt+" ("+esc(p.status)+")<br>";
+if(p.month.indexOf(year)==0&&p.status=="Paid")yPaid+=p.amt;
+if(p.month.indexOf(year)==0&&p.status=="Pending")yPend+=p.amt;
 }
 });
-html += "<div class='card'><b>" + c.n + "</b><br>" + c.p + "<br>" + (c.a||"") + "<br>";
-html += "<b>This Year Received: Rs " + yPaid + "</b><br>";
-html += "<b>This Year Pending: Rs " + yPend + "</b><br>";
-html += hist ? hist : "No payment yet";
-html += "</div>";
+html+="<div class='card'><b>"+esc(c.n)+"</b><br>"+esc(c.p)+"<br>"+esc(c.a)+"<br>";
+html+="<b>This Year Received: Rs "+yPaid+"</b><br><b>This Year Pending: Rs "+yPend+"</b><br>";
+html+=hist?hist:"No payment yet";
+html+="</div>";
 });
-document.getElementById("custs").innerHTML = html;
+custs.innerHTML=html;
 }
 </script>
 </body>
