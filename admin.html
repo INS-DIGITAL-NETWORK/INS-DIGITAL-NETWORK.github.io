@@ -27,4 +27,197 @@ button{background:#1a237e;color:#ffffff;border:0;border-radius:8px}
 <p>New Account Form</p>
 <input id="aname" placeholder="Full Name">
 <input id="aphone" placeholder="Mobile Number">
-<input id="aaddr" placeholder="Address
+<input id="aaddr" placeholder="Address">
+<input id="aemail" type="email" placeholder="Email">
+<button onclick="sendReq()">Submit Request</button>
+<p id="amsg"></p>
+</div>
+
+<div class="box" id="loginBox">
+<h1>INS Digital Network</h1>
+<p>Owner Login</p>
+<input id="email" type="email" placeholder="Email">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="msg"></p>
+</div>
+
+<div id="dashBox">
+<div class="box">
+<h2>Owner Dashboard</h2>
+<p id="wel"></p>
+<h3 id="stats"></h3>
+<button class="grey" onclick="logout()">Logout</button>
+</div>
+<div class="box">
+<h2>New Requests</h2>
+<div id="reqs"></div>
+</div>
+<div class="box">
+<h2>Monthly Payment</h2>
+<select id="pcust"></select>
+<input id="pmonth" type="month">
+<input id="pamt" type="number" placeholder="Amount">
+<select id="pstatus">
+<option>Paid</option>
+<option>Pending</option>
+</select>
+<button onclick="savePay()">Save Payment</button>
+</div>
+<div class="box">
+<h2>Accounts</h2>
+<div id="custs"></div>
+</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({
+apiKey:"AIzaSyDt_jU5Q9ygBdIYyD371E0-UlpCmWlkNI8",
+authDomain:"ins-digital-network.firebaseapp.com",
+projectId:"ins-digital-network",
+storageBucket:"ins-digital-network.firebasestorage.app",
+messagingSenderId:"653022256355",
+appId:"1:653022256355:web:38ea8b5dd65014c19eb9d6"
+});
+var db = firebase.firestore();
+var ownerEmail = "insdigitalnetwork@gmail.com";
+var customers = [];
+var payments = [];
+var isApply = window.location.search.indexOf("apply") > -1;
+if (isApply) {
+document.getElementById("applyBox").style.display = "block";
+document.getElementById("loginBox").style.display = "none";
+}
+function sendReq() {
+var n = document.getElementById("aname").value;
+var p = document.getElementById("aphone").value;
+var a = document.getElementById("aaddr").value;
+var e = document.getElementById("aemail").value;
+var m = document.getElementById("amsg");
+if (!n || !p) { m.innerText = "Name and mobile likhen"; return; }
+m.innerText = "Please wait...";
+db.collection("requests").add({n:n,p:p,a:a,e:e,t:Date.now()}).then(function() {
+m.style.color = "green";
+m.innerText = "Request sent. Owner will approve your account.";
+}).catch(function(err) {
+m.innerText = "Error: " + err.message;
+});
+}
+function login() {
+var e = document.getElementById("email").value;
+var p = document.getElementById("pass").value;
+document.getElementById("msg").innerText = "Please wait...";
+firebase.auth().signInWithEmailAndPassword(e,p).catch(function() {
+document.getElementById("msg").innerText = "Wrong email or password";
+});
+}
+function logout() {
+firebase.auth().signOut();
+}
+firebase.auth().onAuthStateChanged(function(u) {
+if (isApply) { return; }
+if (u && u.email != ownerEmail) {
+firebase.auth().signOut();
+document.getElementById("msg").innerText = "Only owner allowed";
+return;
+}
+document.getElementById("loginBox").style.display = u ? "none" : "block";
+document.getElementById("dashBox").style.display = u ? "block" : "none";
+if (u) {
+document.getElementById("wel").innerText = "Welcome: " + u.email;
+loadAll();
+}
+});
+function loadAll() {
+db.collection("requests").get().then(function(r) {
+var html = r.empty ? "No new request" : "";
+r.forEach(function(d) {
+var c = d.data();
+html += "<div class='card'><b>" + c.n + "</b><br>" + c.p + "<br>" + (c.a||"") + "<br>" + (c.e||"") + "<br>";
+html += "<button class='green' onclick=\"acceptReq('" + d.id + "')\">Accept</button>";
+html += "<button class='red' onclick=\"rejectReq('" + d.id + "')\">Reject</button></div>";
+});
+document.getElementById("reqs").innerHTML = html;
+}).catch(function(err) {
+document.getElementById("reqs").innerHTML = "Database error: " + err.message;
+});
+db.collection("customers").get().then(function(cs) {
+customers = [];
+cs.forEach(function(d) {
+var c = d.data();
+c.id = d.id;
+customers.push(c);
+});
+db.collection("payments").get().then(function(ps) {
+payments = [];
+ps.forEach(function(d) {
+var p = d.data();
+p.id = d.id;
+payments.push(p);
+});
+showCust();
+});
+});
+}
+function acceptReq(id) {
+db.collection("requests").doc(id).get().then(function(d) {
+db.collection("customers").add(d.data()).then(function() {
+db.collection("requests").doc(id).delete().then(loadAll);
+});
+});
+}
+function rejectReq(id) {
+if (confirm("Reject this request?")) {
+db.collection("requests").doc(id).delete().then(loadAll);
+}
+}
+function savePay() {
+var cid = document.getElementById("pcust").value;
+var month = document.getElementById("pmonth").value;
+var amt = document.getElementById("pamt").value;
+var status = document.getElementById("pstatus").value;
+if (!cid || !month || !amt) { alert("Customer, month and amount likhen"); return; }
+db.collection("payments").add({cid:cid,month:month,amt:Number(amt),status:status}).then(function() {
+document.getElementById("pamt").value = "";
+loadAll();
+});
+}
+function showCust() {
+var sel = document.getElementById("pcust");
+sel.innerHTML = "";
+customers.forEach(function(c) {
+sel.innerHTML += "<option value='" + c.id + "'>" + c.n + " - " + c.p + "</option>";
+});
+var year = new Date().getFullYear() + "";
+var totalPaid = 0;
+var totalPend = 0;
+payments.forEach(function(p) {
+if (p.status == "Paid") { totalPaid += p.amt; } else { totalPend += p.amt; }
+});
+document.getElementById("stats").innerHTML = "Total Accounts: " + customers.length + "<br>Received: Rs " + totalPaid + "<br>Pending: Rs " + totalPend;
+var html = customers.length ? "" : "No account yet";
+customers.forEach(function(c) {
+var yPaid = 0;
+var yPend = 0;
+var hist = "";
+payments.forEach(function(p) {
+if (p.cid == c.id) {
+hist += p.month + ": Rs " + p.amt + " (" + p.status + ")<br>";
+if (p.month.indexOf(year) == 0 && p.status == "Paid") { yPaid += p.amt; }
+if (p.month.indexOf(year) == 0 && p.status == "Pending") { yPend += p.amt; }
+}
+});
+html += "<div class='card'><b>" + c.n + "</b><br>" + c.p + "<br>" + (c.a||"") + "<br>";
+html += "<b>This Year Received: Rs " + yPaid + "</b><br>";
+html += "<b>This Year Pending: Rs " + yPend + "</b><br>";
+html += hist ? hist : "No payment yet";
+html += "</div>";
+});
+document.getElementById("custs").innerHTML = html;
+}
+</script>
+</body>
+</html>
