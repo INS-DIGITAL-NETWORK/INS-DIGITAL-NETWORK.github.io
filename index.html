@@ -1,168 +1,360 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>INS Digital Network - Qari Account</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INS Digital Network - Qari</title>
 <style>
-body{font-family:sans-serif;background:#f2f5f3;margin:0;padding:16px}
-.box{max-width:480px;margin:auto;background:#fff;padding:22px;border-radius:16px;box-shadow:0 2px 12px #0002}
-h2{text-align:center;color:#0b6b3a;margin:4px 0}
-p{text-align:center;color:#555}
-input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;font-size:16px}
-button{width:100%;padding:14px;margin-top:12px;background:#0b6b3a;color:#fff;border:0;border-radius:10px;font-size:17px}
-button.alt{background:#fff;color:#0b6b3a;border:1px solid #0b6b3a}
-label{font-size:14px;color:#333}
-.chk{display:block;margin:8px 0;font-size:16px}
-.chk input{width:auto}
-.hidden{display:none}
-#msg{text-align:center;color:#b00020;min-height:22px}
+body{font-family:Arial;background:#eeeeee;text-align:center;padding:12px;padding-bottom:90px}
+.box{background:#fff;border-radius:15px;padding:18px;max-width:550px;margin:12px auto}
+h1,h2{color:#1a237e}
+input,select,button,textarea{width:94%;padding:12px;margin:6px;font-size:16px;box-sizing:border-box}
+button{background:#1a237e;color:#fff;border:0;border-radius:8px}
+.green{background:#128c4a}.red{background:#c62828}.grey{background:#555}
+.card{border:1px solid #ccc;border-radius:10px;padding:12px;margin:8px;text-align:left;line-height:1.7;overflow-x:auto}
+label{display:block;text-align:left;margin:8px 3% 0;font-weight:bold}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border:1px solid #ccc;padding:7px;text-align:left}
+#helpBtn{position:fixed;right:15px;bottom:15px;width:auto;padding:16px 22px;border-radius:30px;font-weight:bold;z-index:9}
+#helpBox{position:fixed;right:10px;bottom:80px;width:92%;max-width:420px;background:#fff;border-radius:15px;padding:15px;box-shadow:0 0 15px #999;display:none;z-index:10}
+.chat{text-align:left;max-height:300px;overflow:auto}
+.mine{background:#dcf8c6;border-radius:10px;padding:8px;margin:6px 0 6px 40px}
+.their{background:#f1f1f1;border-radius:10px;padding:8px;margin:6px 40px 6px 0}
+.msg{color:red}
+img.scan{width:100%;max-width:320px;border-radius:10px}
 </style>
 </head>
 <body>
-<div class="box">
-<h2>INS Digital Network</h2>
-<p>Create Qari Account</p>
-<div id="msg"></div>
 
-<div id="step1">
-<input id="firstName" placeholder="First Name">
-<input id="lastName" placeholder="Last Name">
-<label>Date of Birth</label>
-<input id="dob" type="date">
-<button onclick="next1()">Next</button>
-<button class="alt" onclick="show('step1','loginBox')">I already have an account</button>
+<div class="box" id="homeBox">
+<h1>INS Digital Network</h1>
+<button onclick="show('qariHome')">Qari Account</button>
+<button class="green" onclick="show('otherBox')">Other Services</button>
 </div>
 
-<div id="loginBox" class="hidden">
-<input id="loginEmail" type="email" placeholder="Email">
-<input id="loginPass" type="password" placeholder="Password">
-<button onclick="login()">Login</button>
-<button class="alt" onclick="show('loginBox','step1')">Back</button>
+<div class="box" id="otherBox" style="display:none">
+<h2>Other Services</h2>
+<p>Dashboard</p>
+<button class="grey" onclick="show('homeBox')">Back</button>
 </div>
 
-<div id="step2" class="hidden">
-<input id="email" type="email" placeholder="Email">
-<input id="pass" type="password" placeholder="Password">
-<input id="pass2" type="password" placeholder="Confirm Password">
-<button onclick="createAcc()">Create Account</button>
+<div class="box" id="qariHome" style="display:none">
+<h2>Qari Account</h2>
+<button onclick="show('signup1')">Sign Up</button>
+<button class="green" onclick="show('loginBox')">Log In</button>
+<button class="grey" onclick="show('homeBox')">Back</button>
 </div>
 
-<div id="step3" class="hidden">
-<p>Complete your profile</p>
-<input id="fName" placeholder="First Name">
-<input id="lName" placeholder="Last Name">
-<label>Date of Birth</label>
-<input id="dob2" type="date">
-<input id="whatsapp" placeholder="WhatsApp Number">
+<div class="box" id="loginBox" style="display:none">
+<h2>Qari Log In</h2>
+<input id="lemail" type="email" placeholder="Gmail">
+<input id="lpass" type="password" placeholder="Password">
+<button onclick="qariLogin()">Log In</button>
+<p class="msg" id="lmsg"></p>
+<button class="grey" onclick="show('qariHome')">Back</button>
+</div>
+
+<div class="box" id="signup1" style="display:none">
+<h2>Sign Up - Step 1</h2>
+<input id="semail" type="email" placeholder="Gmail">
+<input id="spass" type="password" placeholder="Password">
+<input id="spass2" type="password" placeholder="Confirm Password">
+<button onclick="step1()">Next</button>
+<p class="msg" id="msg1"></p>
+<button class="grey" onclick="show('qariHome')">Back</button>
+</div>
+
+<div class="box" id="signup2" style="display:none">
+<h2>Sign Up - Step 2</h2>
+<input id="fname" placeholder="Full Name">
+<input id="father" placeholder="Father Name">
+<label>Date of Birth</label><input id="dob" type="date">
+<input id="cnic" placeholder="CNIC / B-Form">
+<input id="mobile" placeholder="Mobile Number">
+<input id="education" placeholder="Education">
+<input id="address" placeholder="Address">
 <input id="city" placeholder="City">
-<input id="country" placeholder="Country">
-<label>Education</label>
-<label class="chk"><input type="checkbox" class="edu" value="Hifz"> Hifz</label>
-<label class="chk"><input type="checkbox" class="edu" value="Tajweed"> Tajweed</label>
-<label class="chk"><input type="checkbox" class="edu" value="Alim"> Alim</label>
-<label class="chk"><input type="checkbox" class="edu" value="Qiraat"> Qiraat</label>
-<label>Your Photo</label>
-<input id="photo" type="file" accept="image/*">
-<select id="idType" onchange="idChange()">
-<option value="cnic">CNIC</option>
-<option value="bform">B-Form</option>
+<input id="district" placeholder="District">
+<label>Account for Receiving Income</label>
+<select id="acctype" onchange="fillProviders()">
+<option>Mobile Account</option><option>Bank Account</option>
 </select>
-<div id="cnicBox">
-<label>CNIC Front Photo</label>
-<input id="idFront" type="file" accept="image/*">
-<label>CNIC Back Photo</label>
-<input id="idBack" type="file" accept="image/*">
-</div>
-<div id="bformBox" class="hidden">
-<label>B-Form Photo</label>
-<input id="bform" type="file" accept="image/*">
-</div>
-<button onclick="submitForm()">Submit Form</button>
+<select id="accprovider"></select>
+<input id="acctitle" placeholder="Account Title">
+<input id="accnumber" placeholder="Account Number / IBAN">
+<button onclick="step2()">Next</button>
+<p class="msg" id="msg2"></p>
+<button class="grey" onclick="show('signup1')">Back</button>
 </div>
 
-<div id="done" class="hidden">
-<p>✅ Form submitted successfully.<br>Your system will open after approval by the owner.</p>
+<div class="box" id="signup3" style="display:none">
+<h2>Sign Up - Step 3</h2>
+<label>Your Picture</label><input id="photo" type="file" accept="image/*">
+<label>CNIC Front</label><input id="cnicfront" type="file" accept="image/*">
+<label>CNIC Back</label><input id="cnicback" type="file" accept="image/*">
+<h3>Admission Fee Rs. 500</h3>
+<img class="scan" src="scanner.jpg" onerror="this.style.display='none'">
+<p>Scan and pay Admission Fee Rs. 500</p>
+<input id="tid" placeholder="TID">
+<label>Fee Slip Picture</label><input id="feeslip" type="file" accept="image/*">
+<label>Date</label><input id="feedate" type="date">
+<button class="green" onclick="submitQari()">Submit</button>
+<p class="msg" id="msg3"></p>
+<button class="grey" onclick="show('signup2')">Back</button>
 </div>
+
+<div class="box" id="dashBox" style="display:none">
+<h2 id="qname"></h2>
+<button onclick="activeStatus()">Active Status</button>
+<button class="green" onclick="openCreate()">Create New Student</button>
+<button class="grey" onclick="qariLogout()">Logout</button>
+<div id="activeBox"></div>
+</div>
+
+<div class="box" id="createBox" style="display:none">
+<h2>Create New Student</h2>
+<label>Qari ID</label><input id="stqariid" readonly>
+<label>Student No.</label><input id="stno" readonly>
+<input id="stname" placeholder="Student Name">
+<label>Student Number</label>
+<select id="stcode">
+<option>+92 Pakistan</option><option>+91 India</option><option>+880 Bangladesh</option>
+<option>+44 UK</option><option>+1 USA / Canada</option><option>+971 UAE</option>
+<option>+966 Saudi Arabia</option><option>+61 Australia</option><option>+49 Germany</option>
+<option>+33 France</option><option>+39 Italy</option><option>+34 Spain</option>
+</select>
+<input id="stnumber" placeholder="Student Number">
+<label>Qari Name</label><input id="stqariname" readonly>
+<button class="green" onclick="submitStudent()">Submit</button>
+<p class="msg" id="stmsg"></p>
+<button class="grey" onclick="show('dashBox')">Back</button>
+</div>
+
+<button id="helpBtn" class="green" onclick="toggleHelp()">Helpline</button>
+<div id="helpBox">
+<h2>Helpline</h2>
+<div class="chat" id="chatMsgs"></div>
+<input id="chatText" placeholder="Write message">
+<button class="green" onclick="sendChat()">Send</button>
+<button class="red" onclick="deleteMyChat()">Delete My Chat</button>
+<button class="grey" onclick="toggleHelp()">Close</button>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-const firebaseConfig={apiKey:"AIzaSyDt_jU5Q9ygBdIYyD371E0-UlpCmWlkNI8",authDomain:"ins-digital-network.firebaseapp.com",projectId:"ins-digital-network",storageBucket:"ins-digital-network.firebasestorage.app",messagingSenderId:"653022256355",appId:"1:653022256355:web:38ea8b5dd65014c19eb9d6"};
-firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(),db=firebase.firestore();
-const $=id=>document.getElementById(id);
-function show(a,b){$(a).classList.add('hidden');$(b).classList.remove('hidden')}
-function hideAll(){['step1','loginBox','step2','step3','done'].forEach(x=>$(x).classList.add('hidden'))}
-auth.onAuthStateChanged(async u=>{
- if(!u)return;
- $('fName').value=localStorage.getItem('fn')||'';
- $('lName').value=localStorage.getItem('ln')||'';
- $('dob2').value=localStorage.getItem('dob')||'';
- try{
-  const d=await db.collection('users').doc(u.uid).get();
-  hideAll();$(d.exists?'done':'step3').classList.remove('hidden');
- }catch(e){hideAll();$('step3').classList.remove('hidden')}
+firebase.initializeApp({
+apiKey:"AIzaSyDt_jU5Q9ygBdIYyD371E0-UlpCmWlkNI8",
+authDomain:"ins-digital-network.firebaseapp.com",
+projectId:"ins-digital-network",
+storageBucket:"ins-digital-network.firebasestorage.app",
+messagingSenderId:"653022256355",
+appId:"1:653022256355:web:38ea8b5dd65014c19eb9d6"
 });
-function next1(){
- if(!$('firstName').value||!$('lastName').value||!$('dob').value){$('msg').textContent='Enter name and date of birth';return}
- localStorage.setItem('fn',$('firstName').value);
- localStorage.setItem('ln',$('lastName').value);
- localStorage.setItem('dob',$('dob').value);
- $('msg').textContent='';show('step1','step2');
+var db=firebase.firestore();
+var me=null;
+var boxes=["homeBox","otherBox","qariHome","loginBox","signup1","signup2","signup3","dashBox","createBox"];
+function show(id){boxes.forEach(function(b){document.getElementById(b).style.display=b==id?"block":"none"})}
+function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+var mobiles=["JazzCash","EasyPaisa","Raast","SadaPay","NayaPay","UPaisa","Other Mobile Account"];
+var banks=["Meezan Bank","HBL","MCB Bank","UBL","Allied Bank","Bank Alfalah","Faysal Bank","Askari Bank","Bank of Punjab","National Bank of Pakistan","Habib Metropolitan Bank","JS Bank","Soneri Bank","Summit Bank","BankIslami","Dubai Islamic Bank","Al Baraka Bank","Standard Chartered","Other Bank"];
+function fillProviders(){
+var list=acctype.value=="Mobile Account"?mobiles:banks;
+accprovider.innerHTML="";
+list.forEach(function(x){accprovider.innerHTML+="<option>"+x+"</option>"});
 }
-async function createAcc(){
- if($('pass').value!==$('pass2').value){$('msg').textContent='Passwords do not match';return}
- try{
-  const r=await auth.createUserWithEmailAndPassword($('email').value.trim(),$('pass').value);
-  await r.user.sendEmailVerification();
-  $('msg').textContent='';hideAll();$('step3').classList.remove('hidden');
- }catch(e){$('msg').textContent=e.message}
+fillProviders();
+
+function exists(field,value){
+return db.collection("qaris").where(field,"==",value).get().then(function(s){return !s.empty});
 }
-async function login(){
- try{
-  await auth.signInWithEmailAndPassword($('loginEmail').value.trim(),$('loginPass').value);
-  $('msg').textContent='';
- }catch(e){$('msg').textContent=e.message}
+function step1(){
+msg1.innerText="";
+if(!semail.value||!spass.value){msg1.innerText="Gmail and Password likhen";return}
+if(spass.value!=spass2.value){msg1.innerText="Password and Confirm Password same nahi hain";return}
+msg1.innerText="Please wait...";
+exists("email",semail.value.trim().toLowerCase()).then(function(found){
+if(found){msg1.innerText="Error: This Gmail is already registered"}
+else{msg1.innerText="";show("signup2")}
+}).catch(function(e){msg1.innerText="Error: "+e.message});
 }
-function idChange(){
- const c=$('idType').value==='cnic';
- $('cnicBox').classList.toggle('hidden',!c);
- $('bformBox').classList.toggle('hidden',c);
+function step2(){
+msg2.innerText="";
+if(!fname.value||!father.value||!dob.value||!cnic.value||!mobile.value||!education.value||!address.value||!city.value||!district.value||!acctitle.value||!accnumber.value){
+msg2.innerText="Tamam maloomat likhen";return;
 }
-function img(file){
- return new Promise(res=>{
-  if(!file)return res('');
-  const i=new Image();
-  i.onload=()=>{
-   const s=Math.min(1,700/i.width);
-   const c=document.createElement('canvas');
-   c.width=i.width*s;c.height=i.height*s;
-   c.getContext('2d').drawImage(i,0,0,c.width,c.height);
-   res(c.toDataURL('image/jpeg',0.65));
-  };
-  i.src=URL.createObjectURL(file);
- });
+msg2.innerText="Please wait...";
+exists("mobile",mobile.value.trim()).then(function(foundM){
+if(foundM){msg2.innerText="Error: This Mobile Number is already registered";return}
+exists("cnic",cnic.value.trim()).then(function(foundC){
+if(foundC){msg2.innerText="Error: This CNIC / B-Form is already registered"}
+else{msg2.innerText="";show("signup3")}
+});
+}).catch(function(e){msg2.innerText="Error: "+e.message});
 }
-async function submitForm(){
- try{
-  $('msg').textContent='Submitting, please wait...';
-  const edu=[...document.querySelectorAll('.edu:checked')].map(x=>x.value);
-  const data={
-   firstName:$('fName').value,lastName:$('lName').value,dob:$('dob2').value,
-   email:auth.currentUser.email,whatsapp:$('whatsapp').value,city:$('city').value,
-   country:$('country').value,education:edu,idType:$('idType').value,
-   photo:await img($('photo').files[0]),
-   idFront:await img($('idFront').files[0]),
-   idBack:await img($('idBack').files[0]),
-   bform:await img($('bform').files[0]),
-   role:'qari',status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  };
-  await db.collection('users').doc(auth.currentUser.uid).set(data);
-  $('msg').textContent='';hideAll();$('done').classList.remove('hidden');
- }catch(e){$('msg').textContent=e.message}
+function readImg(input){
+return new Promise(function(resolve){
+if(!input.files[0]){resolve("");return}
+var img=new Image(),reader=new FileReader();
+reader.onload=function(){img.src=reader.result};
+img.onload=function(){
+var scale=Math.min(1,800/img.width);
+var canvas=document.createElement("canvas");
+canvas.width=img.width*scale;canvas.height=img.height*scale;
+canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+resolve(canvas.toDataURL("image/jpeg",0.7));
+};
+reader.readAsDataURL(input.files[0]);
+});
+}
+function submitQari(){
+if(!photo.files[0]||!cnicfront.files[0]||!cnicback.files[0]||!tid.value||!feeslip.files[0]||!feedate.value){
+msg3.innerText="Tamam tasaveer, TID aur Date lazmi hain";return;
+}
+msg3.style.color="green";
+msg3.innerText="Please wait... Your request is being submitted.";
+Promise.all([readImg(photo),readImg(cnicfront),readImg(cnicback),readImg(feeslip)]).then(function(imgs){
+var counter=db.collection("counters").doc("qari");
+return db.runTransaction(function(tx){
+return tx.get(counter).then(function(doc){
+var next=doc.exists?(doc.data().next||2501):2501;
+tx.set(counter,{next:next+1});
+return next;
+});
+}).then(function(qid){
+return db.collection("qaris").add({
+qariId:qid,email:semail.value.trim().toLowerCase(),password:spass.value,
+fullName:fname.value,fatherName:father.value,dob:dob.value,cnic:cnic.value.trim(),
+mobile:mobile.value.trim(),education:education.value,address:address.value,
+city:city.value,district:district.value,accountType:acctype.value,
+accountProvider:accprovider.value,accountTitle:acctitle.value,accountNumber:accnumber.value,
+photo:imgs[0],cnicFront:imgs[1],cnicBack:imgs[2],feeSlip:imgs[3],
+tid:tid.value,feeDate:feedate.value,status:"pending",t:Date.now()
+}).then(function(){
+msg3.innerText="Request submitted. Please wait for Owner approval. Your Qari ID is: "+qid;
+});
+});
+}).catch(function(e){msg3.style.color="red";msg3.innerText="Error: "+e.message});
+}
+function qariLogin(){
+lmsg.innerText="Please wait...";
+db.collection("qaris").where("email","==",lemail.value.trim().toLowerCase()).get().then(function(s){
+if(s.empty){lmsg.innerText="Wrong Gmail or Password";return}
+var d=s.docs[0],q=d.data();q.id=d.id;
+if(q.password!=lpass.value){lmsg.innerText="Wrong Gmail or Password";return}
+if(q.status!="approved"){lmsg.innerText="Please wait. Owner approval is pending. Your Qari ID is: "+q.qariId;return}
+me=q;localStorage.setItem("qariDocId",q.id);
+openDash();
+}).catch(function(e){lmsg.innerText="Error: "+e.message});
+}
+function openDash(){
+qname.innerText=me.fullName;
+activeBox.innerHTML="";
+show("dashBox");
+}
+function qariLogout(){me=null;localStorage.removeItem("qariDocId");show("homeBox")}
+var savedId=localStorage.getItem("qariDocId");
+if(savedId){
+db.collection("qaris").doc(savedId).get().then(function(d){
+if(d.exists&&d.data().status=="approved"){me=d.data();me.id=d.id;openDash()}
+});
+}
+function activeStatus(){
+activeBox.innerHTML="Please wait...";
+Promise.all([
+db.collection("students").where("qariId","==",me.qariId).get(),
+db.collection("qariPayments").where("qariId","==",String(me.qariId)).get(),
+db.collection("qariIncome").where("qariId","==",String(me.qariId)).get()
+]).then(function(res){
+var studs=[],pays=[],incs=[];
+res[0].forEach(function(d){var s=d.data();if(s.status=="approved")studs.push(s)});
+res[1].forEach(function(d){pays.push(d.data())});
+res[2].forEach(function(d){incs.push(d.data())});
+studs.sort(function(a,b){return a.studentNo-b.studentNo});
+var months={};
+pays.forEach(function(p){months[p.month]=1});
+incs.forEach(function(p){months[p.month]=1});
+var monthList=Object.keys(months).sort().reverse();
+var h="<div class='card'><b>Active Status</b><br>";
+h+=studs.length?"":"No approved Student yet";
+studs.forEach(function(s){
+h+="<br><b>Student No. "+s.studentNo+": "+esc(s.studentName)+"</b><br>"+esc(s.studentMobile)+"<br>";
+if(!monthList.length)h+="No monthly record yet<br>";
+monthList.forEach(function(m){
+var p=pays.filter(function(x){return x.month==m&&Number(x.studentNo)==Number(s.studentNo)})[0];
+h+=m+": "+(p?esc(p.status):"Unpaid")+"<br>";
+});
+});
+h+="</div><div class='card'><b>Monthly Income</b><br>";
+h+=incs.length?"":"No income record yet";
+incs.sort(function(a,b){return b.month.localeCompare(a.month)}).forEach(function(i){
+h+=esc(i.month)+": "+esc(i.status)+" - Rs "+esc(i.amount)+"<br>";
+});
+activeBox.innerHTML=h+"</div>";
+}).catch(function(e){activeBox.innerHTML="Error: "+esc(e.message)});
+}
+function openCreate(){
+stqariid.value=me.qariId;
+stqariname.value=me.fullName;
+stmsg.innerText="Please wait...";
+db.collection("students").where("qariId","==",me.qariId).get().then(function(s){
+var max=0;
+s.forEach(function(d){max=Math.max(max,Number(d.data().studentNo||0))});
+stno.value=max+1;stmsg.innerText="";
+show("createBox");
+});
+}
+function submitStudent(){
+if(!stname.value||!stnumber.value){stmsg.innerText="Student Name and Number likhen";return}
+stmsg.style.color="green";stmsg.innerText="Please wait...";
+db.collection("students").add({
+qariId:me.qariId,studentNo:Number(stno.value),studentName:stname.value,
+studentMobile:stcode.value.split(" ")[0]+" "+stnumber.value,
+qariName:me.fullName,status:"pending",t:Date.now()
+}).then(function(){
+stmsg.innerText="Student request submitted. Please wait for Owner approval.";
+stname.value="";stnumber.value="";
+}).catch(function(e){stmsg.style.color="red";stmsg.innerText="Error: "+e.message});
+}
+function chatId(){
+if(me)return "qari_"+me.qariId;
+var id=localStorage.getItem("guestChatId");
+if(!id){id="guest_"+Date.now();localStorage.setItem("guestChatId",id)}
+return id;
+}
+function toggleHelp(){
+helpBox.style.display=helpBox.style.display=="block"?"none":"block";
+if(helpBox.style.display=="block")loadChat();
+}
+function loadChat(){
+var id=chatId();
+db.collection("helplineChats").doc(id).get().then(function(doc){
+var cleared=doc.exists?(doc.data().userClearedAt||0):0;
+db.collection("helplineChats").doc(id).collection("messages").orderBy("t").get().then(function(ms){
+var h="";
+ms.forEach(function(d){var m=d.data();
+if(m.t>cleared)h+="<div class='"+(m.from=="owner"?"their":"mine")+"'>"+esc(m.text)+"</div>";
+});
+chatMsgs.innerHTML=h||"No message yet";
+chatMsgs.scrollTop=chatMsgs.scrollHeight;
+});
+});
+}
+function sendChat(){
+var text=chatText.value.trim();if(!text)return;
+var id=chatId();
+db.collection("helplineChats").doc(id).set({
+name:me?me.fullName:"Guest",email:me?me.email:"",mobile:me?me.mobile:"",
+qariId:me?me.qariId:"",lastMessage:text,updatedAt:Date.now(),ownerDeleted:false
+},{merge:true}).then(function(){
+return db.collection("helplineChats").doc(id).collection("messages").add({
+from:"user",text:text,t:Date.now()
+});
+}).then(function(){chatText.value="";loadChat()});
+}
+function deleteMyChat(){
+if(confirm("Delete chat from your side?")){
+db.collection("helplineChats").doc(chatId()).set({userClearedAt:Date.now()},{merge:true}).then(loadChat);
+}
 }
 </script>
 </body>
