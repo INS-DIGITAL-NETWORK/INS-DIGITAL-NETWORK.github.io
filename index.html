@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INS Digital Network - قاری اکاؤنٹ</title>
+<style>
+body{font-family:sans-serif;background:#f2f5f3;margin:0;padding:16px}
+.box{max-width:480px;margin:auto;background:#fff;padding:22px;border-radius:16px;box-shadow:0 2px 12px #0002}
+h2{text-align:center;color:#0b6b3a;margin:4px 0}
+p{text-align:center;color:#555}
+input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;font-size:16px}
+button{width:100%;padding:14px;margin-top:12px;background:#0b6b3a;color:#fff;border:0;border-radius:10px;font-size:17px}
+label{font-size:14px;color:#333}
+.chk{display:block;margin:8px 0;font-size:16px}
+.chk input{width:auto}
+.hidden{display:none}
+#msg{text-align:center;color:#b00020;min-height:22px}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>INS Digital Network</h2>
+<p>قاری اکاؤنٹ بنائیں</p>
+<div id="msg"></div>
+
+<div id="step1">
+<input id="firstName" placeholder="فرسٹ نیم">
+<input id="lastName" placeholder="سیکنڈ نیم">
+<label>تاریخ پیدائش</label>
+<input id="dob" type="date">
+<button onclick="next1()">Next</button>
+</div>
+
+<div id="step2" class="hidden">
+<input id="email" type="email" placeholder="ای میل" dir="ltr">
+<input id="pass" type="password" placeholder="پاس ورڈ">
+<input id="pass2" type="password" placeholder="دوبارہ پاس ورڈ">
+<button onclick="createAcc()">اکاؤنٹ بنائیں</button>
+</div>
+
+<div id="step3" class="hidden">
+<p>آپ کی ای میل پر تصدیقی لنک بھیج دیا ہے، اس پر کلک کر کے واپس آئیں، پھر فارم بھریں۔</p>
+<input id="whatsapp" placeholder="واٹس ایپ نمبر">
+<input id="city" placeholder="شہر">
+<input id="country" placeholder="ملک">
+<label>تعلیم</label>
+<label class="chk"><input type="checkbox" class="edu" value="حفظ"> حفظ</label>
+<label class="chk"><input type="checkbox" class="edu" value="تجوید"> تجوید</label>
+<label class="chk"><input type="checkbox" class="edu" value="عالم"> عالم</label>
+<label class="chk"><input type="checkbox" class="edu" value="قرأت"> قرأت</label>
+<label>اپنی تصویر</label>
+<input id="photo" type="file" accept="image/*">
+<select id="idType" onchange="idChange()">
+<option value="cnic">شناختی کارڈ</option>
+<option value="bform">بے فارم</option>
+</select>
+<div id="cnicBox">
+<label>شناختی کارڈ آگے کی تصویر</label>
+<input id="idFront" type="file" accept="image/*">
+<label>شناختی کارڈ پیچھے کی تصویر</label>
+<input id="idBack" type="file" accept="image/*">
+</div>
+<div id="bformBox" class="hidden">
+<label>بے فارم کی تصویر</label>
+<input id="bform" type="file" accept="image/*">
+</div>
+<button onclick="submitForm()">فارم جمع کریں</button>
+</div>
+
+<div id="done" class="hidden">
+<p>✅ فارم جمع ہو گیا ہے۔<br>مالک کے Approve کرنے کے بعد آپ کا سسٹم کھل جائے گا۔</p>
+</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyDt_jU5Q9ygBdIYyD371E0-UlpCmWlkNI8",authDomain:"ins-digital-network.firebaseapp.com",projectId:"ins-digital-network",storageBucket:"ins-digital-network.firebasestorage.app",messagingSenderId:"653022256355",appId:"1:653022256355:web:38ea8b5dd65014c19eb9d6"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.firestore(),st=firebase.storage();
+const $=id=>document.getElementById(id);
+function show(a,b){$(a).classList.add('hidden');$(b).classList.remove('hidden')}
+function next1(){
+ if(!$('firstName').value||!$('lastName').value||!$('dob').value){$('msg').textContent='نام اور تاریخ پیدائش لکھیں';return}
+ $('msg').textContent='';show('step1','step2');
+}
+async function createAcc(){
+ if($('pass').value!==$('pass2').value){$('msg').textContent='دونوں پاس ورڈ ایک جیسے نہیں';return}
+ try{
+  const r=await auth.createUserWithEmailAndPassword($('email').value.trim(),$('pass').value);
+  await r.user.sendEmailVerification();
+  $('msg').textContent='';show('step2','step3');
+ }catch(e){$('msg').textContent=e.message}
+}
+function idChange(){
+ const c=$('idType').value==='cnic';
+ $('cnicBox').classList.toggle('hidden',!c);
+ $('bformBox').classList.toggle('hidden',c);
+}
+async function up(file,name){
+ if(!file)return '';
+ const ref=st.ref('qaris/'+auth.currentUser.uid+'/'+name);
+ await ref.put(file);return await ref.getDownloadURL();
+}
+async function submitForm(){
+ try{
+  $('msg').textContent='جمع ہو رہا ہے، انتظار کریں...';
+  const edu=[...document.querySelectorAll('.edu:checked')].map(x=>x.value);
+  const data={
+   firstName:$('firstName').value,lastName:$('lastName').value,dob:$('dob').value,
+   email:auth.currentUser.email,whatsapp:$('whatsapp').value,city:$('city').value,
+   country:$('country').value,education:edu,idType:$('idType').value,
+   photo:await up($('photo').files[0],'photo'),
+   idFront:await up($('idFront').files[0],'idFront'),
+   idBack:await up($('idBack').files[0],'idBack'),
+   bform:await up($('bform').files[0],'bform'),
+   role:'qari',status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  };
+  await db.collection('users').doc(auth.currentUser.uid).set(data);
+  $('msg').textContent='';show('step3','done');
+ }catch(e){$('msg').textContent=e.message}
+}
+</script>
+</body>
+</html>
