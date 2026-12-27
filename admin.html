@@ -17,4 +17,51 @@ button{width:100%;padding:12px;margin-top:8px;background:#1a237e;color:white;bor
 <body>
 <div class="box" id="loginBox">
 <h1>INS Digital Network</h1>
-<p
+<p>Owner Login</p>
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="msg"></p>
+</div>
+<div class="box" id="dashboard">
+<h1>Owner Dashboard</h1>
+<p id="welcome"></p>
+<button onclick="logout()">Logout</button>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDt_jU5Q9ygBdIYyD371E0-UlpCmWlkNI8",
+  authDomain: "ins-digital-network.firebaseapp.com",
+  projectId: "ins-digital-network",
+  storageBucket: "ins-digital-network.firebasestorage.app",
+  messagingSenderId: "653022256355",
+  appId: "1:653022256355:web:38ea8b5dd65014c19eb9d6"
+};
+firebase.initializeApp(firebaseConfig);
+function login(){
+  var email=document.getElementById("email").value;
+  var password=document.getElementById("password").value;
+  document.getElementById("msg").innerText="Please wait...";
+  firebase.auth().signInWithEmailAndPassword(email,password)
+  .catch(function(error){
+    document.getElementById("msg").innerText="Wrong email or password";
+  });
+}
+function logout(){
+  firebase.auth().signOut();
+}
+firebase.auth().onAuthStateChanged(function(user){
+  if(user){
+    document.getElementById("loginBox").style.display="none";
+    document.getElementById("dashboard").style.display="block";
+    document.getElementById("welcome").innerText="Welcome: "+user.email;
+  }else{
+    document.getElementById("loginBox").style.display="block";
+    document.getElementById("dashboard").style.display="none";
+  }
+});
+</script>
+</body>
+</html>
