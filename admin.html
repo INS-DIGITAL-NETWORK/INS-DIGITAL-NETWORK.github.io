@@ -1,1 +1,30 @@
-
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INS Digital Network - مالک</title>
+<style>
+body{font-family:Arial;background:#f2f2f2;margin:0;padding:20px;text-align:center}
+.box{background:white;max-width:400px;margin:40px auto;padding:25px;border-radius:12px;box-shadow:0 0 10px rgba(0,0,0,.15)}
+h1{color:#1a237e;font-size:24px}
+input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:16px}
+button{width:100%;padding:12px;background:#1a237e;color:white;border:none;border-radius:8px;font-size:18px}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>INS Digital Network</h1>
+<p>مالک لاگ اِن</p>
+<input type="email" id="email" placeholder="ای میل">
+<input type="password" id="password" placeholder="پاس ورڈ">
+<button onclick="login()">Login</button>
+<p id="msg"></p>
+</div>
+<script>
+function login(){
+document.getElementById("msg").innerText="اگلا قدم: Firebase جوڑنا ہے";
+}
+</script>
+</body>
+</html>
