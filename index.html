@@ -213,12 +213,13 @@ msg3.innerText="Tamam tasaveer, TID aur Date lazmi hain";return;
 msg3.style.color="green";
 msg3.innerText="Please wait... Your request is being submitted.";
 Promise.all([readImg(photo),readImg(cnicfront),readImg(cnicback),readImg(feeslip)]).then(function(imgs){
-return db.collection("qaris").get().then(function(snap){
-var used={};
-snap.forEach(function(d){used[d.data().qariId]=true;});
-var next=2501;
-while(used[next]){next++;}
+var counter=db.collection("counters").doc("qari");
+return db.runTransaction(function(tx){
+return tx.get(counter).then(function(doc){
+var next=doc.exists?(doc.data().next||2501):2501;
+tx.set(counter,{next:next+1});
 return next;
+});
 }).then(function(qid){
 return db.collection("qaris").add({
 qariId:qid,email:semail.value.trim().toLowerCase(),password:spass.value,
