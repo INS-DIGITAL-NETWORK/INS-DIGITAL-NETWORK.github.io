@@ -55,7 +55,7 @@ position:fixed;right:15px;bottom:15px;width:auto;padding:16px 24px;border-radius
 font-weight:bold;z-index:9;background:linear-gradient(135deg,#25d366,#128c4a)
 }
 #helpBox{
-position:fixed;right:8px;bottom:8px;width:96%;max-width:430px;height:88vh;
+position:fixed;left:4px;right:4px;bottom:8px;width:auto;max-width:430px;height:88vh;
 border-radius:18px;display:none;z-index:10;overflow:hidden;
 box-shadow:0 18px 45px rgba(0,0,0,.45);background:#ece5dd
 }
@@ -84,19 +84,19 @@ margin:6px 55px 6px 0;box-shadow:0 1px 1px rgba(0,0,0,.2);word-break:break-word
 }
 .mine img,.their img,.mine video,.their video{width:100%;border-radius:8px}
 .mine audio,.their audio{width:230px;max-width:100%}
-.waBar{display:flex;align-items:center;gap:6px;padding:8px;background:#f0f0f0}
+.waBar{display:flex;align-items:center;gap:4px;padding:6px;background:#f0f0f0}
 .waInput{
-flex:1;display:flex;align-items:center;
-background:#fff;border-radius:25px;padding:2px 6px
+flex:1;display:flex;align-items:center;min-width:0;
+background:#fff;border-radius:25px;padding:2px 4px
 }
-.waInput input{flex:1;border:0;margin:0;padding:11px 6px;outline:0;width:auto}
+.waInput input{flex:1;min-width:0;border:0;margin:0;padding:11px 4px;outline:0;width:auto}
 .iconBtn{
-width:40px;height:40px;margin:0;padding:0;border-radius:50%;
-background:transparent;border:0;box-shadow:none;font-size:22px;color:#555
+width:34px;height:34px;margin:0;padding:0;border-radius:50%;flex:none;
+background:transparent;border:0;box-shadow:none;font-size:20px;color:#555
 }
 #sendBtn,#recBtn{
-width:48px;height:48px;margin:0;padding:0;border-radius:50%;
-background:#25d366;border:0;font-size:21px;flex:none
+width:44px;height:44px;margin:0;padding:0;border-radius:50%;
+background:#25d366;border:0;font-size:20px;flex:none
 }
 #emojiBox{
 display:none;background:#fff;padding:10px;
@@ -270,7 +270,6 @@ accprovider.innerHTML="";
 list.forEach(function(x){accprovider.innerHTML+="<option>"+x+"</option>"});
 }
 fillProviders();
-
 function exists(field,value){
 return db.collection("qaris").where(field,"==",value).get().then(function(s){return !s.empty});
 }
@@ -437,9 +436,7 @@ stmsg.innerText="Student request submitted. Please wait for Owner approval.";
 stname.value="";stnumber.value="";
 }).catch(function(e){stmsg.style.color="red";stmsg.innerText="Error: "+e.message});
 }
-function identityValue(){
-return chatIdentity.value.trim();
-}
+function identityValue(){return chatIdentity.value.trim()}
 function chatId(){
 var v=identityValue().replace(/[^0-9]/g,"");
 return v?"identity_"+v:"";
@@ -457,13 +454,8 @@ var emojis="😀 😁 😂 🤣 😊 😍 😘 😎 🤔 😢 😭 😡 👍 �
 emojiBox.innerHTML=emojis.split(" ").map(function(e){
 return "<span onclick=\"addEmoji('"+e+"')\">"+e+"</span>";
 }).join(" ");
-function toggleEmoji(){
-emojiBox.style.display=emojiBox.style.display=="block"?"none":"block";
-}
-function addEmoji(e){
-chatText.value+=e;
-chatText.focus();
-}
+function toggleEmoji(){emojiBox.style.display=emojiBox.style.display=="block"?"none":"block"}
+function addEmoji(e){chatText.value+=e;chatText.focus()}
 function filePicked(){
 if(chatFile.files[0])mediaMsg.innerText="📎 "+chatFile.files[0].name+" — ab ➤ dabayen";
 }
