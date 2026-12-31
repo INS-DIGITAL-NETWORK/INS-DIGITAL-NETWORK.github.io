@@ -57,7 +57,7 @@ font-weight:bold;z-index:9;background:linear-gradient(135deg,#25d366,#128c4a)
 #helpBox{
 position:fixed;right:10px;bottom:82px;width:94%;max-width:430px;border-radius:20px;padding:18px;
 box-shadow:0 18px 45px rgba(0,0,0,.4);display:none;z-index:10;border:1px solid #d4af37;color:#fff;
-background:rgba(4,47,36,.88)
+background:rgba(4,47,36,.88);max-height:85vh;overflow:auto
 }
 .chat{text-align:left;max-height:300px;overflow:auto;padding:4px;color:#111}
 .mine{background:#dcf8c6;border-radius:12px;padding:9px;margin:6px 0 6px 40px}
@@ -180,6 +180,10 @@ img.scan{width:100%;max-width:320px;border-radius:14px;border:2px solid #d4af37}
 <div class="chat" id="chatMsgs"></div>
 <label>Message</label>
 <input id="chatText" placeholder="Write message">
+<label>Photo / Video</label>
+<input id="chatFile" type="file" accept="image/*,video/*,audio/*">
+<button class="grey" id="recBtn" onclick="toggleRecord()">🎤 Voice Record</button>
+<p id="mediaMsg"></p>
 <button class="green" onclick="sendChat()">Send</button>
 <button class="red" onclick="deleteMyChat()">Delete My Chat</button>
 <button class="grey" onclick="toggleHelp()">Close</button>
@@ -212,7 +216,6 @@ accprovider.innerHTML="";
 list.forEach(function(x){accprovider.innerHTML+="<option>"+x+"</option>"});
 }
 fillProviders();
-
 function exists(field,value){
 return db.collection("qaris").where(field,"==",value).get().then(function(s){return !s.empty});
 }
@@ -379,9 +382,7 @@ stmsg.innerText="Student request submitted. Please wait for Owner approval.";
 stname.value="";stnumber.value="";
 }).catch(function(e){stmsg.style.color="red";stmsg.innerText="Error: "+e.message});
 }
-function identityValue(){
-return chatIdentity.value.trim();
-}
+function identityValue(){return chatIdentity.value.trim()}
 function chatId(){
 var v=identityValue().replace(/[^0-9]/g,"");
 return v?"identity_"+v:"";
@@ -395,6 +396,12 @@ chatIdentity.value=me?me.qariId:(localStorage.getItem("helplineIdentity")||"");
 loadChat();
 }
 }
+function mediaHtml(m){
+if(m.type=="image")return "<img src='"+m.data+"' style='width:100%;border-radius:10px'>"+esc(m.text||"");
+if(m.type=="video")return "<video controls src='"+m.data+"' style='width:100%;border-radius:10px'></video>"+esc(m.text||"");
+if(m.type=="audio")return "<audio controls src='"+m.data+"' style='width:100%'></audio>"+esc(m.text||"");
+return esc(m.text||"");
+}
 function loadChat(){
 var id=chatId();
 if(!id){chatMsgs.innerHTML="Enter Qari ID or Mobile No";return}
@@ -405,21 +412,68 @@ var cleared=doc.exists?(doc.data().userClearedAt||0):0;
 return db.collection("helplineChats").doc(id).collection("messages").orderBy("t").get().then(function(ms){
 var h="";
 ms.forEach(function(d){var m=d.data();
-if(m.t>cleared)h+="<div class='"+(m.from=="owner"?"their":"mine")+"'>"+esc(m.text)+"</div>";
+if(m.t>cleared)h+="<div class='"+(m.from=="owner"?"their":"mine")+"'>"+mediaHtml(m)+"</div>";
 });
 chatMsgs.innerHTML=h||"No message yet";
 chatMsgs.scrollTop=chatMsgs.scrollHeight;
 });
 }).catch(function(e){chatMsgs.innerHTML="Error: "+esc(e.message)});
 }
+var recorder=null,voiceChunks=[],voiceBlob=null;
+function toggleRecord(){
+if(recorder&&recorder.state=="recording"){recorder.stop();return}
+navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+voiceChunks=[];voiceBlob=null;
+recorder=new MediaRecorder(stream);
+recorder.ondataavailable=function(e){voiceChunks.push(e.data)};
+recorder.onstop=function(){
+voiceBlob=new Blob(voiceChunks,{type:recorder.mimeType||"audio/webm"});
+stream.getTracks().forEach(function(t){t.stop()});
+recBtn.innerText="🎤 Voice Record";
+mediaMsg.innerText="Voice ready. Ab Send dabayen";
+};
+recorder.start();
+recBtn.innerText="⏹ Stop Recording";
+mediaMsg.innerText="Recording...";
+setTimeout(function(){if(recorder&&recorder.state=="recording")recorder.stop()},60000);
+}).catch(function(){alert("Mic ki ijazat den")});
+}
+function fileToData(file){
+return new Promise(function(resolve,reject){
+if(file.type.indexOf("image")==0){readImg({files:[file]}).then(resolve,reject);return}
+if(file.size>700000){reject(new Error("Video/Audio bohat bara hai, chota bhejen"));return}
+var r=new FileReader();
+r.onload=function(){resolve(r.result)};
+r.onerror=function(){reject(new Error("File nahi khul rahi"))};
+r.readAsDataURL(file);
+});
+}
+function blobToData(blob){
+return new Promise(function(resolve,reject){
+if(blob.size>700000){reject(new Error("Voice bohat lambi hai, choti bhejen"));return}
+var r=new FileReader();
+r.onload=function(){resolve(r.result)};
+r.onerror=function(){reject(new Error("Voice nahi khul rahi"))};
+r.readAsDataURL(blob);
+});
+}
 function sendChat(){
 var identity=identityValue();
 var text=chatText.value.trim();
+var file=chatFile.files[0];
 if(!identity){alert("Enter Qari ID or Mobile No");return}
-if(!text){alert("Write message");return}
+if(!text&&!file&&!voiceBlob){alert("Write message");return}
 var id=chatId();
 localStorage.setItem("helplineIdentity",identity);
-db.collection("helplineChats").doc(id).get().then(function(doc){
+mediaMsg.innerText="Please wait...";
+var prep;
+if(voiceBlob)prep=blobToData(voiceBlob).then(function(d){return{type:"audio",data:d}});
+else if(file)prep=fileToData(file).then(function(d){
+return{type:file.type.indexOf("image")==0?"image":file.type.indexOf("video")==0?"video":"audio",data:d};
+});
+else prep=Promise.resolve({type:"text",data:""});
+prep.then(function(media){
+return db.collection("helplineChats").doc(id).get().then(function(doc){
 var unread=doc.exists?Number(doc.data().unreadOwner||0):0;
 return db.collection("helplineChats").doc(id).set({
 identity:identity,
@@ -427,15 +481,17 @@ name:me?me.fullName:identity,
 email:me?me.email:"",
 mobile:me?me.mobile:identity,
 qariId:me?me.qariId:identity,
-lastMessage:text,updatedAt:Date.now(),ownerDeleted:false,
+lastMessage:text||media.type,updatedAt:Date.now(),ownerDeleted:false,
 unreadOwner:unread+1
 },{merge:true});
 }).then(function(){
 return db.collection("helplineChats").doc(id).collection("messages").add({
-from:"user",text:text,t:Date.now()
+from:"user",text:text,type:media.type,data:media.data,t:Date.now()
 });
-}).then(function(){chatText.value="";loadChat()})
-.catch(function(e){alert("Error: "+e.message)});
+});
+}).then(function(){
+chatText.value="";chatFile.value="";voiceBlob=null;mediaMsg.innerText="";loadChat();
+}).catch(function(e){mediaMsg.innerText="";alert("Error: "+e.message)});
 }
 function deleteMyChat(){
 var id=chatId();
