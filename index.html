@@ -4,47 +4,97 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INS Digital Network - Qari</title>
 <style>
-body{font-family:Arial;background:#eeeeee;text-align:center;padding:12px;padding-bottom:90px}
-.box{background:#fff;border-radius:15px;padding:18px;max-width:550px;margin:12px auto}
-h1,h2{color:#1a237e}
-input,select,button,textarea{width:94%;padding:12px;margin:6px;font-size:16px;box-sizing:border-box}
-button{background:#1a237e;color:#fff;border:0;border-radius:8px}
-.green{background:#128c4a}.red{background:#c62828}.grey{background:#555}
-.card{border:1px solid #ccc;border-radius:10px;padding:12px;margin:8px;text-align:left;line-height:1.7;overflow-x:auto}
-label{display:block;text-align:left;margin:8px 3% 0;font-weight:bold}
+*{box-sizing:border-box}
+body{
+font-family:Arial;text-align:center;padding:14px;padding-bottom:95px;margin:0;min-height:100vh;
+background:
+radial-gradient(circle at 15% 10%,rgba(212,175,55,.35),transparent 28%),
+radial-gradient(circle at 85% 90%,rgba(18,140,74,.35),transparent 30%),
+repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 18px),
+repeating-linear-gradient(-45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 18px),
+linear-gradient(160deg,#071a3a,#0b3d5c 55%,#064e3b);
+}
+.box{
+position:relative;overflow:hidden;background:rgba(255,255,255,.97);border-radius:20px;
+padding:24px 18px 18px;max-width:550px;margin:16px auto;
+box-shadow:0 18px 40px rgba(0,0,0,.35);border:1px solid rgba(212,175,55,.65)
+}
+.box:before{
+content:"";position:absolute;left:0;right:0;top:0;height:10px;
+background:repeating-linear-gradient(45deg,#d4af37 0 14px,#0b3d5c 14px 28px,#128c4a 28px 42px)
+}
+.box:after{
+content:"✦ ✦ ✦";display:block;color:#d4af37;letter-spacing:8px;margin-top:14px;font-size:14px
+}
+.theme-home{background:linear-gradient(180deg,#ffffff,#eef4ff)}
+.theme-other{background:linear-gradient(180deg,#ffffff,#e6fff7)}
+.theme-qari{background:linear-gradient(180deg,#ffffff,#ecfdf3)}
+.theme-login{background:linear-gradient(180deg,#ffffff,#f3efff)}
+.theme-signup{background:linear-gradient(180deg,#ffffff,#fff7e6)}
+.theme-dash{background:linear-gradient(180deg,#ffffff,#e8fbff)}
+.theme-student{background:linear-gradient(180deg,#ffffff,#fff0f6)}
+h1{color:#0b2a5b;font-size:32px;margin:12px 0}
+h2{color:#0b3d5c;margin:12px 0}
+h3{color:#128c4a}
+input,select,button,textarea{
+width:94%;padding:13px;margin:6px;font-size:16px;border-radius:10px
+}
+input,select,textarea{border:1px solid #b8c4d6;background:#fbfdff}
+input:focus,select:focus,textarea:focus{outline:2px solid #d4af37;border-color:#d4af37}
+button{
+background:linear-gradient(135deg,#123c8c,#0b6e4f);color:#fff;border:0;
+font-weight:bold;box-shadow:0 6px 14px rgba(11,61,92,.28);cursor:pointer
+}
+.green{background:linear-gradient(135deg,#0f9d58,#0b6e4f)}
+.red{background:linear-gradient(135deg,#d32f2f,#8e1414)}
+.grey{background:linear-gradient(135deg,#667085,#344054)}
+.card{
+border:1px solid #d7deea;border-radius:14px;padding:12px;margin:8px;text-align:left;
+line-height:1.7;overflow-x:auto;background:linear-gradient(180deg,#fff,#f4f8ff)
+}
+label{display:block;text-align:left;margin:8px 3% 0;font-weight:bold;color:#0b3d5c}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{border:1px solid #ccc;padding:7px;text-align:left}
-#helpBtn{position:fixed;right:15px;bottom:15px;width:auto;padding:16px 22px;border-radius:30px;font-weight:bold;z-index:9}
-#helpBox{position:fixed;right:10px;bottom:80px;width:92%;max-width:420px;background:#fff;border-radius:15px;padding:15px;box-shadow:0 0 15px #999;display:none;z-index:10}
-.chat{text-align:left;max-height:300px;overflow:auto}
-.mine{background:#dcf8c6;border-radius:10px;padding:8px;margin:6px 0 6px 40px}
-.their{background:#f1f1f1;border-radius:10px;padding:8px;margin:6px 40px 6px 0}
+#helpBtn{
+position:fixed;right:15px;bottom:15px;width:auto;padding:16px 24px;border-radius:30px;
+font-weight:bold;z-index:9;background:linear-gradient(135deg,#25d366,#128c4a)
+}
+#helpBox{
+position:fixed;right:10px;bottom:82px;width:94%;max-width:430px;border-radius:20px;padding:18px;
+box-shadow:0 18px 45px rgba(0,0,0,.4);display:none;z-index:10;border:1px solid #d4af37;
+background:
+radial-gradient(circle at 90% 0%,rgba(37,211,102,.22),transparent 35%),
+linear-gradient(180deg,#ffffff,#eafff1)
+}
+.chat{text-align:left;max-height:300px;overflow:auto;padding:4px}
+.mine{background:#dcf8c6;border-radius:12px;padding:9px;margin:6px 0 6px 40px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.their{background:#ffffff;border:1px solid #e1e7ef;border-radius:12px;padding:9px;margin:6px 40px 6px 0;box-shadow:0 2px 6px rgba(0,0,0,.08)}
 .msg{color:red}
-img.scan{width:100%;max-width:320px;border-radius:10px}
+img.scan{width:100%;max-width:320px;border-radius:14px;border:2px solid #d4af37}
 </style>
 </head>
 <body>
 
-<div class="box" id="homeBox">
+<div class="box theme-home" id="homeBox">
 <h1>INS Digital Network</h1>
 <button onclick="show('qariHome')">Qari Account</button>
 <button class="green" onclick="show('otherBox')">Other Services</button>
 </div>
 
-<div class="box" id="otherBox" style="display:none">
+<div class="box theme-other" id="otherBox" style="display:none">
 <h2>Other Services</h2>
 <p>Dashboard</p>
 <button class="grey" onclick="show('homeBox')">Back</button>
 </div>
 
-<div class="box" id="qariHome" style="display:none">
+<div class="box theme-qari" id="qariHome" style="display:none">
 <h2>Qari Account</h2>
 <button onclick="show('signup1')">Sign Up</button>
 <button class="green" onclick="show('loginBox')">Log In</button>
 <button class="grey" onclick="show('homeBox')">Back</button>
 </div>
 
-<div class="box" id="loginBox" style="display:none">
+<div class="box theme-login" id="loginBox" style="display:none">
 <h2>Qari Log In</h2>
 <input id="lemail" type="email" placeholder="Gmail">
 <input id="lpass" type="password" placeholder="Password">
@@ -53,7 +103,7 @@ img.scan{width:100%;max-width:320px;border-radius:10px}
 <button class="grey" onclick="show('qariHome')">Back</button>
 </div>
 
-<div class="box" id="signup1" style="display:none">
+<div class="box theme-signup" id="signup1" style="display:none">
 <h2>Sign Up - Step 1</h2>
 <input id="semail" type="email" placeholder="Gmail">
 <input id="spass" type="password" placeholder="Password">
@@ -63,7 +113,7 @@ img.scan{width:100%;max-width:320px;border-radius:10px}
 <button class="grey" onclick="show('qariHome')">Back</button>
 </div>
 
-<div class="box" id="signup2" style="display:none">
+<div class="box theme-signup" id="signup2" style="display:none">
 <h2>Sign Up - Step 2</h2>
 <input id="fname" placeholder="Full Name">
 <input id="father" placeholder="Father Name">
@@ -86,7 +136,7 @@ img.scan{width:100%;max-width:320px;border-radius:10px}
 <button class="grey" onclick="show('signup1')">Back</button>
 </div>
 
-<div class="box" id="signup3" style="display:none">
+<div class="box theme-signup" id="signup3" style="display:none">
 <h2>Sign Up - Step 3</h2>
 <label>Your Picture</label><input id="photo" type="file" accept="image/*">
 <label>CNIC Front</label><input id="cnicfront" type="file" accept="image/*">
@@ -102,7 +152,7 @@ img.scan{width:100%;max-width:320px;border-radius:10px}
 <button class="grey" onclick="show('signup2')">Back</button>
 </div>
 
-<div class="box" id="dashBox" style="display:none">
+<div class="box theme-dash" id="dashBox" style="display:none">
 <h2 id="qname"></h2>
 <button onclick="activeStatus()">Active Status</button>
 <button class="green" onclick="openCreate()">Create New Student</button>
@@ -110,7 +160,7 @@ img.scan{width:100%;max-width:320px;border-radius:10px}
 <div id="activeBox"></div>
 </div>
 
-<div class="box" id="createBox" style="display:none">
+<div class="box theme-student" id="createBox" style="display:none">
 <h2>Create New Student</h2>
 <label>Qari ID</label><input id="stqariid" readonly>
 <label>Student No.</label><input id="stno" readonly>
@@ -129,10 +179,13 @@ img.scan{width:100%;max-width:320px;border-radius:10px}
 <button class="grey" onclick="show('dashBox')">Back</button>
 </div>
 
-<button id="helpBtn" class="green" onclick="toggleHelp()">Helpline</button>
+<button id="helpBtn" onclick="toggleHelp()">Helpline</button>
 <div id="helpBox">
 <h2>Helpline</h2>
+<label>Enter Qari ID or Mobile No</label>
+<input id="chatIdentity" placeholder="Enter Qari ID or Mobile No" onchange="loadChat()">
 <div class="chat" id="chatMsgs"></div>
+<label>Message</label>
 <input id="chatText" placeholder="Write message">
 <button class="green" onclick="sendChat()">Send</button>
 <button class="red" onclick="deleteMyChat()">Delete My Chat</button>
@@ -153,7 +206,10 @@ appId:"1:653022256355:web:38ea8b5dd65014c19eb9d6"
 var db=firebase.firestore();
 var me=null;
 var boxes=["homeBox","otherBox","qariHome","loginBox","signup1","signup2","signup3","dashBox","createBox"];
-function show(id){boxes.forEach(function(b){document.getElementById(b).style.display=b==id?"block":"none"})}
+function show(id){
+boxes.forEach(function(b){document.getElementById(b).style.display=b==id?"block":"none"});
+window.scrollTo(0,0);
+}
 function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 var mobiles=["JazzCash","EasyPaisa","Raast","SadaPay","NayaPay","UPaisa","Other Mobile Account"];
 var banks=["Meezan Bank","HBL","MCB Bank","UBL","Allied Bank","Bank Alfalah","Faysal Bank","Askari Bank","Bank of Punjab","National Bank of Pakistan","Habib Metropolitan Bank","JS Bank","Soneri Bank","Summit Bank","BankIslami","Dubai Islamic Bank","Al Baraka Bank","Standard Chartered","Other Bank"];
@@ -249,7 +305,7 @@ msg3.innerText="Request submitted. Please wait for Owner approval. Your Qari ID 
 submitBtn.disabled=false;
 msg3.style.color="red";msg3.innerText="Error: "+e.message;
 });
-  }
+}
 function qariLogin(){
 lmsg.innerText="Please wait...";
 db.collection("qaris").where("email","==",lemail.value.trim().toLowerCase()).get().then(function(s){
@@ -330,18 +386,27 @@ stmsg.innerText="Student request submitted. Please wait for Owner approval.";
 stname.value="";stnumber.value="";
 }).catch(function(e){stmsg.style.color="red";stmsg.innerText="Error: "+e.message});
 }
+function identityValue(){
+return chatIdentity.value.trim();
+}
 function chatId(){
-if(me)return "qari_"+me.qariId;
-var id=localStorage.getItem("guestChatId");
-if(!id){id="guest_"+Date.now();localStorage.setItem("guestChatId",id)}
-return id;
+var v=identityValue().replace(/[^0-9]/g,"");
+return v?"identity_"+v:"";
 }
 function toggleHelp(){
 helpBox.style.display=helpBox.style.display=="block"?"none":"block";
-if(helpBox.style.display=="block")loadChat();
+if(helpBox.style.display=="block"){
+if(!chatIdentity.value){
+chatIdentity.value=me?me.qariId:(localStorage.getItem("helplineIdentity")||"");
+}
+loadChat();
+}
 }
 function loadChat(){
 var id=chatId();
+if(!id){chatMsgs.innerHTML="Enter Qari ID or Mobile No";return}
+localStorage.setItem("helplineIdentity",identityValue());
+chatMsgs.innerHTML="Please wait...";
 db.collection("helplineChats").doc(id).get().then(function(doc){
 var cleared=doc.exists?(doc.data().userClearedAt||0):0;
 return db.collection("helplineChats").doc(id).collection("messages").orderBy("t").get().then(function(ms){
@@ -355,12 +420,24 @@ chatMsgs.scrollTop=chatMsgs.scrollHeight;
 }).catch(function(e){chatMsgs.innerHTML="Error: "+esc(e.message)});
 }
 function sendChat(){
-var text=chatText.value.trim();if(!text)return;
+var identity=identityValue();
+var text=chatText.value.trim();
+if(!identity){alert("Enter Qari ID or Mobile No");return}
+if(!text){alert("Write message");return}
 var id=chatId();
-db.collection("helplineChats").doc(id).set({
-name:me?me.fullName:"Guest",email:me?me.email:"",mobile:me?me.mobile:"",
-qariId:me?me.qariId:"",lastMessage:text,updatedAt:Date.now(),ownerDeleted:false
-},{merge:true}).then(function(){
+localStorage.setItem("helplineIdentity",identity);
+db.collection("helplineChats").doc(id).get().then(function(doc){
+var unread=doc.exists?Number(doc.data().unreadOwner||0):0;
+return db.collection("helplineChats").doc(id).set({
+identity:identity,
+name:me?me.fullName:identity,
+email:me?me.email:"",
+mobile:me?me.mobile:identity,
+qariId:me?me.qariId:identity,
+lastMessage:text,updatedAt:Date.now(),ownerDeleted:false,
+unreadOwner:unread+1
+},{merge:true});
+}).then(function(){
 return db.collection("helplineChats").doc(id).collection("messages").add({
 from:"user",text:text,t:Date.now()
 });
@@ -368,8 +445,10 @@ from:"user",text:text,t:Date.now()
 .catch(function(e){alert("Error: "+e.message)});
 }
 function deleteMyChat(){
+var id=chatId();
+if(!id){alert("Enter Qari ID or Mobile No");return}
 if(confirm("Delete chat from your side?")){
-db.collection("helplineChats").doc(chatId()).set({userClearedAt:Date.now()},{merge:true}).then(loadChat);
+db.collection("helplineChats").doc(id).set({userClearedAt:Date.now()},{merge:true}).then(loadChat);
 }
 }
 </script>
