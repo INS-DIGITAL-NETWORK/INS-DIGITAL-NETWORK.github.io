@@ -225,14 +225,14 @@ submitBtn.disabled=true;
 msg3.style.color="green";
 msg3.innerText="Please wait... Your request is being submitted.";
 Promise.all([readImg(photo),readImg(cnicfront),readImg(cnicback),readImg(feeslip)]).then(function(imgs){
-var counter=db.collection("counters").doc("qari");
-return db.runTransaction(function(tx){
-return tx.get(counter).then(function(doc){
-var next=doc.exists?(doc.data().next||2501):2501;
-tx.set(counter,{next:next+1});
-return next;
+return db.collection("qaris").get().then(function(s){
+var used={};
+s.forEach(function(d){
+var id=Number(d.data().qariId);
+if(id)used[id]=1;
 });
-}).then(function(qid){
+var qid=2501;
+while(used[qid])qid++;
 return db.collection("qaris").add({
 qariId:qid,email:semail.value.trim().toLowerCase(),password:spass.value,
 fullName:fname.value,fatherName:father.value,dob:dob.value,cnic:cnic.value.trim(),
@@ -249,7 +249,7 @@ msg3.innerText="Request submitted. Please wait for Owner approval. Your Qari ID 
 submitBtn.disabled=false;
 msg3.style.color="red";msg3.innerText="Error: "+e.message;
 });
-}
+  }
 function qariLogin(){
 lmsg.innerText="Please wait...";
 db.collection("qaris").where("email","==",lemail.value.trim().toLowerCase()).get().then(function(s){
