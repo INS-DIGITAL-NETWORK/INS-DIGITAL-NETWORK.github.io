@@ -5,425 +5,195 @@
 <title>INS Digital Network</title>
 <style>
 *{box-sizing:border-box}
-body{
-font-family:Arial;text-align:center;padding:14px;margin:0;min-height:100vh;color:#fff;
-background:
-radial-gradient(circle at 15% 10%,rgba(212,175,55,.45),transparent 28%),
-radial-gradient(circle at 85% 90%,rgba(18,140,74,.45),transparent 30%),
-repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 2px,transparent 2px 18px),
-repeating-linear-gradient(-45deg,rgba(255,255,255,.06) 0 2px,transparent 2px 18px),
-linear-gradient(160deg,#071a3a,#0b3d5c 55%,#064e3b)
-}
-.box{
-position:relative;overflow:hidden;border-radius:20px;padding:24px 18px 18px;
-max-width:550px;margin:16px auto;background:rgba(7,26,58,.48);
-box-shadow:0 18px 40px rgba(0,0,0,.35);border:1px solid rgba(212,175,55,.8)
-}
-.box:before{
-content:"";position:absolute;left:0;right:0;top:0;height:10px;
-background:repeating-linear-gradient(45deg,#d4af37 0 14px,#0b3d5c 14px 28px,#128c4a 28px 42px)
-}
+body{font-family:Arial;text-align:center;padding:14px;margin:0;min-height:100vh;color:#fff;background:radial-gradient(circle at 15% 10%,rgba(212,175,55,.45),transparent 28%),radial-gradient(circle at 85% 90%,rgba(18,140,74,.45),transparent 30%),repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 2px,transparent 2px 18px),repeating-linear-gradient(-45deg,rgba(255,255,255,.06) 0 2px,transparent 2px 18px),linear-gradient(160deg,#071a3a,#0b3d5c 55%,#064e3b)}
+.box{position:relative;overflow:hidden;border-radius:20px;padding:24px 18px 18px;max-width:550px;margin:16px auto;background:rgba(7,26,58,.48);box-shadow:0 18px 40px rgba(0,0,0,.35);border:1px solid rgba(212,175,55,.8)}
+.box:before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(45deg,#d4af37 0 14px,#0b3d5c 14px 28px,#128c4a 28px 42px)}
 .box:after{content:"✦ ✦ ✦";display:block;color:#d4af37;letter-spacing:8px;margin-top:14px;font-size:14px}
-.t1{background:rgba(11,42,91,.55)}.t2{background:rgba(6,78,59,.55)}
-.t3{background:rgba(76,29,149,.5)}.t4{background:rgba(154,52,18,.5)}
-.t5{background:rgba(8,145,178,.45)}.t6{background:rgba(190,24,93,.45)}
-.t7{background:rgba(22,101,52,.55)}.t8{background:rgba(4,47,36,.65)}
-h1{color:#f5d76e;font-size:30px;margin:12px 0}
-h2{color:#fff;margin:12px 0}
-h3{color:#7dffb0}
+.t1{background:rgba(11,42,91,.55)}.t2{background:rgba(6,78,59,.55)}.t3{background:rgba(76,29,149,.5)}.t4{background:rgba(154,52,18,.5)}.t5{background:rgba(8,145,178,.45)}.t6{background:rgba(190,24,93,.45)}.t7{background:rgba(22,101,52,.55)}
+h1{color:#f5d76e;font-size:30px;margin:12px 0}h2{color:#fff;margin:12px 0}h3{color:#7dffb0}
 input,select,button,textarea{width:94%;padding:13px;margin:6px;font-size:16px;border-radius:10px}
 input,select,textarea{border:1px solid rgba(212,175,55,.7);background:rgba(255,255,255,.94);color:#111}
-button{
-position:relative;background:linear-gradient(135deg,#123c8c,#0b6e4f);color:#fff;
-border:1px solid rgba(212,175,55,.6);font-weight:bold;cursor:pointer;
-box-shadow:0 6px 14px rgba(0,0,0,.35)
-}
-.green{background:linear-gradient(135deg,#0f9d58,#0b6e4f)}
-.red{background:linear-gradient(135deg,#d32f2f,#8e1414)}
-.grey{background:linear-gradient(135deg,#667085,#344054)}
-.badge{
-position:absolute;right:10px;top:10px;
-background:#ff3b30;color:#fff;border-radius:50%;min-width:28px;height:28px;
-line-height:28px;text-align:center;font-size:15px;padding:0 6px;display:none;
-box-shadow:0 3px 8px rgba(0,0,0,.4)
-}
-.card{
-border:1px solid rgba(212,175,55,.6);border-radius:14px;padding:12px;margin:8px;
-text-align:left;line-height:1.7;word-break:break-word;background:rgba(255,255,255,.12);color:#fff
-}
-.card button{width:47%;padding:10px}
-.card img{width:100%;border-radius:10px;margin:6px 0;border:2px solid rgba(212,175,55,.7)}
+button{position:relative;background:linear-gradient(135deg,#123c8c,#0b6e4f);color:#fff;border:1px solid rgba(212,175,55,.6);font-weight:bold;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.green{background:linear-gradient(135deg,#0f9d58,#0b6e4f)}.red{background:linear-gradient(135deg,#d32f2f,#8e1414)}.grey{background:linear-gradient(135deg,#667085,#344054)}
+.badge{position:absolute;right:10px;top:10px;background:#ff3b30;color:#fff;border-radius:50%;min-width:28px;height:28px;line-height:28px;text-align:center;font-size:15px;padding:0 6px;display:none;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.card{border:1px solid rgba(212,175,55,.6);border-radius:14px;padding:12px;margin:8px;text-align:left;line-height:1.7;word-break:break-word;background:rgba(255,255,255,.12);color:#fff}
+.card button{width:47%;padding:10px}.card img{width:100%;border-radius:10px;margin:6px 0;border:2px solid rgba(212,175,55,.7)}
 label{display:block;text-align:left;margin:8px 3% 0;font-weight:bold;color:#f5d76e}
-#dashBox{display:none}#applyBox{display:none}
-#msg,#amsg{color:#ffb3b3}
-hr{border:1px solid rgba(212,175,55,.6)}
-.logo{
-width:78px;height:78px;margin:8px auto;border-radius:50%;
-background:radial-gradient(circle at 30% 30%,#f5d76e,#d4af37 55%,#8a6d1f);
-color:#071a3a;font-size:24px;font-weight:bold;
-display:flex;align-items:center;justify-content:center;
-border:3px solid #fff;box-shadow:0 10px 22px rgba(0,0,0,.4)
-}
+#dashBox{display:none}#applyBox{display:none}#msg,#amsg{color:#ffb3b3}hr{border:1px solid rgba(212,175,55,.6)}
+.logo{width:78px;height:78px;margin:8px auto;border-radius:50%;background:radial-gradient(circle at 30% 30%,#f5d76e,#d4af37 55%,#8a6d1f);color:#071a3a;font-size:24px;font-weight:bold;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 10px 22px rgba(0,0,0,.4)}
 #wel{color:#dbeafe;font-size:14px;margin:4px 0 10px}
-.secTitle{
-text-align:left;margin:20px 4px 8px;color:#f5d76e;
-font-size:15px;letter-spacing:1px;text-transform:uppercase
-}
-.secTitle:after{
-content:"";display:block;height:2px;margin-top:6px;border-radius:2px;
-background:linear-gradient(90deg,#d4af37,transparent)
-}
+.secTitle{text-align:left;margin:20px 4px 8px;color:#f5d76e;font-size:15px;letter-spacing:1px;text-transform:uppercase}
+.secTitle:after{content:"";display:block;height:2px;margin-top:6px;border-radius:2px;background:linear-gradient(90deg,#d4af37,transparent)}
 .menuGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.menuCard{
-width:100%;margin:0;padding:20px 10px 16px;border-radius:18px;
-border:1px solid rgba(255,255,255,.35);color:#fff;text-align:center;
-box-shadow:0 10px 20px rgba(0,0,0,.35)
-}
-.menuCard .icon{font-size:34px;display:block;margin-bottom:8px}
-.menuCard .name{font-size:16px;display:block;line-height:1.35}
-.menuCard .sub{font-size:12px;font-weight:normal;opacity:.85;display:block;margin-top:4px}
-.cNew{background:linear-gradient(145deg,#7c3aed,#4c1d95)}
-.cQari{background:linear-gradient(145deg,#db2777,#831843)}
-.cStudent{background:linear-gradient(145deg,#2563eb,#1e3a8a)}
-.cMonthly{background:linear-gradient(145deg,#f59e0b,#92400e)}
-.cOld{background:linear-gradient(145deg,#0891b2,#164e63)}
-.cRecord{background:linear-gradient(145deg,#16a34a,#14532d)}
-.cNotes{background:linear-gradient(145deg,#b45309,#451a03)}
-.cHelp{
-width:100%;margin:0;padding:20px;border-radius:18px;text-align:left;
-background:linear-gradient(135deg,#25d366,#075e54);
-border:1px solid rgba(255,255,255,.4);font-size:19px;
-box-shadow:0 12px 24px rgba(0,0,0,.4)
-}
+.menuCard{width:100%;margin:0;padding:20px 10px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.35);color:#fff;text-align:center;box-shadow:0 10px 20px rgba(0,0,0,.35)}
+.menuCard .icon{font-size:34px;display:block;margin-bottom:8px}.menuCard .name{font-size:16px;display:block;line-height:1.35}.menuCard .sub{font-size:12px;font-weight:normal;opacity:.85;display:block;margin-top:4px}
+.cNew{background:linear-gradient(145deg,#7c3aed,#4c1d95)}.cQari{background:linear-gradient(145deg,#db2777,#831843)}.cStudent{background:linear-gradient(145deg,#2563eb,#1e3a8a)}.cMonthly{background:linear-gradient(145deg,#f59e0b,#92400e)}.cOld{background:linear-gradient(145deg,#0891b2,#164e63)}.cTax{background:linear-gradient(145deg,#dc2626,#7f1d1d)}.cRecord{background:linear-gradient(145deg,#16a34a,#14532d)}.cNotes{background:linear-gradient(145deg,#b45309,#451a03)}
+.cHelp{width:100%;margin:0;padding:20px;border-radius:18px;text-align:left;background:linear-gradient(135deg,#25d366,#075e54);border:1px solid rgba(255,255,255,.4);font-size:19px;box-shadow:0 12px 24px rgba(0,0,0,.4)}
 .cHelp .sub{font-size:13px;font-weight:normal;opacity:.9;display:block;margin-top:4px}
-.cLogout{
-width:100%;margin:18px 0 0;padding:15px;border-radius:16px;
-background:transparent;border:2px solid rgba(255,120,120,.8);color:#ffb3b3;
-box-shadow:none;font-size:17px
-}
-.waPage{
-max-width:550px;margin:8px auto;border-radius:18px;overflow:hidden;
-background:#fff;color:#111;text-align:left;box-shadow:0 18px 45px rgba(0,0,0,.45)
-}
-.waHead{
-background:#075e54;color:#fff;padding:12px;
-display:flex;align-items:center;gap:10px;text-align:left
-}
-.waHead b{font-size:18px;flex:1;word-break:break-word}
-.waHead button{
-width:auto;margin:0;padding:6px 10px;background:transparent;
-border:0;box-shadow:none;font-size:20px
-}
-.chatRow{
-display:flex;align-items:center;gap:12px;padding:12px;
-border-bottom:1px solid #eee;cursor:pointer;background:#fff
-}
-.avatar{
-width:50px;height:50px;border-radius:50%;flex:none;
-background:#25d366;color:#fff;font-size:24px;
-display:flex;align-items:center;justify-content:center
-}
-.chatInfo{flex:1;min-width:0}
-.chatInfo b{display:block;font-size:17px;color:#111}
-.chatInfo span{
-display:block;color:#667781;font-size:14px;
-white-space:nowrap;overflow:hidden;text-overflow:ellipsis
-}
-.unread{
-background:#25d366;color:#fff;border-radius:50%;
-min-width:24px;height:24px;line-height:24px;
-text-align:center;font-size:13px;padding:0 5px;flex:none
-}
-.delBtn{
-width:36px;height:36px;margin:0;padding:0;border-radius:50%;flex:none;
-background:transparent;border:0;box-shadow:none;font-size:18px
-}
-.chat{
-height:62vh;overflow-y:auto;padding:10px;
-text-align:left;color:#111;background:#ece5dd
-}
-.mine{
-background:#dcf8c6;border-radius:10px;padding:8px;
-margin:6px 0 6px 55px;box-shadow:0 1px 1px rgba(0,0,0,.2);word-break:break-word
-}
-.their{
-background:#ffffff;border-radius:10px;padding:8px;
-margin:6px 55px 6px 0;box-shadow:0 1px 1px rgba(0,0,0,.2);word-break:break-word
-}
-.mine img,.their img,.mine video,.their video{width:100%;border-radius:8px}
-.mine audio,.their audio{width:230px;max-width:100%}
+.cLogout{width:100%;margin:18px 0 0;padding:15px;border-radius:16px;background:transparent;border:2px solid rgba(255,120,120,.8);color:#ffb3b3;box-shadow:none;font-size:17px}
+.waPage{max-width:550px;margin:8px auto;border-radius:18px;overflow:hidden;background:#fff;color:#111;text-align:left;box-shadow:0 18px 45px rgba(0,0,0,.45)}
+.waHead{background:#075e54;color:#fff;padding:12px;display:flex;align-items:center;gap:10px;text-align:left}
+.waHead b{font-size:18px;flex:1;word-break:break-word}.waHead button{width:auto;margin:0;padding:6px 10px;background:transparent;border:0;box-shadow:none;font-size:20px}
+.chatRow{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid #eee;cursor:pointer;background:#fff}
+.avatar{width:50px;height:50px;border-radius:50%;flex:none;background:#25d366;color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center}
+.chatInfo{flex:1;min-width:0}.chatInfo b{display:block;font-size:17px;color:#111}.chatInfo span{display:block;color:#667781;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.unread{background:#25d366;color:#fff;border-radius:50%;min-width:24px;height:24px;line-height:24px;text-align:center;font-size:13px;padding:0 5px;flex:none}
+.delBtn{width:36px;height:36px;margin:0;padding:0;border-radius:50%;flex:none;background:transparent;border:0;box-shadow:none;font-size:18px}
+.chat{height:62vh;overflow-y:auto;padding:10px;text-align:left;color:#111;background:#ece5dd}
+.mine{background:#dcf8c6;border-radius:10px;padding:8px;margin:6px 0 6px 55px;box-shadow:0 1px 1px rgba(0,0,0,.2);word-break:break-word}
+.their{background:#fff;border-radius:10px;padding:8px;margin:6px 55px 6px 0;box-shadow:0 1px 1px rgba(0,0,0,.2);word-break:break-word}
+.mine img,.their img,.mine video,.their video{width:100%;border-radius:8px}.mine audio,.their audio{width:230px;max-width:100%}
+.msgDel{width:auto;margin:4px 0 0;padding:2px 8px;border-radius:12px;float:right;background:rgba(0,0,0,.06);border:0;box-shadow:none;font-size:14px;color:#d32f2f}
+.blurMedia{filter:blur(22px);cursor:pointer}.mediaWrap{position:relative;overflow:hidden;border-radius:8px;clear:both}
+.mediaHint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.65);color:#fff;padding:10px 16px;border-radius:25px;font-size:15px;font-weight:bold;pointer-events:none;text-align:center}
+#viewer{position:fixed;left:0;right:0;top:0;bottom:0;background:#000;z-index:99;display:none;align-items:center;justify-content:center}
+#viewer img,#viewer video{max-width:100%;max-height:100%}
+#viewerClose{position:absolute;right:14px;top:14px;width:48px;height:48px;margin:0;border-radius:50%;background:rgba(255,255,255,.2);border:0;box-shadow:none;font-size:24px;color:#fff}
 .waBar{display:flex;align-items:center;gap:4px;padding:6px;background:#f0f0f0}
-.waInput{
-flex:1;display:flex;align-items:center;min-width:0;
-background:#fff;border-radius:25px;padding:2px 4px
-}
+.waInput{flex:1;display:flex;align-items:center;min-width:0;background:#fff;border-radius:25px;padding:2px 4px}
 .waInput input{flex:1;min-width:0;border:0;margin:0;padding:11px 4px;outline:0;width:auto}
-.iconBtn{
-width:34px;height:34px;margin:0;padding:0;border-radius:50%;flex:none;
-background:transparent;border:0;box-shadow:none;font-size:20px;color:#555
-}
-#sendBtnO,#recBtnO{
-width:44px;height:44px;margin:0;padding:0;border-radius:50%;
-background:#25d366;border:0;font-size:20px;flex:none
-}
-#emojiBoxO{
-display:none;background:#fff;padding:10px;
-font-size:26px;text-align:left;line-height:1.6
-}
-#emojiBoxO span{cursor:pointer}
+.iconBtn{width:34px;height:34px;margin:0;padding:0;border-radius:50%;flex:none;background:transparent;border:0;box-shadow:none;font-size:20px;color:#555}
+#sendBtnO,#recBtnO{width:44px;height:44px;margin:0;padding:0;border-radius:50%;background:#25d366;border:0;font-size:20px;flex:none}
+#emojiBoxO{display:none;background:#fff;padding:10px;font-size:26px;text-align:left;line-height:1.6}#emojiBoxO span{cursor:pointer}
 #mediaMsgO{color:#075e54;margin:2px;font-size:13px;background:#f0f0f0;text-align:center}
+.paidTag{color:#7dffb0;font-weight:bold}.unpaidTag{color:#ffb3b3;font-weight:bold}
 </style>
 </head>
 <body>
+<div class="box t2" id="applyBox"><h1>INS Digital Network</h1><p>New Account Form</p>
+<input id="aname" placeholder="Full Name"><input id="aphone" placeholder="Mobile Number">
+<input id="aaddr" placeholder="Address"><input id="aemail" type="email" placeholder="Email">
+<button onclick="sendReq()">Submit Request</button><p id="amsg"></p></div>
 
-<div class="box t2" id="applyBox">
-<h1>INS Digital Network</h1><p>New Account Form</p>
-<input id="aname" placeholder="Full Name">
-<input id="aphone" placeholder="Mobile Number">
-<input id="aaddr" placeholder="Address">
-<input id="aemail" type="email" placeholder="Email">
-<button onclick="sendReq()">Submit Request</button><p id="amsg"></p>
-</div>
-
-<div class="box t1" id="loginBox">
-<div class="logo">INS</div>
-<h1>INS Digital Network</h1><p>Owner Login</p>
-<input id="email" type="email" placeholder="Email">
-<input id="pass" type="password" placeholder="Password">
-<button onclick="login()">Login</button><p id="msg"></p>
-</div>
+<div class="box t1" id="loginBox"><div class="logo">INS</div><h1>INS Digital Network</h1><p>Owner Login</p>
+<input id="email" type="email" placeholder="Email"><input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Login</button><p id="msg"></p></div>
 
 <div id="dashBox">
-
 <div class="box t1 page" id="menuBox">
-<div class="logo">INS</div>
-<h2>Owner Dashboard</h2><p id="wel"></p>
-
+<div class="logo">INS</div><h2>Owner Dashboard</h2><p id="wel"></p>
 <div class="secTitle">📥 Requests</div>
 <div class="menuGrid">
-<button class="menuCard cNew" onclick="showPage('newReqBox')">
-<span class="icon">🆕</span><span class="name">New Requests</span>
-<span class="sub">New account form</span><span class="badge" id="bNew"></span>
-</button>
-<button class="menuCard cQari" onclick="showPage('qariReqBox')">
-<span class="icon">🕌</span><span class="name">Qari Requests</span>
-<span class="sub">Approve new Qari</span><span class="badge" id="bQari"></span>
-</button>
-<button class="menuCard cStudent" onclick="showPage('studentReqBox')">
-<span class="icon">🎓</span><span class="name">Student Requests</span>
-<span class="sub">Approve new Student</span><span class="badge" id="bStudent"></span>
-</button>
+<button class="menuCard cNew" onclick="showPage('newReqBox')"><span class="icon">🆕</span><span class="name">New Requests</span><span class="sub">New account form</span><span class="badge" id="bNew"></span></button>
+<button class="menuCard cQari" onclick="showPage('qariReqBox')"><span class="icon">🕌</span><span class="name">Qari Requests</span><span class="sub">Approve new Qari</span><span class="badge" id="bQari"></span></button>
+<button class="menuCard cStudent" onclick="showPage('studentReqBox')"><span class="icon">🎓</span><span class="name">Student Requests</span><span class="sub">Approve new Student</span><span class="badge" id="bStudent"></span></button>
+<button class="menuCard cTax" onclick="showPage('taxReqBox');loadTax()"><span class="icon">🧾</span><span class="name">Income Tax Requests</span><span class="sub">Check slip + Accept</span><span class="badge" id="bTax"></span></button>
 </div>
-
 <div class="secTitle">💰 Payments</div>
 <div class="menuGrid">
-<button class="menuCard cMonthly" onclick="showPage('monthlyBox')">
-<span class="icon">📅</span><span class="name">Monthly Payment</span>
-<span class="sub">Student fee + Income</span>
-</button>
-<button class="menuCard cOld" onclick="showPage('oldPayBox')">
-<span class="icon">🧾</span><span class="name">Old Payment Record</span>
-<span class="sub">Accounts history</span>
-</button>
+<button class="menuCard cMonthly" onclick="showPage('monthlyBox')"><span class="icon">📅</span><span class="name">Monthly Payment</span><span class="sub">Student Verified + Salary</span></button>
+<button class="menuCard cOld" onclick="showPage('oldPayBox')"><span class="icon">🧾</span><span class="name">Old Payment Record</span><span class="sub">Check by Qari ID + Month</span></button>
 </div>
-
 <div class="secTitle">📂 Record</div>
 <div class="menuGrid">
-<button class="menuCard cRecord" onclick="showPage('qariRecordBox')">
-<span class="icon">📖</span><span class="name">Qari Record</span>
-<span class="sub">Full record + Editing</span>
-</button>
-<button class="menuCard cNotes" onclick="showPage('notesBox')">
-<span class="icon">📝</span><span class="name">My Personal Notes</span>
-<span class="sub">Private notes</span>
-</button>
+<button class="menuCard cRecord" onclick="showPage('qariRecordBox')"><span class="icon">📖</span><span class="name">Qari Record</span><span class="sub">Full record + Editing</span></button>
+<button class="menuCard cNotes" onclick="showPage('notesBox')"><span class="icon">📝</span><span class="name">My Personal Notes</span><span class="sub">Private notes</span></button>
 </div>
-
 <div class="secTitle">💬 Helpline</div>
-<button class="cHelp" onclick="showPage('helpBox');loadChats()">
-💬 Helpline Chat
-<span class="sub">WhatsApp style chat — photo, video, voice, PDF</span>
-<span class="badge" id="bHelp"></span>
-</button>
-
+<button class="cHelp" onclick="showPage('helpBox');loadChats()">💬 Helpline Chat<span class="sub">WhatsApp style chat — photo, video, voice, PDF</span><span class="badge" id="bHelp"></span></button>
 <button class="cLogout" onclick="logout()">🚪 Logout</button>
 </div>
 
-<div class="box t2 page" id="newReqBox" style="display:none">
-<h2>New Requests</h2><div id="reqs"></div>
-<button class="grey" onclick="showPage('menuBox')">Back</button>
-</div>
-
-<div class="box t3 page" id="qariReqBox" style="display:none">
-<h2>Qari Requests</h2><div id="qreqs"></div>
-<button class="grey" onclick="showPage('menuBox')">Back</button>
-</div>
-
-<div class="box t6 page" id="studentReqBox" style="display:none">
-<h2>Student Requests</h2><div id="sreqs"></div>
-<button class="grey" onclick="showPage('menuBox')">Back</button>
-</div>
+<div class="box t2 page" id="newReqBox" style="display:none"><h2>New Requests</h2><div id="reqs"></div><button class="grey" onclick="showPage('menuBox')">Back</button></div>
+<div class="box t3 page" id="qariReqBox" style="display:none"><h2>Qari Requests</h2><div id="qreqs"></div><button class="grey" onclick="showPage('menuBox')">Back</button></div>
+<div class="box t6 page" id="studentReqBox" style="display:none"><h2>Student Requests</h2><div id="sreqs"></div><button class="grey" onclick="showPage('menuBox')">Back</button></div>
+<div class="box t4 page" id="taxReqBox" style="display:none"><h2>🧾 Income Tax Requests</h2><div id="taxReqs"></div><button class="grey" onclick="showPage('menuBox')">Back</button></div>
 
 <div class="box t4 page" id="monthlyBox" style="display:none">
 <h2>Monthly Payment</h2>
 <label>Qari ID</label><select id="pqari"></select>
 <label>Set Month</label><input id="pqmonth" type="month">
 <label>Student No.</label><input id="pqstudent" type="number" min="1" placeholder="Student No. 1, 2, 3">
-<label>Result</label>
-<select id="pqstatus"><option>Paid</option><option>Unpaid</option></select>
-<button onclick="saveQariPay()">Save Student Payment</button>
-<hr>
-<label>Monthly Income</label>
-<select id="incstatus"><option>Received</option><option>Not Received</option></select>
-<label>Income Amount</label>
-<input id="incamt" type="number" placeholder="Income Amount">
-<button class="green" onclick="saveIncome()">Save Monthly Income</button>
-<p id="paymsg"></p>
+<label>Result</label><select id="pqstatus"><option>Verified</option><option>Unverified</option></select>
+<button onclick="saveQariPay()">Save Student Payment</button><hr>
+<label>Monthly Salary / Income</label><select id="incstatus"><option>Received</option><option>Not Received</option></select>
+<label>Salary Amount</label><input id="incamt" type="number" placeholder="Salary Amount">
+<button class="green" onclick="saveIncome()">Save Monthly Salary</button><p id="paymsg"></p>
 <button class="grey" onclick="showPage('menuBox')">Back</button>
 </div>
 
 <div class="box t5 page" id="oldPayBox" style="display:none">
-<h2>Old Payment Record</h2>
-<select id="pcust"></select>
-<input id="pmonth" type="month">
-<input id="pamt" type="number" placeholder="Amount">
-<select id="pstatus"><option>Paid</option><option>Pending</option></select>
-<button onclick="savePay()">Save Payment</button>
-<h3 id="stats"></h3>
-<h2>Accounts</h2><div id="custs"></div>
+<h2>🧾 Old Payment Record</h2>
+<label>Qari ID</label><input id="oldQariId" type="number" placeholder="Qari ID likhen, maslan 2501">
+<label>Month</label><input id="oldMonth" type="month">
+<button class="green" onclick="checkRecord()">🔍 Check Record</button>
+<div id="oldResult"></div>
 <button class="grey" onclick="showPage('menuBox')">Back</button>
 </div>
 
-<div class="box t3 page" id="notesBox" style="display:none">
-<h2>My Personal Notes</h2>
-<textarea id="notes" rows="10" placeholder="Write notes here"></textarea>
-<button onclick="saveNotes()">Save Notes</button><p id="notemsg"></p>
-<button class="grey" onclick="showPage('menuBox')">Back</button>
-</div>
-
-<div class="box t7 page" id="qariRecordBox" style="display:none">
-<h2>Qari Record</h2><div id="qrecords"></div>
-<button class="grey" onclick="showPage('menuBox')">Back</button>
-</div>
-
-<div class="box t7 page" id="recordViewBox" style="display:none">
-<h2>Qari Record</h2><div id="recordView"></div>
-<button class="grey" onclick="showPage('qariRecordBox')">Back</button>
-</div>
-
-<div class="box t4 page" id="recordEditBox" style="display:none">
-<h2>Editing</h2><div id="recordEdit"></div>
-<button class="grey" onclick="showPage('recordViewBox')">Back</button>
-</div>
+<div class="box t3 page" id="notesBox" style="display:none"><h2>My Personal Notes</h2><textarea id="notes" rows="10" placeholder="Write notes here"></textarea><button onclick="saveNotes()">Save Notes</button><p id="notemsg"></p><button class="grey" onclick="showPage('menuBox')">Back</button></div>
+<div class="box t7 page" id="qariRecordBox" style="display:none"><h2>Qari Record</h2><div id="qrecords"></div><button class="grey" onclick="showPage('menuBox')">Back</button></div>
+<div class="box t7 page" id="recordViewBox" style="display:none"><h2>Qari Record</h2><div id="recordView"></div><button class="grey" onclick="showPage('qariRecordBox')">Back</button></div>
+<div class="box t4 page" id="recordEditBox" style="display:none"><h2>Editing</h2><div id="recordEdit"></div><button class="grey" onclick="showPage('recordViewBox')">Back</button></div>
 
 <div class="waPage page" id="helpBox" style="display:none">
-<div class="waHead">
-<button onclick="showPage('menuBox')">←</button>
-<b>💬 Helpline Chat</b>
-<button onclick="loadChats()">↻</button>
-</div>
-<div id="chats"></div>
-</div>
+<div class="waHead"><button onclick="showPage('menuBox')">←</button><b>💬 Helpline Chat</b><button onclick="loadChats()">↻</button></div>
+<div id="chats"></div></div>
 
 <div class="waPage page" id="chatBox" style="display:none">
-<div class="waHead">
-<button onclick="showPage('helpBox');loadChats()">←</button>
-<span style="font-size:26px">🟢</span>
-<b id="chatTitle">Helpline Chat</b>
-<button onclick="deleteChat(openChatId)">🗑</button>
-</div>
-<div class="chat" id="chatMsgsO"></div>
-<div id="emojiBoxO"></div>
-<p id="mediaMsgO"></p>
-<div class="waBar">
-<div class="waInput">
+<div class="waHead"><button onclick="showPage('helpBox');loadChats()">←</button><span style="font-size:26px">🟢</span><b id="chatTitle">Helpline Chat</b>
+<button onclick="blockChat()">🚫</button><button onclick="deleteChat(openChatId)">🗑</button></div>
+<div class="chat" id="chatMsgsO"></div><div id="emojiBoxO"></div><p id="mediaMsgO"></p>
+<div class="waBar"><div class="waInput">
 <button class="iconBtn" onclick="toggleEmojiO()">😊</button>
 <input id="replyText" placeholder="Message" onkeydown="if(event.key=='Enter')sendReply()">
 <button class="iconBtn" onclick="replyFile.click()">📎</button>
-<button class="iconBtn" onclick="replyCam.click()">📷</button>
-</div>
-<button id="recBtnO" onclick="toggleRecordO()">🎤</button>
-<button id="sendBtnO" onclick="sendReply()">➤</button>
-</div>
+<button class="iconBtn" onclick="replyCam.click()">📷</button></div>
+<button id="recBtnO" onclick="toggleRecordO()">🎤</button><button id="sendBtnO" onclick="sendReply()">➤</button></div>
 <input id="replyFile" type="file" accept="image/*,video/*,audio/*,.pdf" style="display:none" onchange="filePickedO()">
 <input id="replyCam" type="file" accept="image/*,video/*" capture="environment" style="display:none" onchange="camPickedO()">
 </div>
-
 </div>
+<div id="viewer" onclick="closeViewer()"><button id="viewerClose">✕</button><div id="viewerBody"></div></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-firebase.initializeApp({
-apiKey:"AIzaSyDt_jU5Q9ygBdIYyD371E0-UlpCmWlkNI8",
-authDomain:"ins-digital-network.firebaseapp.com",
-projectId:"ins-digital-network",
-storageBucket:"ins-digital-network.firebasestorage.app",
-messagingSenderId:"653022256355",
-appId:"1:653022256355:web:38ea8b5dd65014c19eb9d6"
-});
-var db=firebase.firestore();
-var ownerEmail="insdigitalnetwork@gmail.com";
-var customers=[],payments=[],qaris=[],students=[],openChatId="";
+firebase.initializeApp({apiKey:"AIzaSyDt_jU5Q9ygBdIYyD371E0-UlpCmWlkNI8",authDomain:"ins-digital-network.firebaseapp.com",projectId:"ins-digital-network",storageBucket:"ins-digital-network.firebasestorage.app",messagingSenderId:"653022256355",appId:"1:653022256355:web:38ea8b5dd65014c19eb9d6"});
+var db=firebase.firestore(),ownerEmail="insdigitalnetwork@gmail.com";
+var qaris=[],students=[],openChatId="";
 var isApply=window.location.search.indexOf("apply")>-1;
-if(isApply){
-document.getElementById("applyBox").style.display="block";
-document.getElementById("loginBox").style.display="none";
-}
+if(isApply){applyBox.style.display="block";loginBox.style.display="none"}
 function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
-function showPage(id){
-var pages=document.querySelectorAll(".page");
-for(var i=0;i<pages.length;i++)pages[i].style.display=pages[i].id==id?"block":"none";
-window.scrollTo(0,0);
-}
-function setBadge(id,n){
-var e=document.getElementById(id);
-e.innerText=n;e.style.display=n>0?"block":"none";
-}
-function sendReq(){
-var n=aname.value,p=aphone.value,a=aaddr.value,e=aemail.value,m=amsg;
-if(!n||!p){m.innerText="Name and mobile likhen";return}
-m.innerText="Please wait...";
-db.collection("requests").add({n:n,p:p,a:a,e:e,t:Date.now()}).then(function(){
-m.style.color="#7dffb0";m.innerText="Request sent. Owner will approve your account.";
-}).catch(function(err){m.innerText="Error: "+err.message});
-}
-function login(){
-msg.innerText="Please wait...";
-firebase.auth().signInWithEmailAndPassword(email.value,pass.value).catch(function(){
-msg.innerText="Wrong email or password";
-});
-}
+function showPage(id){var p=document.querySelectorAll(".page");for(var i=0;i<p.length;i++)p[i].style.display=p[i].id==id?"block":"none";window.scrollTo(0,0)}
+function setBadge(id,n){var e=document.getElementById(id);e.innerText=n;e.style.display=n>0?"block":"none"}
+function sendReq(){var n=aname.value,p=aphone.value;if(!n||!p){amsg.innerText="Name and mobile likhen";return}amsg.innerText="Please wait...";db.collection("requests").add({n:n,p:p,a:aaddr.value,e:aemail.value,t:Date.now()}).then(function(){amsg.style.color="#7dffb0";amsg.innerText="Request sent."}).catch(function(e){amsg.innerText="Error: "+e.message})}
+function login(){msg.innerText="Please wait...";firebase.auth().signInWithEmailAndPassword(email.value,pass.value).catch(function(){msg.innerText="Wrong email or password"})}
 function logout(){firebase.auth().signOut()}
 firebase.auth().onAuthStateChanged(function(u){
 if(isApply)return;
-if(u&&u.email!=ownerEmail){
-firebase.auth().signOut();msg.innerText="Only owner allowed";return;
-}
-loginBox.style.display=u?"none":"block";
-dashBox.style.display=u?"block":"none";
+if(u&&u.email!=ownerEmail){firebase.auth().signOut();msg.innerText="Only owner allowed";return}
+loginBox.style.display=u?"none":"block";dashBox.style.display=u?"block":"none";
 if(u){wel.innerText="Welcome: "+u.email;showPage("menuBox");loadAll()}
 });
 function loadAll(){
 db.collection("requests").get().then(function(r){
-setBadge("bNew",r.size);
-var html=r.empty?"No new request":"";
-r.forEach(function(d){var c=d.data();
-html+="<div class='card'><b>"+esc(c.n)+"</b><br>"+esc(c.p)+"<br>"+esc(c.a)+"<br>"+esc(c.e)+"<br>";
-html+="<button class='green' onclick=\"acceptReq('"+d.id+"')\">Accept</button>";
-html+="<button class='red' onclick=\"rejectReq('"+d.id+"')\">Reject</button></div>";
-});
+setBadge("bNew",r.size);var html=r.empty?"No new request":"";
+r.forEach(function(d){var c=d.data();html+="<div class='card'><b>"+esc(c.n)+"</b><br>"+esc(c.p)+"<br>"+esc(c.a)+"<br>"+esc(c.e)+"<br><button class='green' onclick=\"acceptReq('"+d.id+"')\">Accept</button><button class='red' onclick=\"rejectReq('"+d.id+"')\">Reject</button></div>"});
 reqs.innerHTML=html;
-}).catch(function(err){reqs.innerHTML="Database error: "+esc(err.message)});
-db.collection("customers").get().then(function(cs){
-customers=[];cs.forEach(function(d){var c=d.data();c.id=d.id;customers.push(c)});
-db.collection("payments").get().then(function(ps){
-payments=[];ps.forEach(function(d){var p=d.data();p.id=d.id;payments.push(p)});
-showCust();
+}).catch(function(e){reqs.innerHTML="Database error: "+esc(e.message)});
+loadQaris();loadNotes();loadChats();loadTax();
+}
+function loadTax(){
+db.collection("taxRequests").get().then(function(s){
+var list=[];s.forEach(function(d){var t=d.data();t.id=d.id;list.push(t)});
+list.sort(function(a,b){return (b.t||0)-(a.t||0)});
+setBadge("bTax",list.filter(function(t){return t.status=="pending"}).length);
+taxReqs.innerHTML=list.length?"":"No Income Tax request yet";
+list.forEach(function(t){
+var h="<div class='card'><b>Qari ID: "+esc(t.qariId)+" - "+esc(t.qariName)+"</b><br>";
+h+="Month: "+esc(t.month)+"<br>Students: "+esc(t.studentCount)+"<br>Income Tax: <b>Rs "+esc(t.amount)+"</b><br>";
+h+="TID: "+esc(t.tid)+"<br>Status: <b>"+esc(t.status)+"</b>";
+if(t.slip)h+="<br>Tax Slip<img src='"+t.slip+"'>";
+if(t.status=="pending")h+="<br><button class='green' onclick=\"taxDecision('"+t.id+"','approved')\">✅ Accept</button><button class='red' onclick=\"taxDecision('"+t.id+"','rejected')\">Reject</button>";
+taxReqs.innerHTML+=h+"</div>";
 });
-});
-loadQaris();loadNotes();loadChats();
+}).catch(function(e){taxReqs.innerHTML="Error: "+esc(e.message)});
+}
+function taxDecision(id,status){
+if(!confirm(status=="approved"?"Accept Income Tax? Phir Qari Salary stage par jayega.":"Reject Income Tax?"))return;
+db.collection("taxRequests").doc(id).update({status:status}).then(loadTax);
 }
 function loadQaris(){
 db.collection("qaris").get().then(function(qs){
@@ -434,14 +204,13 @@ students=[];ss.forEach(function(d){var s=d.data();s.id=d.id;students.push(s)});
 students.sort(function(a,b){return Number(a.studentNo||0)-Number(b.studentNo||0)});
 showQaris();
 });
-}).catch(function(err){qrecords.innerHTML="Database error: "+esc(err.message)});
+}).catch(function(e){qrecords.innerHTML="Database error: "+esc(e.message)});
 }
 function qariCard(q,buttons){
 var h="<div class='card'><b>"+esc(q.qariId)+" - "+esc(q.fullName)+"</b><br>";
 h+="Father: "+esc(q.fatherName)+"<br>Email: "+esc(q.email)+"<br>Password: "+esc(q.password);
 h+="<br>Mobile: "+esc(q.mobile)+"<br>CNIC: "+esc(q.cnic)+"<br>Date of Birth: "+esc(q.dob);
-h+="<br>Education: "+esc(q.education)+"<br>Address: "+esc(q.address);
-h+="<br>City: "+esc(q.city)+"<br>District: "+esc(q.district);
+h+="<br>Education: "+esc(q.education)+"<br>Address: "+esc(q.address)+"<br>City: "+esc(q.city)+"<br>District: "+esc(q.district);
 h+="<br>Account Type: "+esc(q.accountType)+"<br>Account Provider: "+esc(q.accountProvider);
 h+="<br>Account Title: "+esc(q.accountTitle)+"<br>Account Number / IBAN: "+esc(q.accountNumber);
 h+="<br>TID: "+esc(q.tid)+"<br>Fee Date: "+esc(q.feeDate)+"<br>Status: "+esc(q.status);
@@ -456,193 +225,155 @@ function showQaris(){
 var pending=qaris.filter(function(q){return q.status=="pending"});
 setBadge("bQari",pending.length);
 qreqs.innerHTML=pending.length?"":"No Qari request";
-pending.forEach(function(q){
-qreqs.innerHTML+=qariCard(q,"<br><button class='green' onclick=\"approveQari('"+q.id+"')\">Approve</button><button class='red' onclick=\"rejectQari('"+q.id+"')\">Reject</button>");
-});
+pending.forEach(function(q){qreqs.innerHTML+=qariCard(q,"<br><button class='green' onclick=\"approveQari('"+q.id+"')\">Approve</button><button class='red' onclick=\"rejectQari('"+q.id+"')\">Reject</button>")});
 var sp=students.filter(function(s){return s.status=="pending"});
 setBadge("bStudent",sp.length);
 sreqs.innerHTML=sp.length?"":"No Student request";
-sp.forEach(function(s){
-sreqs.innerHTML+="<div class='card'><b>Qari ID: "+esc(s.qariId)+"</b><br>Student No.: "+esc(s.studentNo)+"<br>Student Name: "+esc(s.studentName)+"<br>Student Number: "+esc(s.studentMobile)+"<br>Qari Name: "+esc(s.qariName)+"<br><button class='green' onclick=\"approveStudent('"+s.id+"')\">Approve</button><button class='red' onclick=\"deleteStudent('"+s.id+"')\">Reject</button></div>";
-});
+sp.forEach(function(s){sreqs.innerHTML+="<div class='card'><b>Qari ID: "+esc(s.qariId)+"</b><br>Student No.: "+esc(s.studentNo)+"<br>Student Name: "+esc(s.studentName)+"<br>Student Number: "+esc(s.studentMobile)+"<br>Qari Name: "+esc(s.qariName)+"<br><button class='green' onclick=\"approveStudent('"+s.id+"')\">Approve</button><button class='red' onclick=\"deleteStudent('"+s.id+"')\">Reject</button></div>"});
 pqari.innerHTML="";
-qaris.filter(function(q){return q.status=="approved"}).forEach(function(q){
-pqari.innerHTML+="<option value='"+esc(q.qariId)+"'>"+esc(q.qariId)+" - "+esc(q.fullName)+"</option>";
-});
+qaris.filter(function(q){return q.status=="approved"}).forEach(function(q){pqari.innerHTML+="<option value='"+esc(q.qariId)+"'>"+esc(q.qariId)+" - "+esc(q.fullName)+"</option>"});
 qrecords.innerHTML=qaris.length?"":"No Qari yet";
-qaris.forEach(function(q){
-qrecords.innerHTML+="<div class='card'><b>"+esc(q.qariId)+" - "+esc(q.fullName)+"</b><br>Father: "+esc(q.fatherName)+"<br>Status: "+esc(q.status)+"<br><button onclick=\"openRecord('"+q.id+"')\">Open Full Record</button></div>";
-});
+qaris.forEach(function(q){qrecords.innerHTML+="<div class='card'><b>"+esc(q.qariId)+" - "+esc(q.fullName)+"</b><br>Father: "+esc(q.fatherName)+"<br>Status: "+esc(q.status)+"<br><button onclick=\"openRecord('"+q.id+"')\">Open Full Record</button></div>"});
 }
 function openRecord(id){
-var q=qaris.filter(function(x){return x.id==id})[0];
-var h=qariCard(q,"");
+var q=qaris.filter(function(x){return x.id==id})[0],h=qariCard(q,"");
 h+="<h3>Students</h3>";
 var list=students.filter(function(s){return String(s.qariId)==String(q.qariId)});
 h+=list.length?"":"No Student yet";
-list.forEach(function(s){
-h+="<div class='card'>Student No.: "+esc(s.studentNo)+"<br>"+esc(s.studentName)+"<br>"+esc(s.studentMobile)+"<br>Status: "+esc(s.status)+"<br><button class='red' onclick=\"deleteStudent('"+s.id+"')\">Delete Student</button></div>";
-});
+list.forEach(function(s){h+="<div class='card'>Student No.: "+esc(s.studentNo)+"<br>"+esc(s.studentName)+"<br>"+esc(s.studentMobile)+"<br>Status: "+esc(s.status)+"<br><button class='red' onclick=\"deleteStudent('"+s.id+"')\">Delete Student</button></div>"});
 h+="<button onclick=\"openEdit('"+id+"')\">Editing</button>";
-recordView.innerHTML=h;
-showPage("recordViewBox");
+recordView.innerHTML=h;showPage("recordViewBox");
 }
 function openEdit(id){
 var q=qaris.filter(function(x){return x.id==id})[0];
 var fields=[["fullName","Full Name"],["fatherName","Father Name"],["email","Email"],["password","Password"],["mobile","Mobile Number"],["cnic","CNIC / B-Form"],["dob","Date of Birth"],["education","Education"],["address","Address"],["city","City"],["district","District"],["accountType","Account Type"],["accountProvider","Account Provider"],["accountTitle","Account Title"],["accountNumber","Account Number / IBAN"],["tid","TID"],["feeDate","Fee Date"],["status","Status"]];
 var h="<div class='card'><b>"+esc(q.qariId)+" - "+esc(q.fullName)+"</b></div>";
-fields.forEach(function(f){
-h+="<label>"+f[1]+"</label><input id='f_"+id+"_"+f[0]+"' value=\""+esc(q[f[0]])+"\">";
-});
-h+="<button class='green' onclick=\"saveQari('"+id+"')\">Save</button>";
-h+="<button class='red' onclick=\"deleteQari('"+id+"')\">Delete Qari</button>";
-recordEdit.innerHTML=h;
-showPage("recordEditBox");
+fields.forEach(function(f){h+="<label>"+f[1]+"</label><input id='f_"+id+"_"+f[0]+"' value=\""+esc(q[f[0]])+"\">"});
+h+="<button class='green' onclick=\"saveQari('"+id+"')\">Save</button><button class='red' onclick=\"deleteQari('"+id+"')\">Delete Qari</button>";
+recordEdit.innerHTML=h;showPage("recordEditBox");
 }
 function saveQari(id){
-var fields=["fullName","fatherName","email","password","mobile","cnic","dob","education","address","city","district","accountType","accountProvider","accountTitle","accountNumber","tid","feeDate","status"];
-var data={};
+var fields=["fullName","fatherName","email","password","mobile","cnic","dob","education","address","city","district","accountType","accountProvider","accountTitle","accountNumber","tid","feeDate","status"],data={};
 fields.forEach(function(f){data[f]=document.getElementById("f_"+id+"_"+f).value});
-db.collection("qaris").doc(id).update(data).then(function(){
-alert("Saved");
-db.collection("qaris").get().then(function(qs){
-qaris=[];qs.forEach(function(d){var q=d.data();q.id=d.id;qaris.push(q)});
-showQaris();openRecord(id);
-});
-});
+db.collection("qaris").doc(id).update(data).then(function(){alert("Saved");loadQaris();setTimeout(function(){openRecord(id)},600)});
 }
 function approveQari(id){db.collection("qaris").doc(id).update({status:"approved"}).then(loadQaris)}
 function rejectQari(id){if(confirm("Reject this Qari?"))db.collection("qaris").doc(id).update({status:"rejected"}).then(loadQaris)}
 function approveStudent(id){db.collection("students").doc(id).update({status:"approved"}).then(loadQaris)}
-function deleteStudent(id){
-if(confirm("Delete this Student?"))db.collection("students").doc(id).delete().then(function(){
-loadQaris();showPage("qariRecordBox");
-});
-}
+function deleteStudent(id){if(confirm("Delete this Student?"))db.collection("students").doc(id).delete().then(function(){loadQaris();showPage("qariRecordBox")})}
 function deleteQari(id){
 var q=qaris.filter(function(x){return x.id==id})[0];
 if(!confirm("Delete Qari and all his Students?"))return;
 var batch=db.batch();
-students.filter(function(s){return String(s.qariId)==String(q.qariId)}).forEach(function(s){
-batch.delete(db.collection("students").doc(s.id));
-});
+students.filter(function(s){return String(s.qariId)==String(q.qariId)}).forEach(function(s){batch.delete(db.collection("students").doc(s.id))});
 batch.delete(db.collection("qaris").doc(id));
 batch.commit().then(function(){loadQaris();showPage("qariRecordBox")});
 }
 function saveQariPay(){
 if(!pqari.value||!pqmonth.value||!pqstudent.value){alert("Qari ID, month and Student No. likhen");return}
-var id=pqari.value+"_"+pqmonth.value+"_"+pqstudent.value;
-db.collection("qariPayments").doc(id).set({
-qariId:pqari.value,month:pqmonth.value,studentNo:Number(pqstudent.value),status:pqstatus.value
-}).then(function(){paymsg.innerText="Student payment saved"});
+db.collection("qariPayments").doc(pqari.value+"_"+pqmonth.value+"_"+pqstudent.value).set({qariId:pqari.value,month:pqmonth.value,studentNo:Number(pqstudent.value),status:pqstatus.value}).then(function(){paymsg.innerText="Student "+pqstatus.value+" saved"});
 }
 function saveIncome(){
 if(!pqari.value||!pqmonth.value){alert("Qari ID and month likhen");return}
-var id=pqari.value+"_"+pqmonth.value;
-db.collection("qariIncome").doc(id).set({
-qariId:pqari.value,month:pqmonth.value,status:incstatus.value,amount:Number(incamt.value||0)
-}).then(function(){paymsg.innerText="Monthly income saved"});
+db.collection("qariIncome").doc(pqari.value+"_"+pqmonth.value).set({qariId:pqari.value,month:pqmonth.value,status:incstatus.value,amount:Number(incamt.value||0)}).then(function(){paymsg.innerText="Monthly Salary saved"});
 }
-function loadNotes(){
-db.collection("ownerNotes").doc("main").get().then(function(d){
-if(d.exists)notes.value=d.data().text||"";
+function verifiedName(st){return (st=="Paid"||st=="Verified")?"Verified":"Unverified"}
+function checkRecord(){
+var qid=oldQariId.value.trim(),month=oldMonth.value;
+if(!qid||!month){alert("Qari ID aur Month likhen");return}
+oldResult.innerHTML="<p>Please wait...</p>";
+var q=qaris.filter(function(x){return String(x.qariId)==String(qid)})[0];
+Promise.all([
+db.collection("qariPayments").where("qariId","==",String(qid)).get(),
+db.collection("qariIncome").doc(qid+"_"+month).get(),
+db.collection("taxRequests").doc(qid+"_"+month).get()
+]).then(function(res){
+var pays=[];res[0].forEach(function(d){var p=d.data();if(p.month==month)pays.push(p)});
+var inc=res[1].exists?res[1].data():null;
+var tax=res[2].exists?res[2].data():null;
+var list=students.filter(function(s){return String(s.qariId)==String(qid)&&s.status=="approved"});
+list.sort(function(a,b){return Number(a.studentNo)-Number(b.studentNo)});
+var h="<div class='card'><b>Qari ID: "+esc(qid)+(q?" - "+esc(q.fullName):"")+"</b><br>Month: <b>"+esc(month)+"</b><hr>";
+if(!q)h+="Is ID ka koi Qari nahi mila<br>";
+h+="<b>Students</b><br>";
+if(!list.length)h+="No approved Student yet<br>";
+list.forEach(function(s){
+var p=pays.filter(function(x){return Number(x.studentNo)==Number(s.studentNo)})[0];
+var st=verifiedName(p?p.status:"");
+h+="Student No. "+esc(s.studentNo)+": "+esc(s.studentName)+" — "+(st=="Verified"?"<span class='paidTag'>✅ Verified</span>":"<span class='unpaidTag'>❌ Unverified</span>")+"<br>";
 });
+h+="<hr><b>Income Tax</b><br>";
+h+=tax?esc(tax.status)+" — Rs "+esc(tax.amount)+"<br>":"Not submitted yet<br>";
+h+="<hr><b>Monthly Salary</b><br>";
+h+=inc?esc(inc.status)+" — Rs "+esc(inc.amount)+"<br>":"No salary record for this month<br>";
+oldResult.innerHTML=h+"</div>";
+}).catch(function(e){oldResult.innerHTML="<p>Error: "+esc(e.message)+"</p>"});
 }
-function saveNotes(){
-db.collection("ownerNotes").doc("main").set({text:notes.value}).then(function(){
-notemsg.innerText="Notes saved";
-});
-}
-function lastText(c){
-var t=c.lastMessage||"";
-if(t=="image")return "📷 Photo";
-if(t=="video")return "🎥 Video";
-if(t=="audio")return "🎤 Voice message";
-if(t=="pdf")return "📄 PDF File";
-return t;
-}
+function loadNotes(){db.collection("ownerNotes").doc("main").get().then(function(d){if(d.exists)notes.value=d.data().text||""})}
+function saveNotes(){db.collection("ownerNotes").doc("main").set({text:notes.value}).then(function(){notemsg.innerText="Notes saved"})}
+function lastText(c){var t=c.lastMessage||"";if(t=="image")return "📷 Photo";if(t=="video")return "🎥 Video";if(t=="audio")return "🎤 Voice message";if(t=="pdf")return "📄 PDF File";return t}
 function loadChats(){
 db.collection("helplineChats").get().then(function(cs){
 var list=[],total=0;
-cs.forEach(function(d){var c=d.data();c.id=d.id;
-if(!c.ownerDeleted){list.push(c);total+=Number(c.unreadOwner||0)}
-});
+cs.forEach(function(d){var c=d.data();c.id=d.id;if(!c.ownerDeleted){list.push(c);total+=Number(c.unreadOwner||0)}});
 setBadge("bHelp",total);
 list.sort(function(a,b){return (b.updatedAt||0)-(a.updatedAt||0)});
 chats.innerHTML=list.length?"":"<p style='padding:16px;color:#667781'>No Helpline message yet</p>";
 list.forEach(function(c){
-var who=c.identity||c.qariId||c.mobile||c.name||"Guest";
-var unread=Number(c.unreadOwner||0);
-chats.innerHTML+=
-"<div class='chatRow' onclick=\"openChat('"+c.id+"')\">"+
-"<div class='avatar'>👤</div>"+
-"<div class='chatInfo'><b>"+esc(who)+"</b><span>"+esc(lastText(c))+"</span></div>"+
-(unread?"<div class='unread'>"+unread+"</div>":"")+
-"<button class='delBtn' onclick=\"event.stopPropagation();deleteChat('"+c.id+"')\">🗑</button>"+
-"</div>";
+var who=c.identity||c.qariId||c.mobile||c.name||"Guest",unread=Number(c.unreadOwner||0);
+chats.innerHTML+="<div class='chatRow' onclick=\"openChat('"+c.id+"')\"><div class='avatar'>👤</div><div class='chatInfo'><b>"+esc(who)+(c.blocked?" 🚫":"")+"</b><span>"+esc(lastText(c))+"</span></div>"+(unread?"<div class='unread'>"+unread+"</div>":"")+"<button class='delBtn' onclick=\"event.stopPropagation();deleteChat('"+c.id+"')\">🗑</button></div>";
 });
-}).catch(function(err){chats.innerHTML="Database error: "+esc(err.message)});
+}).catch(function(e){chats.innerHTML="Database error: "+esc(e.message)});
 }
+function tapMedia(el){
+if(el.classList.contains("blurMedia")){el.classList.remove("blurMedia");var hint=el.parentNode.querySelector(".mediaHint");if(hint)hint.style.display="none";return}
+viewerBody.innerHTML="";var copy=el.cloneNode(true);copy.removeAttribute("class");copy.removeAttribute("onclick");
+if(copy.tagName=="VIDEO")copy.controls=true;
+viewerBody.appendChild(copy);viewer.style.display="flex";
+}
+function closeViewer(){viewer.style.display="none";viewerBody.innerHTML=""}
 function mediaHtml(m){
 var d=m["data"]||"";
-if(m.type=="image")return "<img src='"+d+"'>"+esc(m.text||"");
-if(m.type=="video")return "<video controls src='"+d+"'></video>"+esc(m.text||"");
+if(m.type=="image")return "<div class='mediaWrap'><img class='blurMedia' src='"+d+"' onclick='tapMedia(this)'><div class='mediaHint'>👁 Tap to view</div></div>"+esc(m.text||"");
+if(m.type=="video")return "<div class='mediaWrap'><video class='blurMedia' src='"+d+"' onclick='tapMedia(this)'></video><div class='mediaHint'>👁 Tap to view</div></div>"+esc(m.text||"");
 if(m.type=="audio")return "🎤 <audio controls src='"+d+"'></audio>"+esc(m.text||"");
 if(m.type=="pdf")return "<a href='"+d+"' download='file.pdf' style='color:#075e54;font-weight:bold'>📄 PDF File — Open / Download</a><br>"+esc(m.text||"");
 return esc(m.text||"");
 }
+function deleteOneMsg(id){if(!confirm("Delete this message?"))return;db.collection("helplineChats").doc(openChatId).collection("messages").doc(id).delete().then(function(){openChat(openChatId)})}
 function openChat(id){
-openChatId=id;
-showPage("chatBox");
-chatMsgsO.innerHTML="Please wait...";
+openChatId=id;showPage("chatBox");chatMsgsO.innerHTML="Please wait...";
 db.collection("helplineChats").doc(id).get().then(function(doc){
 var c=doc.exists?doc.data():{};
-chatTitle.innerText=c.identity||c.qariId||c.mobile||c.name||"Helpline Chat";
+chatTitle.innerText=(c.identity||c.qariId||c.mobile||c.name||"Helpline Chat")+(c.blocked?" 🚫 Blocked":"");
 return db.collection("helplineChats").doc(id).update({unreadOwner:0}).catch(function(){});
-}).then(function(){
-return db.collection("helplineChats").doc(id).collection("messages").orderBy("t").get();
-}).then(function(ms){
-var h="";
-ms.forEach(function(d){var m=d.data();
-h+="<div class='"+(m.from=="owner"?"mine":"their")+"'>"+mediaHtml(m)+"</div>";
+}).then(function(){return db.collection("helplineChats").doc(id).collection("messages").orderBy("t").get()})
+.then(function(ms){
+var h="";ms.forEach(function(d){var m=d.data();h+="<div class='"+(m.from=="owner"?"mine":"their")+"'>"+mediaHtml(m)+"<br><button class='msgDel' onclick=\"deleteOneMsg('"+d.id+"')\">🗑 Delete</button><div style='clear:both'></div></div>"});
+chatMsgsO.innerHTML=h||"No message yet";chatMsgsO.scrollTop=chatMsgsO.scrollHeight;loadChats();
+}).catch(function(e){chatMsgsO.innerHTML="Error: "+esc(e.message)});
+}
+function blockChat(){
+if(!openChatId)return;
+db.collection("helplineChats").doc(openChatId).get().then(function(doc){
+var blocked=doc.exists&&doc.data().blocked;
+if(!confirm(blocked?"Unblock this person?":"Block this person?"))return;
+db.collection("helplineChats").doc(openChatId).update({blocked:!blocked}).then(function(){alert(blocked?"Unblocked":"Blocked 🚫");openChat(openChatId)});
 });
-chatMsgsO.innerHTML=h||"No message yet";
-chatMsgsO.scrollTop=chatMsgsO.scrollHeight;
-loadChats();
-}).catch(function(err){chatMsgsO.innerHTML="Error: "+esc(err.message)});
 }
 var emojisO="😀 😁 😂 🤣 😊 😍 😘 😎 🤔 😢 😭 😡 👍 👎 👏 🙏 🤲 ❤️ 💚 🔥 ⭐ ✅ ❌ 📚 📖 🕌 🌙 ☀️ 🎉 💯 👀 ✍️ 📞";
-emojiBoxO.innerHTML=emojisO.split(" ").map(function(e){
-return "<span onclick=\"addEmojiO('"+e+"')\">"+e+"</span>";
-}).join(" ");
+emojiBoxO.innerHTML=emojisO.split(" ").map(function(e){return "<span onclick=\"addEmojiO('"+e+"')\">"+e+"</span>"}).join(" ");
 function toggleEmojiO(){emojiBoxO.style.display=emojiBoxO.style.display=="block"?"none":"block"}
 function addEmojiO(e){replyText.value+=e;replyText.focus()}
-function filePickedO(){
-if(replyFile.files[0])mediaMsgO.innerText="📎 "+replyFile.files[0].name+" — ab ➤ dabayen";
-}
-function camPickedO(){
-if(replyCam.files[0])mediaMsgO.innerText="📷 "+replyCam.files[0].name+" — ab ➤ dabayen";
-}
+function filePickedO(){if(replyFile.files[0])mediaMsgO.innerText="📎 "+replyFile.files[0].name+" — ab ➤ dabayen"}
+function camPickedO(){if(replyCam.files[0])mediaMsgO.innerText="📷 "+replyCam.files[0].name+" — ab ➤ dabayen"}
 function readImgO(input){
 return new Promise(function(resolve,reject){
-if(!input.files[0]){resolve("");return}
 var img=new Image(),reader=new FileReader();
-reader.onerror=function(){reject(new Error("Ek tasveer nahi khul rahi"))};
-reader.onload=function(){img.src=reader.result};
-img.onerror=function(){reject(new Error("Ek tasveer nahi khul rahi"))};
+reader.onload=function(){img.src=reader.result};img.onerror=function(){reject(new Error("Tasveer nahi khul rahi"))};
 img.onload=function(){
-var scale=Math.min(1,900/img.width,1300/img.height);
-var quality=0.75,data="";
-for(var i=0;i<12;i++){
-var canvas=document.createElement("canvas");
-canvas.width=Math.max(1,Math.round(img.width*scale));
-canvas.height=Math.max(1,Math.round(img.height*scale));
-canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-data=canvas.toDataURL("image/jpeg",quality);
-if(data.length<=200000)break;
-if(quality>0.4)quality-=0.1;
-else scale*=0.85;
-}
+var scale=Math.min(1,900/img.width,1300/img.height),quality=0.75,data="";
+for(var i=0;i<12;i++){var canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);data=canvas.toDataURL("image/jpeg",quality);if(data.length<=200000)break;if(quality>0.4)quality-=0.1;else scale*=0.85}
 resolve(data);
 };
 reader.readAsDataURL(input.files[0]);
@@ -652,119 +383,38 @@ var recorderO=null,voiceChunksO=[],voiceBlobO=null;
 function toggleRecordO(){
 if(recorderO&&recorderO.state=="recording"){recorderO.stop();return}
 navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
-voiceChunksO=[];voiceBlobO=null;
-recorderO=new MediaRecorder(stream);
+voiceChunksO=[];voiceBlobO=null;recorderO=new MediaRecorder(stream);
 recorderO.ondataavailable=function(e){voiceChunksO.push(e.data)};
-recorderO.onstop=function(){
-voiceBlobO=new Blob(voiceChunksO,{type:recorderO.mimeType||"audio/webm"});
-stream.getTracks().forEach(function(t){t.stop()});
-recBtnO.innerText="🎤";
-recBtnO.style.background="#25d366";
-mediaMsgO.innerText="🎤 Voice ready — ab ➤ dabayen";
-};
-recorderO.start();
-recBtnO.innerText="⏹";
-recBtnO.style.background="#d32f2f";
-mediaMsgO.innerText="🔴 Recording... rokne ke liye ⏹ dabayen";
+recorderO.onstop=function(){voiceBlobO=new Blob(voiceChunksO,{type:recorderO.mimeType||"audio/webm"});stream.getTracks().forEach(function(t){t.stop()});recBtnO.innerText="🎤";recBtnO.style.background="#25d366";mediaMsgO.innerText="🎤 Voice ready — ab ➤ dabayen"};
+recorderO.start();recBtnO.innerText="⏹";recBtnO.style.background="#d32f2f";mediaMsgO.innerText="🔴 Recording...";
 setTimeout(function(){if(recorderO&&recorderO.state=="recording")recorderO.stop()},60000);
 }).catch(function(){alert("Mic ki ijazat den")});
 }
 function fileToDataO(file){
 return new Promise(function(resolve,reject){
 if(file.type&&file.type.indexOf("image")==0){readImgO({files:[file]}).then(resolve,reject);return}
-if(file.size>700000){reject(new Error("File bohat bari hai, choti bhejen"));return}
-var r=new FileReader();
-r.onload=function(){resolve(r.result)};
-r.onerror=function(){reject(new Error("File nahi khul rahi"))};
-r.readAsDataURL(file);
+if(file.size>700000){reject(new Error("File bohat bari hai"));return}
+var r=new FileReader();r.onload=function(){resolve(r.result)};r.onerror=function(){reject(new Error("File nahi khul rahi"))};r.readAsDataURL(file);
 });
 }
 function sendReply(){
-var text=replyText.value.trim();
-var file=replyFile.files[0]||replyCam.files[0];
-if(!openChatId)return;
-if(!text&&!file&&!voiceBlobO){alert("Message likhen ya file lagayen");return}
-mediaMsgO.innerText="Please wait...";
-var prep;
-if(voiceBlobO){
-prep=fileToDataO(voiceBlobO).then(function(d){return ["audio",d]});
-}else if(file){
-prep=fileToDataO(file).then(function(d){
-var t="audio";
-if(file.type.indexOf("image")==0)t="image";
-else if(file.type.indexOf("video")==0)t="video";
-else if(file.type.indexOf("pdf")>=0)t="pdf";
-return [t,d];
-});
-}else{
-prep=Promise.resolve(["text",""]);
-}
+var text=replyText.value.trim(),file=replyFile.files[0]||replyCam.files[0];
+if(!openChatId||(!text&&!file&&!voiceBlobO)){alert("Message likhen ya file lagayen");return}
+mediaMsgO.innerText="Please wait...";var prep;
+if(voiceBlobO)prep=fileToDataO(voiceBlobO).then(function(d){return ["audio",d]});
+else if(file)prep=fileToDataO(file).then(function(d){var t=file.type.indexOf("image")==0?"image":file.type.indexOf("video")==0?"video":file.type.indexOf("pdf")>=0?"pdf":"audio";return [t,d]});
+else prep=Promise.resolve(["text",""]);
 prep.then(function(media){
-var msg={from:"owner",text:text,type:media[0],t:Date.now()};
-msg["data"]=media[1];
+var msg={from:"owner",text:text,type:media[0],t:Date.now()};msg["data"]=media[1];
 return db.collection("helplineChats").doc(openChatId).collection("messages").add(msg).then(function(){
-return db.collection("helplineChats").doc(openChatId).update({
-lastMessage:text||media[0],updatedAt:Date.now(),ownerDeleted:false
+return db.collection("helplineChats").doc(openChatId).update({lastMessage:text||media[0],updatedAt:Date.now(),ownerDeleted:false});
 });
-});
-}).then(function(){
-replyText.value="";replyFile.value="";replyCam.value="";
-voiceBlobO=null;mediaMsgO.innerText="";
-emojiBoxO.style.display="none";
-openChat(openChatId);
-}).catch(function(e){mediaMsgO.innerText="";alert("Error: "+e.message)});
+}).then(function(){replyText.value="";replyFile.value="";replyCam.value="";voiceBlobO=null;mediaMsgO.innerText="";emojiBoxO.style.display="none";openChat(openChatId)})
+.catch(function(e){mediaMsgO.innerText="";alert("Error: "+e.message)});
 }
-function deleteChat(id){
-if(!id)return;
-if(confirm("Delete this chat from Owner side?")){
-db.collection("helplineChats").doc(id).update({ownerDeleted:true,unreadOwner:0}).then(function(){
-showPage("helpBox");loadChats();
-});
-}
-}
-function acceptReq(id){
-db.collection("requests").doc(id).get().then(function(d){
-db.collection("customers").add(d.data()).then(function(){
-db.collection("requests").doc(id).delete().then(loadAll);
-});
-});
-}
-function rejectReq(id){
-if(confirm("Reject this request?"))db.collection("requests").doc(id).delete().then(loadAll);
-}
-function savePay(){
-if(!pcust.value||!pmonth.value||!pamt.value){alert("Customer, month and amount likhen");return}
-db.collection("payments").add({cid:pcust.value,month:pmonth.value,amt:Number(pamt.value),status:pstatus.value}).then(function(){
-pamt.value="";loadAll();
-});
-}
-function showCust(){
-pcust.innerHTML="";
-customers.forEach(function(c){
-pcust.innerHTML+="<option value='"+c.id+"'>"+esc(c.n)+" - "+esc(c.p)+"</option>";
-});
-var year=new Date().getFullYear()+"",totalPaid=0,totalPend=0;
-payments.forEach(function(p){
-if(p.status=="Paid")totalPaid+=p.amt;else totalPend+=p.amt;
-});
-stats.innerHTML="Total Accounts: "+customers.length+"<br>Received: Rs "+totalPaid+"<br>Pending: Rs "+totalPend;
-var html=customers.length?"":"No account yet";
-customers.forEach(function(c){
-var yPaid=0,yPend=0,hist="";
-payments.forEach(function(p){
-if(p.cid==c.id){
-hist+=esc(p.month)+": Rs "+p.amt+" ("+esc(p.status)+")<br>";
-if(p.month.indexOf(year)==0&&p.status=="Paid")yPaid+=p.amt;
-if(p.month.indexOf(year)==0&&p.status=="Pending")yPend+=p.amt;
-}
-});
-html+="<div class='card'><b>"+esc(c.n)+"</b><br>"+esc(c.p)+"<br>"+esc(c.a)+"<br>";
-html+="<b>This Year Received: Rs "+yPaid+"</b><br><b>This Year Pending: Rs "+yPend+"</b><br>";
-html+=hist?hist:"No payment yet";
-html+="</div>";
-});
-custs.innerHTML=html;
-}
+function deleteChat(id){if(id&&confirm("Delete this chat from Owner side?"))db.collection("helplineChats").doc(id).update({ownerDeleted:true,unreadOwner:0}).then(function(){showPage("helpBox");loadChats()})}
+function acceptReq(id){db.collection("requests").doc(id).get().then(function(d){db.collection("customers").add(d.data()).then(function(){db.collection("requests").doc(id).delete().then(loadAll)})})}
+function rejectReq(id){if(confirm("Reject this request?"))db.collection("requests").doc(id).delete().then(loadAll)}
 </script>
 </body>
 </html>
