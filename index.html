@@ -97,7 +97,7 @@ img.scan{width:100%;max-width:320px;border-radius:10px}
 <input id="tid" placeholder="TID">
 <label>Fee Slip Picture</label><input id="feeslip" type="file" accept="image/*">
 <label>Date</label><input id="feedate" type="date">
-<button class="green" onclick="submitQari()">Submit</button>
+<button class="green" id="submitBtn" onclick="submitQari()">Submit</button>
 <p class="msg" id="msg3"></p>
 <button class="grey" onclick="show('signup2')">Back</button>
 </div>
@@ -185,32 +185,43 @@ msg2.innerText="Tamam maloomat likhen";return;
 msg2.innerText="Please wait...";
 exists("mobile",mobile.value.trim()).then(function(foundM){
 if(foundM){msg2.innerText="Error: This Mobile Number is already registered";return}
-exists("cnic",cnic.value.trim()).then(function(foundC){
+return exists("cnic",cnic.value.trim()).then(function(foundC){
 if(foundC){msg2.innerText="Error: This CNIC / B-Form is already registered"}
 else{msg2.innerText="";show("signup3")}
 });
 }).catch(function(e){msg2.innerText="Error: "+e.message});
 }
 function readImg(input){
-return new Promise(function(resolve){
+return new Promise(function(resolve,reject){
 if(!input.files[0]){resolve("");return}
 var img=new Image(),reader=new FileReader();
+reader.onerror=function(){reject(new Error("Ek tasveer nahi khul rahi, woh badal kar lagayen"))};
 reader.onload=function(){img.src=reader.result};
+img.onerror=function(){reject(new Error("Ek tasveer nahi khul rahi, woh badal kar lagayen"))};
 img.onload=function(){
-var scale=Math.min(1,800/img.width);
+var scale=Math.min(1,900/img.width,1300/img.height);
+var quality=0.75,data="";
+for(var i=0;i<12;i++){
 var canvas=document.createElement("canvas");
-canvas.width=img.width*scale;canvas.height=img.height*scale;
+canvas.width=Math.max(1,Math.round(img.width*scale));
+canvas.height=Math.max(1,Math.round(img.height*scale));
 canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-resolve(canvas.toDataURL("image/jpeg",0.7));
+data=canvas.toDataURL("image/jpeg",quality);
+if(data.length<=200000)break;
+if(quality>0.4)quality-=0.1;
+else scale*=0.85;
+}
+resolve(data);
 };
-  img.onerror=function(){alert("Ek tasveer nahi khul rahi, woh badal kar lagayen");resolve("");};
 reader.readAsDataURL(input.files[0]);
 });
 }
 function submitQari(){
 if(!photo.files[0]||!cnicfront.files[0]||!cnicback.files[0]||!tid.value||!feeslip.files[0]||!feedate.value){
+msg3.style.color="red";
 msg3.innerText="Tamam tasaveer, TID aur Date lazmi hain";return;
 }
+submitBtn.disabled=true;
 msg3.style.color="green";
 msg3.innerText="Please wait... Your request is being submitted.";
 Promise.all([readImg(photo),readImg(cnicfront),readImg(cnicback),readImg(feeslip)]).then(function(imgs){
@@ -234,7 +245,10 @@ tid:tid.value,feeDate:feedate.value,status:"pending",t:Date.now()
 msg3.innerText="Request submitted. Please wait for Owner approval. Your Qari ID is: "+qid;
 });
 });
-}).catch(function(e){msg3.style.color="red";msg3.innerText="Error: "+e.message});
+}).catch(function(e){
+submitBtn.disabled=false;
+msg3.style.color="red";msg3.innerText="Error: "+e.message;
+});
 }
 function qariLogin(){
 lmsg.innerText="Please wait...";
@@ -302,7 +316,7 @@ var max=0;
 s.forEach(function(d){max=Math.max(max,Number(d.data().studentNo||0))});
 stno.value=max+1;stmsg.innerText="";
 show("createBox");
-});
+}).catch(function(e){stmsg.innerText="Error: "+e.message});
 }
 function submitStudent(){
 if(!stname.value||!stnumber.value){stmsg.innerText="Student Name and Number likhen";return}
@@ -330,7 +344,7 @@ function loadChat(){
 var id=chatId();
 db.collection("helplineChats").doc(id).get().then(function(doc){
 var cleared=doc.exists?(doc.data().userClearedAt||0):0;
-db.collection("helplineChats").doc(id).collection("messages").orderBy("t").get().then(function(ms){
+return db.collection("helplineChats").doc(id).collection("messages").orderBy("t").get().then(function(ms){
 var h="";
 ms.forEach(function(d){var m=d.data();
 if(m.t>cleared)h+="<div class='"+(m.from=="owner"?"their":"mine")+"'>"+esc(m.text)+"</div>";
@@ -338,7 +352,7 @@ if(m.t>cleared)h+="<div class='"+(m.from=="owner"?"their":"mine")+"'>"+esc(m.tex
 chatMsgs.innerHTML=h||"No message yet";
 chatMsgs.scrollTop=chatMsgs.scrollHeight;
 });
-});
+}).catch(function(e){chatMsgs.innerHTML="Error: "+esc(e.message)});
 }
 function sendChat(){
 var text=chatText.value.trim();if(!text)return;
@@ -350,7 +364,8 @@ qariId:me?me.qariId:"",lastMessage:text,updatedAt:Date.now(),ownerDeleted:false
 return db.collection("helplineChats").doc(id).collection("messages").add({
 from:"user",text:text,t:Date.now()
 });
-}).then(function(){chatText.value="";loadChat()});
+}).then(function(){chatText.value="";loadChat()})
+.catch(function(e){alert("Error: "+e.message)});
 }
 function deleteMyChat(){
 if(confirm("Delete chat from your side?")){
