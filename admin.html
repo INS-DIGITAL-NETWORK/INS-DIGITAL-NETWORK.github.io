@@ -56,10 +56,78 @@ text-align:left;line-height:1.7;word-break:break-word;background:rgba(255,255,25
 label{display:block;text-align:left;margin:8px 3% 0;font-weight:bold;color:#f5d76e}
 #dashBox{display:none}#applyBox{display:none}
 #msg,#amsg{color:#ffb3b3}
-.chat{text-align:left;max-height:350px;overflow:auto;color:#111;padding:4px}
-.mine{background:#dcf8c6;border-radius:12px;padding:9px;margin:6px 0 6px 40px}
-.their{background:#fff;border-radius:12px;padding:9px;margin:6px 40px 6px 0}
 hr{border:1px solid rgba(212,175,55,.6)}
+.waPage{
+max-width:550px;margin:8px auto;border-radius:18px;overflow:hidden;
+background:#fff;color:#111;text-align:left;box-shadow:0 18px 45px rgba(0,0,0,.45)
+}
+.waHead{
+background:#075e54;color:#fff;padding:12px;
+display:flex;align-items:center;gap:10px;text-align:left
+}
+.waHead b{font-size:18px;flex:1;word-break:break-word}
+.waHead button{
+width:auto;margin:0;padding:6px 10px;background:transparent;
+border:0;box-shadow:none;font-size:20px
+}
+.chatRow{
+display:flex;align-items:center;gap:12px;padding:12px;
+border-bottom:1px solid #eee;cursor:pointer;background:#fff
+}
+.avatar{
+width:50px;height:50px;border-radius:50%;flex:none;
+background:#25d366;color:#fff;font-size:24px;
+display:flex;align-items:center;justify-content:center
+}
+.chatInfo{flex:1;min-width:0}
+.chatInfo b{display:block;font-size:17px;color:#111}
+.chatInfo span{
+display:block;color:#667781;font-size:14px;
+white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.unread{
+background:#25d366;color:#fff;border-radius:50%;
+min-width:24px;height:24px;line-height:24px;
+text-align:center;font-size:13px;padding:0 5px;flex:none
+}
+.delBtn{
+width:36px;height:36px;margin:0;padding:0;border-radius:50%;flex:none;
+background:transparent;border:0;box-shadow:none;font-size:18px
+}
+.chat{
+height:62vh;overflow-y:auto;padding:10px;
+text-align:left;color:#111;background:#ece5dd
+}
+.mine{
+background:#dcf8c6;border-radius:10px;padding:8px;
+margin:6px 0 6px 55px;box-shadow:0 1px 1px rgba(0,0,0,.2);word-break:break-word
+}
+.their{
+background:#ffffff;border-radius:10px;padding:8px;
+margin:6px 55px 6px 0;box-shadow:0 1px 1px rgba(0,0,0,.2);word-break:break-word
+}
+.mine img,.their img,.mine video,.their video{width:100%;border-radius:8px}
+.mine audio,.their audio{width:230px;max-width:100%}
+.waBar{display:flex;align-items:center;gap:4px;padding:6px;background:#f0f0f0}
+.waInput{
+flex:1;display:flex;align-items:center;min-width:0;
+background:#fff;border-radius:25px;padding:2px 4px
+}
+.waInput input{flex:1;min-width:0;border:0;margin:0;padding:11px 4px;outline:0;width:auto}
+.iconBtn{
+width:34px;height:34px;margin:0;padding:0;border-radius:50%;flex:none;
+background:transparent;border:0;box-shadow:none;font-size:20px;color:#555
+}
+#sendBtnO,#recBtnO{
+width:44px;height:44px;margin:0;padding:0;border-radius:50%;
+background:#25d366;border:0;font-size:20px;flex:none
+}
+#emojiBoxO{
+display:none;background:#fff;padding:10px;
+font-size:26px;text-align:left;line-height:1.6
+}
+#emojiBoxO span{cursor:pointer}
+#mediaMsgO{color:#075e54;margin:2px;font-size:13px;background:#f0f0f0;text-align:center}
 </style>
 </head>
 <body>
@@ -91,7 +159,7 @@ hr{border:1px solid rgba(212,175,55,.6)}
 <button class="big" onclick="showPage('oldPayBox')">Old Payment Record</button>
 <button class="big" onclick="showPage('notesBox')">My Personal Notes</button>
 <button class="big" onclick="showPage('qariRecordBox')">Qari Record</button>
-<button class="big" onclick="showPage('helpBox');loadChats()">Helpline Chat<span class="badge" id="bHelp"></span></button>
+<button class="big" onclick="showPage('helpBox');loadChats()">💬 Helpline Chat<span class="badge" id="bHelp"></span></button>
 <button class="big grey" onclick="logout()">Logout</button>
 </div>
 
@@ -162,15 +230,37 @@ hr{border:1px solid rgba(212,175,55,.6)}
 <button class="grey" onclick="showPage('recordViewBox')">Back</button>
 </div>
 
-<div class="box t8 page" id="helpBox" style="display:none">
-<h2>Helpline Chat</h2><div id="chats"></div>
-<button class="grey" onclick="showPage('menuBox')">Back</button>
+<div class="waPage page" id="helpBox" style="display:none">
+<div class="waHead">
+<button onclick="showPage('menuBox')">←</button>
+<b>💬 Helpline Chat</b>
+<button onclick="loadChats()">↻</button>
+</div>
+<div id="chats"></div>
 </div>
 
-<div class="box t8 page" id="chatBox" style="display:none">
-<h2 id="chatTitle">Helpline Chat</h2>
-<div id="chatOpen"></div>
-<button class="grey" onclick="showPage('helpBox');loadChats()">Back</button>
+<div class="waPage page" id="chatBox" style="display:none">
+<div class="waHead">
+<button onclick="showPage('helpBox');loadChats()">←</button>
+<span style="font-size:26px">🟢</span>
+<b id="chatTitle">Helpline Chat</b>
+<button onclick="deleteChat(openChatId)">🗑</button>
+</div>
+<div class="chat" id="chatMsgsO"></div>
+<div id="emojiBoxO"></div>
+<p id="mediaMsgO"></p>
+<div class="waBar">
+<div class="waInput">
+<button class="iconBtn" onclick="toggleEmojiO()">😊</button>
+<input id="replyText" placeholder="Message" onkeydown="if(event.key=='Enter')sendReply()">
+<button class="iconBtn" onclick="replyFile.click()">📎</button>
+<button class="iconBtn" onclick="replyCam.click()">📷</button>
+</div>
+<button id="recBtnO" onclick="toggleRecordO()">🎤</button>
+<button id="sendBtnO" onclick="sendReply()">➤</button>
+</div>
+<input id="replyFile" type="file" accept="image/*,video/*,audio/*,.pdf" style="display:none" onchange="filePickedO()">
+<input id="replyCam" type="file" accept="image/*,video/*" capture="environment" style="display:none" onchange="camPickedO()">
 </div>
 
 </div>
@@ -377,6 +467,14 @@ db.collection("ownerNotes").doc("main").set({text:notes.value}).then(function(){
 notemsg.innerText="Notes saved";
 });
 }
+function lastText(c){
+var t=c.lastMessage||"";
+if(t=="image")return "📷 Photo";
+if(t=="video")return "🎥 Video";
+if(t=="audio")return "🎤 Voice message";
+if(t=="pdf")return "📄 PDF File";
+return t;
+}
 function loadChats(){
 db.collection("helplineChats").get().then(function(cs){
 var list=[],total=0;
@@ -385,45 +483,157 @@ if(!c.ownerDeleted){list.push(c);total+=Number(c.unreadOwner||0)}
 });
 setBadge("bHelp",total);
 list.sort(function(a,b){return (b.updatedAt||0)-(a.updatedAt||0)});
-chats.innerHTML=list.length?"":"No Helpline message yet";
+chats.innerHTML=list.length?"":"<p style='padding:16px;color:#667781'>No Helpline message yet</p>";
 list.forEach(function(c){
 var who=c.identity||c.qariId||c.mobile||c.name||"Guest";
 var unread=Number(c.unreadOwner||0);
-chats.innerHTML+="<div class='card'><b>"+esc(who)+"</b>"+(unread?" ("+unread+" new)":"")+"<br>"+esc(c.name||"")+"<br>"+esc(c.lastMessage||"")+"<br><button onclick=\"openChat('"+c.id+"')\">Open Chat</button><button class='red' onclick=\"deleteChat('"+c.id+"')\">Delete</button></div>";
+chats.innerHTML+=
+"<div class='chatRow' onclick=\"openChat('"+c.id+"')\">"+
+"<div class='avatar'>👤</div>"+
+"<div class='chatInfo'><b>"+esc(who)+"</b><span>"+esc(lastText(c))+"</span></div>"+
+(unread?"<div class='unread'>"+unread+"</div>":"")+
+"<button class='delBtn' onclick=\"event.stopPropagation();deleteChat('"+c.id+"')\">🗑</button>"+
+"</div>";
 });
 }).catch(function(err){chats.innerHTML="Database error: "+esc(err.message)});
 }
+function mediaHtml(m){
+var d=m["data"]||"";
+if(m.type=="image")return "<img src='"+d+"'>"+esc(m.text||"");
+if(m.type=="video")return "<video controls src='"+d+"'></video>"+esc(m.text||"");
+if(m.type=="audio")return "🎤 <audio controls src='"+d+"'></audio>"+esc(m.text||"");
+if(m.type=="pdf")return "<a href='"+d+"' download='file.pdf' style='color:#075e54;font-weight:bold'>📄 PDF File — Open / Download</a><br>"+esc(m.text||"");
+return esc(m.text||"");
+}
 function openChat(id){
 openChatId=id;
+showPage("chatBox");
+chatMsgsO.innerHTML="Please wait...";
 db.collection("helplineChats").doc(id).get().then(function(doc){
 var c=doc.exists?doc.data():{};
 chatTitle.innerText=c.identity||c.qariId||c.mobile||c.name||"Helpline Chat";
 return db.collection("helplineChats").doc(id).update({unreadOwner:0}).catch(function(){});
 }).then(function(){
-loadChats();
 return db.collection("helplineChats").doc(id).collection("messages").orderBy("t").get();
 }).then(function(ms){
-var h="<div class='chat'>";
+var h="";
 ms.forEach(function(d){var m=d.data();
-h+="<div class='"+(m.from=="owner"?"mine":"their")+"'>"+esc(m.text)+"</div>";
+h+="<div class='"+(m.from=="owner"?"mine":"their")+"'>"+mediaHtml(m)+"</div>";
 });
-h+="</div><input id='replyText' placeholder='Write reply'><button class='green' onclick='sendReply()'>Send Reply</button>";
-chatOpen.innerHTML=h;
-showPage("chatBox");
+chatMsgsO.innerHTML=h||"No message yet";
+chatMsgsO.scrollTop=chatMsgsO.scrollHeight;
+loadChats();
+}).catch(function(err){chatMsgsO.innerHTML="Error: "+esc(err.message)});
+}
+var emojisO="😀 😁 😂 🤣 😊 😍 😘 😎 🤔 😢 😭 😡 👍 👎 👏 🙏 🤲 ❤️ 💚 🔥 ⭐ ✅ ❌ 📚 📖 🕌 🌙 ☀️ 🎉 💯 👀 ✍️ 📞";
+emojiBoxO.innerHTML=emojisO.split(" ").map(function(e){
+return "<span onclick=\"addEmojiO('"+e+"')\">"+e+"</span>";
+}).join(" ");
+function toggleEmojiO(){emojiBoxO.style.display=emojiBoxO.style.display=="block"?"none":"block"}
+function addEmojiO(e){replyText.value+=e;replyText.focus()}
+function filePickedO(){
+if(replyFile.files[0])mediaMsgO.innerText="📎 "+replyFile.files[0].name+" — ab ➤ dabayen";
+}
+function camPickedO(){
+if(replyCam.files[0])mediaMsgO.innerText="📷 "+replyCam.files[0].name+" — ab ➤ dabayen";
+}
+function readImgO(input){
+return new Promise(function(resolve,reject){
+if(!input.files[0]){resolve("");return}
+var img=new Image(),reader=new FileReader();
+reader.onerror=function(){reject(new Error("Ek tasveer nahi khul rahi"))};
+reader.onload=function(){img.src=reader.result};
+img.onerror=function(){reject(new Error("Ek tasveer nahi khul rahi"))};
+img.onload=function(){
+var scale=Math.min(1,900/img.width,1300/img.height);
+var quality=0.75,data="";
+for(var i=0;i<12;i++){
+var canvas=document.createElement("canvas");
+canvas.width=Math.max(1,Math.round(img.width*scale));
+canvas.height=Math.max(1,Math.round(img.height*scale));
+canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+data=canvas.toDataURL("image/jpeg",quality);
+if(data.length<=200000)break;
+if(quality>0.4)quality-=0.1;
+else scale*=0.85;
+}
+resolve(data);
+};
+reader.readAsDataURL(input.files[0]);
+});
+}
+var recorderO=null,voiceChunksO=[],voiceBlobO=null;
+function toggleRecordO(){
+if(recorderO&&recorderO.state=="recording"){recorderO.stop();return}
+navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+voiceChunksO=[];voiceBlobO=null;
+recorderO=new MediaRecorder(stream);
+recorderO.ondataavailable=function(e){voiceChunksO.push(e.data)};
+recorderO.onstop=function(){
+voiceBlobO=new Blob(voiceChunksO,{type:recorderO.mimeType||"audio/webm"});
+stream.getTracks().forEach(function(t){t.stop()});
+recBtnO.innerText="🎤";
+recBtnO.style.background="#25d366";
+mediaMsgO.innerText="🎤 Voice ready — ab ➤ dabayen";
+};
+recorderO.start();
+recBtnO.innerText="⏹";
+recBtnO.style.background="#d32f2f";
+mediaMsgO.innerText="🔴 Recording... rokne ke liye ⏹ dabayen";
+setTimeout(function(){if(recorderO&&recorderO.state=="recording")recorderO.stop()},60000);
+}).catch(function(){alert("Mic ki ijazat den")});
+}
+function fileToDataO(file){
+return new Promise(function(resolve,reject){
+if(file.type&&file.type.indexOf("image")==0){readImgO({files:[file]}).then(resolve,reject);return}
+if(file.size>700000){reject(new Error("File bohat bari hai, choti bhejen"));return}
+var r=new FileReader();
+r.onload=function(){resolve(r.result)};
+r.onerror=function(){reject(new Error("File nahi khul rahi"))};
+r.readAsDataURL(file);
 });
 }
 function sendReply(){
-var text=replyText.value.trim();if(!text||!openChatId)return;
-db.collection("helplineChats").doc(openChatId).collection("messages").add({
-from:"owner",text:text,t:Date.now()
-}).then(function(){
-db.collection("helplineChats").doc(openChatId).update({lastMessage:text,updatedAt:Date.now(),ownerDeleted:false});
-openChat(openChatId);
+var text=replyText.value.trim();
+var file=replyFile.files[0]||replyCam.files[0];
+if(!openChatId)return;
+if(!text&&!file&&!voiceBlobO){alert("Message likhen ya file lagayen");return}
+mediaMsgO.innerText="Please wait...";
+var prep;
+if(voiceBlobO){
+prep=fileToDataO(voiceBlobO).then(function(d){return ["audio",d]});
+}else if(file){
+prep=fileToDataO(file).then(function(d){
+var t="audio";
+if(file.type.indexOf("image")==0)t="image";
+else if(file.type.indexOf("video")==0)t="video";
+else if(file.type.indexOf("pdf")>=0)t="pdf";
+return [t,d];
 });
+}else{
+prep=Promise.resolve(["text",""]);
+}
+prep.then(function(media){
+var msg={from:"owner",text:text,type:media[0],t:Date.now()};
+msg["data"]=media[1];
+return db.collection("helplineChats").doc(openChatId).collection("messages").add(msg).then(function(){
+return db.collection("helplineChats").doc(openChatId).update({
+lastMessage:text||media[0],updatedAt:Date.now(),ownerDeleted:false
+});
+});
+}).then(function(){
+replyText.value="";replyFile.value="";replyCam.value="";
+voiceBlobO=null;mediaMsgO.innerText="";
+emojiBoxO.style.display="none";
+openChat(openChatId);
+}).catch(function(e){mediaMsgO.innerText="";alert("Error: "+e.message)});
 }
 function deleteChat(id){
+if(!id)return;
 if(confirm("Delete this chat from Owner side?")){
-db.collection("helplineChats").doc(id).update({ownerDeleted:true,unreadOwner:0}).then(loadChats);
+db.collection("helplineChats").doc(id).update({ownerDeleted:true,unreadOwner:0}).then(function(){
+showPage("helpBox");loadChats();
+});
 }
 }
 function acceptReq(id){
