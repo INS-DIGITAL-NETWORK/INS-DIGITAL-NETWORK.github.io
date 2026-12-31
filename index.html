@@ -55,13 +55,55 @@ position:fixed;right:15px;bottom:15px;width:auto;padding:16px 24px;border-radius
 font-weight:bold;z-index:9;background:linear-gradient(135deg,#25d366,#128c4a)
 }
 #helpBox{
-position:fixed;right:10px;bottom:82px;width:94%;max-width:430px;border-radius:20px;padding:18px;
-box-shadow:0 18px 45px rgba(0,0,0,.4);display:none;z-index:10;border:1px solid #d4af37;color:#fff;
-background:rgba(4,47,36,.88);max-height:85vh;overflow:auto
+position:fixed;right:8px;bottom:8px;width:96%;max-width:430px;height:88vh;
+border-radius:18px;display:none;z-index:10;overflow:hidden;
+box-shadow:0 18px 45px rgba(0,0,0,.45);background:#ece5dd
 }
-.chat{text-align:left;max-height:300px;overflow:auto;padding:4px;color:#111}
-.mine{background:#dcf8c6;border-radius:12px;padding:9px;margin:6px 0 6px 40px}
-.their{background:#ffffff;border-radius:12px;padding:9px;margin:6px 40px 6px 0}
+.waHead{
+background:#075e54;color:#fff;padding:12px;
+display:flex;align-items:center;gap:10px;text-align:left
+}
+.waHead b{font-size:18px;flex:1}
+.waHead button{
+width:auto;margin:0;padding:6px 10px;background:transparent;
+border:0;box-shadow:none;font-size:18px
+}
+.waId{background:#075e54;padding:0 10px 10px}
+.waId input{width:100%;margin:0;border-radius:20px;border:0;padding:10px 14px}
+.chat{
+height:calc(88vh - 185px);overflow-y:auto;padding:10px;
+text-align:left;color:#111;background:#ece5dd
+}
+.mine{
+background:#dcf8c6;border-radius:10px;padding:8px;
+margin:6px 0 6px 55px;box-shadow:0 1px 1px rgba(0,0,0,.2);word-break:break-word
+}
+.their{
+background:#ffffff;border-radius:10px;padding:8px;
+margin:6px 55px 6px 0;box-shadow:0 1px 1px rgba(0,0,0,.2);word-break:break-word
+}
+.mine img,.their img,.mine video,.their video{width:100%;border-radius:8px}
+.mine audio,.their audio{width:230px;max-width:100%}
+.waBar{display:flex;align-items:center;gap:6px;padding:8px;background:#f0f0f0}
+.waInput{
+flex:1;display:flex;align-items:center;
+background:#fff;border-radius:25px;padding:2px 6px
+}
+.waInput input{flex:1;border:0;margin:0;padding:11px 6px;outline:0;width:auto}
+.iconBtn{
+width:40px;height:40px;margin:0;padding:0;border-radius:50%;
+background:transparent;border:0;box-shadow:none;font-size:22px;color:#555
+}
+#sendBtn,#recBtn{
+width:48px;height:48px;margin:0;padding:0;border-radius:50%;
+background:#25d366;border:0;font-size:21px;flex:none
+}
+#emojiBox{
+display:none;background:#fff;padding:10px;
+font-size:26px;text-align:left;line-height:1.6
+}
+#emojiBox span{cursor:pointer}
+#mediaMsg{color:#075e54;margin:2px;font-size:13px;background:#f0f0f0}
 .msg{color:#ffb3b3}
 img.scan{width:100%;max-width:320px;border-radius:14px;border:2px solid #d4af37}
 </style>
@@ -172,21 +214,33 @@ img.scan{width:100%;max-width:320px;border-radius:14px;border:2px solid #d4af37}
 <button class="grey" onclick="show('dashBox')">Back</button>
 </div>
 
-<button id="helpBtn" onclick="toggleHelp()">Helpline</button>
+<button id="helpBtn" onclick="toggleHelp()">💬 Helpline</button>
+
 <div id="helpBox">
-<h2>Helpline</h2>
-<label>Enter Qari ID or Mobile No</label>
-<input id="chatIdentity" placeholder="Enter Qari ID or Mobile No" onchange="loadChat()">
+<div class="waHead">
+<span style="font-size:26px">🟢</span>
+<b>INS Helpline</b>
+<button onclick="deleteMyChat()">🗑</button>
+<button onclick="toggleHelp()">✕</button>
+</div>
+<div class="waId">
+<input id="chatIdentity" placeholder="Qari ID or Mobile No" onchange="loadChat()">
+</div>
 <div class="chat" id="chatMsgs"></div>
-<label>Message</label>
-<input id="chatText" placeholder="Write message">
-<label>Photo / Video</label>
-<input id="chatFile" type="file" accept="image/*,video/*,audio/*">
-<button class="grey" id="recBtn" onclick="toggleRecord()">🎤 Voice Record</button>
+<div id="emojiBox"></div>
 <p id="mediaMsg"></p>
-<button class="green" onclick="sendChat()">Send</button>
-<button class="red" onclick="deleteMyChat()">Delete My Chat</button>
-<button class="grey" onclick="toggleHelp()">Close</button>
+<div class="waBar">
+<div class="waInput">
+<button class="iconBtn" onclick="toggleEmoji()">😊</button>
+<input id="chatText" placeholder="Message" onkeydown="if(event.key=='Enter')sendChat()">
+<button class="iconBtn" onclick="chatFile.click()">📎</button>
+<button class="iconBtn" onclick="chatCam.click()">📷</button>
+</div>
+<button id="recBtn" onclick="toggleRecord()">🎤</button>
+<button id="sendBtn" onclick="sendChat()">➤</button>
+</div>
+<input id="chatFile" type="file" accept="image/*,video/*,audio/*,.pdf" style="display:none" onchange="filePicked()">
+<input id="chatCam" type="file" accept="image/*,video/*" capture="environment" style="display:none" onchange="camPicked()">
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -216,6 +270,7 @@ accprovider.innerHTML="";
 list.forEach(function(x){accprovider.innerHTML+="<option>"+x+"</option>"});
 }
 fillProviders();
+
 function exists(field,value){
 return db.collection("qaris").where(field,"==",value).get().then(function(s){return !s.empty});
 }
@@ -382,7 +437,9 @@ stmsg.innerText="Student request submitted. Please wait for Owner approval.";
 stname.value="";stnumber.value="";
 }).catch(function(e){stmsg.style.color="red";stmsg.innerText="Error: "+e.message});
 }
-function identityValue(){return chatIdentity.value.trim()}
+function identityValue(){
+return chatIdentity.value.trim();
+}
 function chatId(){
 var v=identityValue().replace(/[^0-9]/g,"");
 return v?"identity_"+v:"";
@@ -396,10 +453,29 @@ chatIdentity.value=me?me.qariId:(localStorage.getItem("helplineIdentity")||"");
 loadChat();
 }
 }
+var emojis="😀 😁 😂 🤣 😊 😍 😘 😎 🤔 😢 😭 😡 👍 👎 👏 🙏 🤲 ❤️ 💚 🔥 ⭐ ✅ ❌ 📚 📖 🕌 🌙 ☀️ 🎉 💯 👀 ✍️ 📞";
+emojiBox.innerHTML=emojis.split(" ").map(function(e){
+return "<span onclick=\"addEmoji('"+e+"')\">"+e+"</span>";
+}).join(" ");
+function toggleEmoji(){
+emojiBox.style.display=emojiBox.style.display=="block"?"none":"block";
+}
+function addEmoji(e){
+chatText.value+=e;
+chatText.focus();
+}
+function filePicked(){
+if(chatFile.files[0])mediaMsg.innerText="📎 "+chatFile.files[0].name+" — ab ➤ dabayen";
+}
+function camPicked(){
+if(chatCam.files[0])mediaMsg.innerText="📷 "+chatCam.files[0].name+" — ab ➤ dabayen";
+}
 function mediaHtml(m){
-if(m.type=="image")return "<img src='"+m.data+"' style='width:100%;border-radius:10px'>"+esc(m.text||"");
-if(m.type=="video")return "<video controls src='"+m.data+"' style='width:100%;border-radius:10px'></video>"+esc(m.text||"");
-if(m.type=="audio")return "<audio controls src='"+m.data+"' style='width:100%'></audio>"+esc(m.text||"");
+var d=m["data"]||"";
+if(m.type=="image")return "<img src='"+d+"'>"+esc(m.text||"");
+if(m.type=="video")return "<video controls src='"+d+"'></video>"+esc(m.text||"");
+if(m.type=="audio")return "🎤 <audio controls src='"+d+"'></audio>"+esc(m.text||"");
+if(m.type=="pdf")return "<a href='"+d+"' download='file.pdf' style='color:#075e54;font-weight:bold'>📄 PDF File — Open / Download</a><br>"+esc(m.text||"");
 return esc(m.text||"");
 }
 function loadChat(){
@@ -429,49 +505,50 @@ recorder.ondataavailable=function(e){voiceChunks.push(e.data)};
 recorder.onstop=function(){
 voiceBlob=new Blob(voiceChunks,{type:recorder.mimeType||"audio/webm"});
 stream.getTracks().forEach(function(t){t.stop()});
-recBtn.innerText="🎤 Voice Record";
-mediaMsg.innerText="Voice ready. Ab Send dabayen";
+recBtn.innerText="🎤";
+recBtn.style.background="#25d366";
+mediaMsg.innerText="🎤 Voice ready — ab ➤ dabayen";
 };
 recorder.start();
-recBtn.innerText="⏹ Stop Recording";
-mediaMsg.innerText="Recording...";
+recBtn.innerText="⏹";
+recBtn.style.background="#d32f2f";
+mediaMsg.innerText="🔴 Recording... rokne ke liye ⏹ dabayen";
 setTimeout(function(){if(recorder&&recorder.state=="recording")recorder.stop()},60000);
 }).catch(function(){alert("Mic ki ijazat den")});
 }
 function fileToData(file){
 return new Promise(function(resolve,reject){
-if(file.type.indexOf("image")==0){readImg({files:[file]}).then(resolve,reject);return}
-if(file.size>700000){reject(new Error("Video/Audio bohat bara hai, chota bhejen"));return}
+if(file.type&&file.type.indexOf("image")==0){readImg({files:[file]}).then(resolve,reject);return}
+if(file.size>700000){reject(new Error("File bohat bari hai, choti bhejen"));return}
 var r=new FileReader();
 r.onload=function(){resolve(r.result)};
 r.onerror=function(){reject(new Error("File nahi khul rahi"))};
 r.readAsDataURL(file);
 });
 }
-function blobToData(blob){
-return new Promise(function(resolve,reject){
-if(blob.size>700000){reject(new Error("Voice bohat lambi hai, choti bhejen"));return}
-var r=new FileReader();
-r.onload=function(){resolve(r.result)};
-r.onerror=function(){reject(new Error("Voice nahi khul rahi"))};
-r.readAsDataURL(blob);
-});
-}
 function sendChat(){
 var identity=identityValue();
 var text=chatText.value.trim();
-var file=chatFile.files[0];
+var file=chatFile.files[0]||chatCam.files[0];
 if(!identity){alert("Enter Qari ID or Mobile No");return}
-if(!text&&!file&&!voiceBlob){alert("Write message");return}
+if(!text&&!file&&!voiceBlob){alert("Message likhen ya file lagayen");return}
 var id=chatId();
 localStorage.setItem("helplineIdentity",identity);
 mediaMsg.innerText="Please wait...";
 var prep;
-if(voiceBlob)prep=blobToData(voiceBlob).then(function(d){return{type:"audio",data:d}});
-else if(file)prep=fileToData(file).then(function(d){
-return{type:file.type.indexOf("image")==0?"image":file.type.indexOf("video")==0?"video":"audio",data:d};
+if(voiceBlob){
+prep=fileToData(voiceBlob).then(function(d){return ["audio",d]});
+}else if(file){
+prep=fileToData(file).then(function(d){
+var t="audio";
+if(file.type.indexOf("image")==0)t="image";
+else if(file.type.indexOf("video")==0)t="video";
+else if(file.type.indexOf("pdf")>=0)t="pdf";
+return [t,d];
 });
-else prep=Promise.resolve({type:"text",data:""});
+}else{
+prep=Promise.resolve(["text",""]);
+}
 prep.then(function(media){
 return db.collection("helplineChats").doc(id).get().then(function(doc){
 var unread=doc.exists?Number(doc.data().unreadOwner||0):0;
@@ -481,16 +558,19 @@ name:me?me.fullName:identity,
 email:me?me.email:"",
 mobile:me?me.mobile:identity,
 qariId:me?me.qariId:identity,
-lastMessage:text||media.type,updatedAt:Date.now(),ownerDeleted:false,
+lastMessage:text||media[0],updatedAt:Date.now(),ownerDeleted:false,
 unreadOwner:unread+1
 },{merge:true});
 }).then(function(){
-return db.collection("helplineChats").doc(id).collection("messages").add({
-from:"user",text:text,type:media.type,data:media.data,t:Date.now()
-});
+var msg={from:"user",text:text,type:media[0],t:Date.now()};
+msg["data"]=media[1];
+return db.collection("helplineChats").doc(id).collection("messages").add(msg);
 });
 }).then(function(){
-chatText.value="";chatFile.value="";voiceBlob=null;mediaMsg.innerText="";loadChat();
+chatText.value="";chatFile.value="";chatCam.value="";
+voiceBlob=null;mediaMsg.innerText="";
+emojiBox.style.display="none";
+loadChat();
 }).catch(function(e){mediaMsg.innerText="";alert("Error: "+e.message)});
 }
 function deleteMyChat(){
