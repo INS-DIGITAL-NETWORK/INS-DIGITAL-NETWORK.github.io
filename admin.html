@@ -80,11 +80,11 @@ label{display:block;text-align:left;margin:8px 3% 0;font-weight:bold;color:#f5d7
 <button class="menuCard cNew" onclick="showPage('newReqBox')"><span class="icon">🆕</span><span class="name">New Requests</span><span class="sub">New account form</span><span class="badge" id="bNew"></span></button>
 <button class="menuCard cQari" onclick="showPage('qariReqBox')"><span class="icon">🕌</span><span class="name">Qari Requests</span><span class="sub">Approve new Qari</span><span class="badge" id="bQari"></span></button>
 <button class="menuCard cStudent" onclick="showPage('studentReqBox')"><span class="icon">🎓</span><span class="name">Student Requests</span><span class="sub">Approve new Student</span><span class="badge" id="bStudent"></span></button>
-<button class="menuCard cTax" onclick="showPage('taxReqBox');loadTax()"><span class="icon">🧾</span><span class="name">Income Tax Requests</span><span class="sub">Check slip + Accept</span><span class="badge" id="bTax"></span></button>
 </div>
 <div class="secTitle">💰 Payments</div>
 <div class="menuGrid">
 <button class="menuCard cMonthly" onclick="showPage('monthlyBox')"><span class="icon">📅</span><span class="name">Monthly Payment</span><span class="sub">Student Verified + Salary</span></button>
+<button class="menuCard cTax" onclick="showPage('taxReqBox')"><span class="icon">🧾</span><span class="name">Income Tax Requests</span><span class="sub">Qari ID + Month Check</span><span class="badge" id="bTax"></span></button>
 <button class="menuCard cOld" onclick="showPage('oldPayBox')"><span class="icon">🧾</span><span class="name">Old Payment Record</span><span class="sub">Check by Qari ID + Month</span></button>
 </div>
 <div class="secTitle">📂 Record</div>
@@ -100,7 +100,15 @@ label{display:block;text-align:left;margin:8px 3% 0;font-weight:bold;color:#f5d7
 <div class="box t2 page" id="newReqBox" style="display:none"><h2>New Requests</h2><div id="reqs"></div><button class="grey" onclick="showPage('menuBox')">Back</button></div>
 <div class="box t3 page" id="qariReqBox" style="display:none"><h2>Qari Requests</h2><div id="qreqs"></div><button class="grey" onclick="showPage('menuBox')">Back</button></div>
 <div class="box t6 page" id="studentReqBox" style="display:none"><h2>Student Requests</h2><div id="sreqs"></div><button class="grey" onclick="showPage('menuBox')">Back</button></div>
-<div class="box t4 page" id="taxReqBox" style="display:none"><h2>🧾 Income Tax Requests</h2><div id="taxReqs"></div><button class="grey" onclick="showPage('menuBox')">Back</button></div>
+
+<div class="box t4 page" id="taxReqBox" style="display:none">
+<h2>🧾 Income Tax Requests</h2>
+<label>Qari ID</label><input id="taxCheckId" type="number" placeholder="Qari ID likhen, maslan 2501">
+<label>Month</label><input id="taxCheckMonth" type="month">
+<button class="green" onclick="checkTax()">🔍 Check</button>
+<div id="taxCheckResult"></div>
+<button class="grey" onclick="showPage('menuBox')">Back</button>
+</div>
 
 <div class="box t4 page" id="monthlyBox" style="display:none">
 <h2>Monthly Payment</h2>
@@ -155,7 +163,7 @@ label{display:block;text-align:left;margin:8px 3% 0;font-weight:bold;color:#f5d7
 <script>
 firebase.initializeApp({apiKey:"AIzaSyDt_jU5Q9ygBdIYyD371E0-UlpCmWlkNI8",authDomain:"ins-digital-network.firebaseapp.com",projectId:"ins-digital-network",storageBucket:"ins-digital-network.firebasestorage.app",messagingSenderId:"653022256355",appId:"1:653022256355:web:38ea8b5dd65014c19eb9d6"});
 var db=firebase.firestore(),ownerEmail="insdigitalnetwork@gmail.com";
-var qaris=[],students=[],openChatId="",openChatData={};
+var qaris=[],students=[],openChatId="",openChatData={},taxEditData={};
 var isApply=window.location.search.indexOf("apply")>-1;
 if(isApply){applyBox.style.display="block";loginBox.style.display="none"}
 function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
@@ -179,24 +187,49 @@ reqs.innerHTML=html;
 loadQaris();loadNotes();loadChats();loadTax();
 }
 function loadTax(){
-db.collection("taxRequests").get().then(function(s){
-var list=[];s.forEach(function(d){var t=d.data();t.id=d.id;list.push(t)});
-list.sort(function(a,b){return (b.t||0)-(a.t||0)});
-setBadge("bTax",list.filter(function(t){return t.status=="pending"}).length);
-taxReqs.innerHTML=list.length?"":"No Income Tax request yet";
+db.collection("taxRequests").where("status","==","pending").get().then(function(s){
+setBadge("bTax",s.size);
+}).catch(function(){});
+}
+function checkTax(){
+var qid=taxCheckId.value.trim(),month=taxCheckMonth.value;
+if(!qid||!month){alert("Qari ID aur Month dono likhen");return}
+taxCheckResult.innerHTML="<p>Please wait...</p>";
+db.collection("taxRequests").where("qariId","==",String(qid)).get().then(function(s){
+var list=[];
+s.forEach(function(d){var t=d.data();t.id=d.id;if(t.month==month)list.push(t)});
+if(!list.length){taxCheckResult.innerHTML="<div class='card'>Is Qari ID aur Month ka koi Income Tax record nahi mila</div>";return}
+var h="";
 list.forEach(function(t){
-var h="<div class='card'><b>Qari ID: "+esc(t.qariId)+" - "+esc(t.qariName)+"</b><br>";
+taxEditData[t.id]=t;
+h+="<div class='card'><b>Qari ID: "+esc(t.qariId)+" - "+esc(t.qariName)+"</b><br>";
 h+="Month: "+esc(t.month)+"<br>Students: "+esc(t.studentCount)+"<br>Income Tax: <b>Rs "+esc(t.amount)+"</b><br>";
 h+="TID: "+esc(t.tid)+"<br>Status: <b>"+esc(t.status)+"</b>";
-if(t.slip)h+="<br>Tax Slip<img src='"+t.slip+"'>";
+if(t.slip)h+="<br>Tax Slip<br><img src='"+t.slip+"' style='width:120px;cursor:pointer' onclick=\"this.style.width=this.style.width=='120px'?'100%':'120px'\"><br><small>Slip par dabayen to bari / choti hogi</small>";
 if(t.status=="pending")h+="<br><button class='green' onclick=\"taxDecision('"+t.id+"','approved')\">✅ Accept</button><button class='red' onclick=\"taxDecision('"+t.id+"','rejected')\">Reject</button>";
-taxReqs.innerHTML+=h+"</div>";
+h+="<br><button onclick=\"editTax('"+t.id+"')\">✏️ Edit</button><button class='red' onclick=\"deleteTax('"+t.id+"')\">🗑 Delete</button>";
+h+="</div>";
 });
-}).catch(function(e){taxReqs.innerHTML="Error: "+esc(e.message)});
+taxCheckResult.innerHTML=h;
+}).catch(function(e){taxCheckResult.innerHTML="<p>Error: "+esc(e.message)+"</p>"});
 }
 function taxDecision(id,status){
 if(!confirm(status=="approved"?"Accept Income Tax? Phir Qari Salary stage par jayega.":"Reject Income Tax?"))return;
-db.collection("taxRequests").doc(id).update({status:status}).then(loadTax);
+db.collection("taxRequests").doc(id).update({status:status}).then(function(){loadTax();checkTax()});
+}
+function editTax(id){
+var t=taxEditData[id];if(!t)return;
+var studentsCount=prompt("Students",t.studentCount||"");if(studentsCount===null)return;
+var amount=prompt("Income Tax Amount",t.amount||"");if(amount===null)return;
+var tid=prompt("TID",t.tid||"");if(tid===null)return;
+var status=prompt("Status likhen: pending / approved / rejected",t.status||"pending");if(status===null)return;
+db.collection("taxRequests").doc(id).update({studentCount:Number(studentsCount),amount:Number(amount),tid:tid,status:status.trim()})
+.then(function(){loadTax();checkTax()}).catch(function(e){alert("Error: "+e.message)});
+}
+function deleteTax(id){
+if(!confirm("Ye Income Tax record hamesha ke liye delete kar den?"))return;
+db.collection("taxRequests").doc(id).delete().then(function(){loadTax();checkTax()})
+.catch(function(e){alert("Error: "+e.message)});
 }
 function loadQaris(){
 db.collection("qaris").get().then(function(qs){
@@ -266,11 +299,21 @@ function approveStudent(id){db.collection("students").doc(id).update({status:"ap
 function deleteStudent(id){if(confirm("Delete this Student?"))db.collection("students").doc(id).delete().then(function(){loadQaris();showPage("qariRecordBox")})}
 function deleteQari(id){
 var q=qaris.filter(function(x){return x.id==id})[0];
-if(!confirm("Delete Qari and all his Students?"))return;
+if(!confirm("Delete Qari "+q.qariId+" and ALL his Students, Monthly Payment, Monthly Salary and Income Tax?"))return;
+Promise.all([
+db.collection("qariPayments").where("qariId","==",String(q.qariId)).get(),
+db.collection("qariIncome").where("qariId","==",String(q.qariId)).get(),
+db.collection("taxRequests").where("qariId","==",String(q.qariId)).get()
+]).then(function(res){
 var batch=db.batch();
 students.filter(function(s){return String(s.qariId)==String(q.qariId)}).forEach(function(s){batch.delete(db.collection("students").doc(s.id))});
+res[0].forEach(function(d){batch.delete(d.ref)});
+res[1].forEach(function(d){batch.delete(d.ref)});
+res[2].forEach(function(d){batch.delete(d.ref)});
 batch.delete(db.collection("qaris").doc(id));
-batch.commit().then(function(){loadQaris();showPage("qariRecordBox")});
+return batch.commit();
+}).then(function(){alert("Qari and all his record deleted");loadQaris();loadTax();showPage("qariRecordBox")})
+.catch(function(e){alert("Error: "+e.message)});
 }
 function saveQariPay(){
 if(!pqari.value||!pqmonth.value||!pqstudent.value){alert("Qari ID, month and Student No. likhen");return}
@@ -309,8 +352,27 @@ h+="<hr><b>Income Tax</b><br>";
 h+=tax?esc(tax.status)+" — Rs "+esc(tax.amount)+"<br>":"Not submitted yet<br>";
 h+="<hr><b>Monthly Salary</b><br>";
 h+=inc?esc(inc.status)+" — Rs "+esc(inc.amount)+"<br>":"No salary record for this month<br>";
+if(inc)h+="<button onclick=\"editSalary('"+qid+"','"+month+"','"+esc(inc.status)+"','"+esc(inc.amount)+"')\">✏️ Edit Salary</button>";
+h+="<button class='red' onclick=\"deleteMonthRecord('"+qid+"','"+month+"')\">🗑 Is Month Ka Record Delete</button>";
 oldResult.innerHTML=h+"</div>";
 }).catch(function(e){oldResult.innerHTML="<p>Error: "+esc(e.message)+"</p>"});
+}
+function editSalary(qid,month,oldStatus,oldAmount){
+var amount=prompt("Salary Amount",oldAmount);if(amount===null)return;
+var status=prompt("Status likhen: Received / Not Received",oldStatus);if(status===null)return;
+db.collection("qariIncome").doc(qid+"_"+month).update({amount:Number(amount),status:status.trim()})
+.then(checkRecord).catch(function(e){alert("Error: "+e.message)});
+}
+function deleteMonthRecord(qid,month){
+if(!confirm("Qari "+qid+" ke "+month+" ka Monthly Payment, Monthly Salary aur Income Tax record delete kar den? Student delete nahi hoga."))return;
+db.collection("qariPayments").where("qariId","==",String(qid)).get().then(function(s){
+var batch=db.batch();
+s.forEach(function(d){if(d.data().month==month)batch.delete(d.ref)});
+batch.delete(db.collection("qariIncome").doc(qid+"_"+month));
+batch.delete(db.collection("taxRequests").doc(qid+"_"+month));
+return batch.commit();
+}).then(function(){alert("Is month ka record delete ho gaya");loadTax();checkRecord()})
+.catch(function(e){alert("Error: "+e.message)});
 }
 function loadNotes(){db.collection("ownerNotes").doc("main").get().then(function(d){if(d.exists)notes.value=d.data().text||""})}
 function saveNotes(){db.collection("ownerNotes").doc("main").set({text:notes.value}).then(function(){notemsg.innerText="Notes saved"})}
