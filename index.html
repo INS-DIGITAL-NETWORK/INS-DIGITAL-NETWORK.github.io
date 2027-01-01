@@ -5,174 +5,87 @@
 <title>INS Digital Network - Qari</title>
 <style>
 *{box-sizing:border-box}
-body{
-font-family:Arial;text-align:center;padding:14px;padding-bottom:95px;margin:0;min-height:100vh;
-background:
-radial-gradient(circle at 15% 10%,rgba(212,175,55,.45),transparent 28%),
-radial-gradient(circle at 85% 90%,rgba(18,140,74,.45),transparent 30%),
-repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 2px,transparent 2px 18px),
-repeating-linear-gradient(-45deg,rgba(255,255,255,.06) 0 2px,transparent 2px 18px),
-linear-gradient(160deg,#071a3a,#0b3d5c 55%,#064e3b);
-}
-.box{
-position:relative;overflow:hidden;border-radius:20px;color:#fff;
-padding:24px 18px 18px;max-width:550px;margin:16px auto;
-background:rgba(7,26,58,.45);
-box-shadow:0 18px 40px rgba(0,0,0,.35);border:1px solid rgba(212,175,55,.8)
-}
-.box:before{
-content:"";position:absolute;left:0;right:0;top:0;height:10px;
-background:repeating-linear-gradient(45deg,#d4af37 0 14px,#0b3d5c 14px 28px,#128c4a 28px 42px)
-}
-.box:after{
-content:"✦ ✦ ✦";display:block;color:#d4af37;letter-spacing:8px;margin-top:14px;font-size:14px
-}
-h1{color:#f5d76e;font-size:32px;margin:12px 0;text-shadow:0 2px 8px rgba(0,0,0,.5)}
-h2{color:#ffffff;margin:12px 0;text-shadow:0 2px 8px rgba(0,0,0,.5)}
-h3{color:#7dffb0}
-p{color:#fff}
-input,select,button,textarea{
-width:94%;padding:13px;margin:6px;font-size:16px;border-radius:10px
-}
+body{font-family:Arial;text-align:center;padding:14px;padding-bottom:95px;margin:0;min-height:100vh;background:radial-gradient(circle at 15% 10%,rgba(212,175,55,.45),transparent 28%),radial-gradient(circle at 85% 90%,rgba(18,140,74,.45),transparent 30%),repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 2px,transparent 2px 18px),repeating-linear-gradient(-45deg,rgba(255,255,255,.06) 0 2px,transparent 2px 18px),linear-gradient(160deg,#071a3a,#0b3d5c 55%,#064e3b)}
+.box{position:relative;overflow:hidden;border-radius:20px;color:#fff;padding:24px 18px 18px;max-width:550px;margin:16px auto;background:rgba(7,26,58,.45);box-shadow:0 18px 40px rgba(0,0,0,.35);border:1px solid rgba(212,175,55,.8)}
+.box:before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(45deg,#d4af37 0 14px,#0b3d5c 14px 28px,#128c4a 28px 42px)}
+.box:after{content:"✦ ✦ ✦";display:block;color:#d4af37;letter-spacing:8px;margin-top:14px;font-size:14px}
+h1{color:#f5d76e;font-size:32px;margin:12px 0}h2{color:#fff;margin:12px 0}h3{color:#7dffb0}p{color:#fff}
+input,select,button,textarea{width:94%;padding:13px;margin:6px;font-size:16px;border-radius:10px}
 input,select,textarea{border:1px solid rgba(212,175,55,.7);background:rgba(255,255,255,.92);color:#111}
-input:focus,select:focus,textarea:focus{outline:2px solid #d4af37;border-color:#d4af37}
-button{
-background:linear-gradient(135deg,#123c8c,#0b6e4f);color:#fff;border:1px solid rgba(212,175,55,.6);
-font-weight:bold;box-shadow:0 6px 14px rgba(0,0,0,.35);cursor:pointer
-}
-.green{background:linear-gradient(135deg,#0f9d58,#0b6e4f)}
-.red{background:linear-gradient(135deg,#d32f2f,#8e1414)}
-.grey{background:linear-gradient(135deg,#667085,#344054)}
-.card{
-border:1px solid rgba(212,175,55,.6);border-radius:14px;padding:12px;margin:8px;text-align:left;
-line-height:1.7;overflow-x:auto;background:rgba(255,255,255,.12);color:#fff
-}
+button{background:linear-gradient(135deg,#123c8c,#0b6e4f);color:#fff;border:1px solid rgba(212,175,55,.6);font-weight:bold;box-shadow:0 6px 14px rgba(0,0,0,.35);cursor:pointer}
+.green{background:linear-gradient(135deg,#0f9d58,#0b6e4f)}.red{background:linear-gradient(135deg,#d32f2f,#8e1414)}.grey{background:linear-gradient(135deg,#667085,#344054)}
+.taxBtn{background:linear-gradient(135deg,#dc2626,#7f1d1d);font-size:18px;padding:17px}
+.salaryBtn{background:linear-gradient(135deg,#f59e0b,#92400e);font-size:18px;padding:17px}
+.card{border:1px solid rgba(212,175,55,.6);border-radius:14px;padding:12px;margin:8px;text-align:left;line-height:1.7;background:rgba(255,255,255,.12);color:#fff}
 label{display:block;text-align:left;margin:8px 3% 0;font-weight:bold;color:#f5d76e}
-table{width:100%;border-collapse:collapse;font-size:14px}
-td,th{border:1px solid #ccc;padding:7px;text-align:left}
-#helpBtn{
-position:fixed;right:15px;bottom:15px;width:auto;padding:16px 24px;border-radius:30px;
-font-weight:bold;z-index:9;background:linear-gradient(135deg,#25d366,#128c4a)
-}
-#helpBox{
-position:fixed;left:4px;right:4px;bottom:8px;width:auto;max-width:430px;height:88vh;
-border-radius:18px;display:none;z-index:10;overflow:hidden;
-box-shadow:0 18px 45px rgba(0,0,0,.45);background:#ece5dd
-}
-.waHead{
-background:#075e54;color:#fff;padding:12px;
-display:flex;align-items:center;gap:10px;text-align:left
-}
-.waHead b{font-size:18px;flex:1}
-.waHead button{
-width:auto;margin:0;padding:6px 10px;background:transparent;
-border:0;box-shadow:none;font-size:18px
-}
-.waId{background:#075e54;padding:0 10px 10px}
-.waId input{width:100%;margin:0;border-radius:20px;border:0;padding:10px 14px}
-.chat{
-height:calc(88vh - 185px);overflow-y:auto;padding:10px;
-text-align:left;color:#111;background:#ece5dd
-}
-.mine{
-background:#dcf8c6;border-radius:10px;padding:8px;
-margin:6px 0 6px 55px;box-shadow:0 1px 1px rgba(0,0,0,.2);word-break:break-word
-}
-.their{
-background:#ffffff;border-radius:10px;padding:8px;
-margin:6px 55px 6px 0;box-shadow:0 1px 1px rgba(0,0,0,.2);word-break:break-word
-}
-.mine img,.their img,.mine video,.their video{width:100%;border-radius:8px}
-.mine audio,.their audio{width:230px;max-width:100%}
+#helpBtn{position:fixed;right:15px;bottom:15px;width:auto;padding:16px 24px;border-radius:30px;font-weight:bold;z-index:9;background:linear-gradient(135deg,#25d366,#128c4a)}
+#helpBox{position:fixed;left:4px;right:4px;bottom:8px;width:auto;max-width:430px;height:88vh;border-radius:18px;display:none;z-index:10;overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.45);background:#ece5dd}
+.waHead{background:#075e54;color:#fff;padding:12px;display:flex;align-items:center;gap:10px;text-align:left}
+.waHead b{font-size:18px;flex:1}.waHead button{width:auto;margin:0;padding:6px 10px;background:transparent;border:0;box-shadow:none;font-size:18px}
+.waId{background:#075e54;padding:0 10px 10px}.waId input{width:100%;margin:0;border-radius:20px;border:0;padding:10px 14px}
+.chat{height:calc(88vh - 185px);overflow-y:auto;padding:10px;text-align:left;color:#111;background:#ece5dd}
+.mine{background:#dcf8c6;border-radius:10px;padding:8px;margin:6px 0 6px 55px;box-shadow:0 1px 1px rgba(0,0,0,.2);word-break:break-word}
+.their{background:#fff;border-radius:10px;padding:8px;margin:6px 55px 6px 0;box-shadow:0 1px 1px rgba(0,0,0,.2);word-break:break-word}
+.mine img,.their img,.mine video,.their video{width:100%;border-radius:8px}.mine audio,.their audio{width:230px;max-width:100%}
+.msgDel{width:auto;margin:4px 2px 0;padding:3px 8px;border-radius:12px;background:rgba(0,0,0,.06);border:0;box-shadow:none;font-size:12px;color:#d32f2f}
+.tick{float:right;font-size:13px;color:#8696a0;margin:4px 2px 0 8px;font-weight:bold}
+.deletedMsg{color:#8696a0;font-style:italic}
+.blurMedia{filter:blur(22px);cursor:pointer}.mediaWrap{position:relative;overflow:hidden;border-radius:8px;clear:both}
+.mediaHint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.65);color:#fff;padding:10px 16px;border-radius:25px;font-size:15px;font-weight:bold;pointer-events:none;text-align:center}
+#viewer{position:fixed;left:0;right:0;top:0;bottom:0;background:#000;z-index:99;display:none;align-items:center;justify-content:center}
+#viewer img,#viewer video{max-width:100%;max-height:100%}
+#viewerClose{position:absolute;right:14px;top:14px;width:48px;height:48px;margin:0;border-radius:50%;background:rgba(255,255,255,.2);border:0;box-shadow:none;font-size:24px;color:#fff}
 .waBar{display:flex;align-items:center;gap:4px;padding:6px;background:#f0f0f0}
-.waInput{
-flex:1;display:flex;align-items:center;min-width:0;
-background:#fff;border-radius:25px;padding:2px 4px
-}
+.waInput{flex:1;display:flex;align-items:center;min-width:0;background:#fff;border-radius:25px;padding:2px 4px}
 .waInput input{flex:1;min-width:0;border:0;margin:0;padding:11px 4px;outline:0;width:auto}
-.iconBtn{
-width:34px;height:34px;margin:0;padding:0;border-radius:50%;flex:none;
-background:transparent;border:0;box-shadow:none;font-size:20px;color:#555
-}
-#sendBtn,#recBtn{
-width:44px;height:44px;margin:0;padding:0;border-radius:50%;
-background:#25d366;border:0;font-size:20px;flex:none
-}
-#emojiBox{
-display:none;background:#fff;padding:10px;
-font-size:26px;text-align:left;line-height:1.6
-}
-#emojiBox span{cursor:pointer}
+.iconBtn{width:34px;height:34px;margin:0;padding:0;border-radius:50%;flex:none;background:transparent;border:0;box-shadow:none;font-size:20px;color:#555}
+#sendBtn,#recBtn{width:44px;height:44px;margin:0;padding:0;border-radius:50%;background:#25d366;border:0;font-size:20px;flex:none}
+#emojiBox{display:none;background:#fff;padding:10px;font-size:26px;text-align:left;line-height:1.6}#emojiBox span{cursor:pointer}
 #mediaMsg{color:#075e54;margin:2px;font-size:13px;background:#f0f0f0}
-.msg{color:#ffb3b3}
-img.scan{width:100%;max-width:320px;border-radius:14px;border:2px solid #d4af37}
+.msg{color:#ffb3b3}img.scan{width:100%;max-width:320px;border-radius:14px;border:2px solid #d4af37}
 </style>
 </head>
 <body>
 
-<div class="box theme-home" id="homeBox">
-<h1>INS Digital Network</h1>
+<div class="box" id="homeBox"><h1>INS Digital Network</h1>
 <button onclick="show('qariHome')">Qari Account</button>
-<button class="green" onclick="show('otherBox')">Other Services</button>
-</div>
+<button class="green" onclick="show('otherBox')">Other Services</button></div>
 
-<div class="box theme-other" id="otherBox" style="display:none">
-<h2>Other Services</h2>
-<p>Dashboard</p>
-<button class="grey" onclick="show('homeBox')">Back</button>
-</div>
+<div class="box" id="otherBox" style="display:none"><h2>Other Services</h2><p>Dashboard</p>
+<button class="grey" onclick="show('homeBox')">Back</button></div>
 
-<div class="box theme-qari" id="qariHome" style="display:none">
-<h2>Qari Account</h2>
+<div class="box" id="qariHome" style="display:none"><h2>Qari Account</h2>
 <button onclick="show('signup1')">Sign Up</button>
 <button class="green" onclick="show('loginBox')">Log In</button>
-<button class="grey" onclick="show('homeBox')">Back</button>
-</div>
+<button class="grey" onclick="show('homeBox')">Back</button></div>
 
-<div class="box theme-login" id="loginBox" style="display:none">
-<h2>Qari Log In</h2>
+<div class="box" id="loginBox" style="display:none"><h2>Qari Log In</h2>
 <input id="lemail" type="email" placeholder="Gmail">
 <input id="lpass" type="password" placeholder="Password">
-<button onclick="qariLogin()">Log In</button>
-<p class="msg" id="lmsg"></p>
-<button class="grey" onclick="show('qariHome')">Back</button>
-</div>
+<button onclick="qariLogin()">Log In</button><p class="msg" id="lmsg"></p>
+<button class="grey" onclick="show('qariHome')">Back</button></div>
 
-<div class="box theme-signup" id="signup1" style="display:none">
-<h2>Sign Up - Step 1</h2>
+<div class="box" id="signup1" style="display:none"><h2>Sign Up - Step 1</h2>
 <input id="semail" type="email" placeholder="Gmail">
 <input id="spass" type="password" placeholder="Password">
 <input id="spass2" type="password" placeholder="Confirm Password">
-<button onclick="step1()">Next</button>
-<p class="msg" id="msg1"></p>
-<button class="grey" onclick="show('qariHome')">Back</button>
-</div>
+<button onclick="step1()">Next</button><p class="msg" id="msg1"></p>
+<button class="grey" onclick="show('qariHome')">Back</button></div>
 
-<div class="box theme-signup" id="signup2" style="display:none">
-<h2>Sign Up - Step 2</h2>
-<input id="fname" placeholder="Full Name">
-<input id="father" placeholder="Father Name">
+<div class="box" id="signup2" style="display:none"><h2>Sign Up - Step 2</h2>
+<input id="fname" placeholder="Full Name"><input id="father" placeholder="Father Name">
 <label>Date of Birth</label><input id="dob" type="date">
-<input id="cnic" placeholder="CNIC / B-Form">
-<input id="mobile" placeholder="Mobile Number">
-<input id="education" placeholder="Education">
-<input id="address" placeholder="Address">
-<input id="city" placeholder="City">
-<input id="district" placeholder="District">
+<input id="cnic" placeholder="CNIC / B-Form"><input id="mobile" placeholder="Mobile Number">
+<input id="education" placeholder="Education"><input id="address" placeholder="Address">
+<input id="city" placeholder="City"><input id="district" placeholder="District">
 <label>Account for Receiving Income</label>
-<select id="acctype" onchange="fillProviders()">
-<option>Mobile Account</option><option>Bank Account</option>
-</select>
+<select id="acctype" onchange="fillProviders()"><option>Mobile Account</option><option>Bank Account</option></select>
 <select id="accprovider"></select>
-<input id="acctitle" placeholder="Account Title">
-<input id="accnumber" placeholder="Account Number / IBAN">
-<button onclick="step2()">Next</button>
-<p class="msg" id="msg2"></p>
-<button class="grey" onclick="show('signup1')">Back</button>
-</div>
+<input id="acctitle" placeholder="Account Title"><input id="accnumber" placeholder="Account Number / IBAN">
+<button onclick="step2()">Next</button><p class="msg" id="msg2"></p>
+<button class="grey" onclick="show('signup1')">Back</button></div>
 
-<div class="box theme-signup" id="signup3" style="display:none">
-<h2>Sign Up - Step 3</h2>
+<div class="box" id="signup3" style="display:none"><h2>Sign Up - Step 3</h2>
 <label>Your Picture</label><input id="photo" type="file" accept="image/*">
 <label>CNIC Front</label><input id="cnicfront" type="file" accept="image/*">
 <label>CNIC Back</label><input id="cnicback" type="file" accept="image/*">
@@ -182,21 +95,28 @@ img.scan{width:100%;max-width:320px;border-radius:14px;border:2px solid #d4af37}
 <input id="tid" placeholder="TID">
 <label>Fee Slip Picture</label><input id="feeslip" type="file" accept="image/*">
 <label>Date</label><input id="feedate" type="date">
-<button class="green" id="submitBtn" onclick="submitQari()">Submit</button>
-<p class="msg" id="msg3"></p>
-<button class="grey" onclick="show('signup2')">Back</button>
-</div>
+<button class="green" id="submitBtn" onclick="submitQari()">Submit</button><p class="msg" id="msg3"></p>
+<button class="grey" onclick="show('signup2')">Back</button></div>
 
-<div class="box theme-dash" id="dashBox" style="display:none">
-<h2 id="qname"></h2>
+<div class="box" id="dashBox" style="display:none"><h2 id="qname"></h2>
 <button onclick="activeStatus()">Active Status</button>
 <button class="green" onclick="openCreate()">Create New Student</button>
 <button class="grey" onclick="qariLogout()">Logout</button>
-<div id="activeBox"></div>
+<div id="activeBox"></div></div>
+
+<div class="box" id="taxBox" style="display:none">
+<h2>🧾 Income Tax</h2>
+<div id="taxInfo"></div>
+<img class="scan" src="QR%20Image.png" onerror="this.style.display='none'">
+<p id="taxPayText"></p>
+<input id="taxTid" placeholder="Transaction ID (TID)">
+<label>Tax Slip Picture</label><input id="taxSlip" type="file" accept="image/*">
+<button class="green" id="taxSubmitBtn" onclick="submitTax()">Submit Income Tax</button>
+<p class="msg" id="taxMsg"></p>
+<button class="grey" onclick="show('dashBox');activeStatus()">Back</button>
 </div>
 
-<div class="box theme-student" id="createBox" style="display:none">
-<h2>Create New Student</h2>
+<div class="box" id="createBox" style="display:none"><h2>Create New Student</h2>
 <label>Qari ID</label><input id="stqariid" readonly>
 <label>Student No.</label><input id="stno" readonly>
 <input id="stname" placeholder="Student Name">
@@ -205,95 +125,60 @@ img.scan{width:100%;max-width:320px;border-radius:14px;border:2px solid #d4af37}
 <option>+92 Pakistan</option><option>+91 India</option><option>+880 Bangladesh</option>
 <option>+44 UK</option><option>+1 USA / Canada</option><option>+971 UAE</option>
 <option>+966 Saudi Arabia</option><option>+61 Australia</option><option>+49 Germany</option>
-<option>+33 France</option><option>+39 Italy</option><option>+34 Spain</option>
-</select>
+<option>+33 France</option><option>+39 Italy</option><option>+34 Spain</option></select>
 <input id="stnumber" placeholder="Student Number">
 <label>Qari Name</label><input id="stqariname" readonly>
-<button class="green" onclick="submitStudent()">Submit</button>
-<p class="msg" id="stmsg"></p>
-<button class="grey" onclick="show('dashBox')">Back</button>
-</div>
+<button class="green" onclick="submitStudent()">Submit</button><p class="msg" id="stmsg"></p>
+<button class="grey" onclick="show('dashBox')">Back</button></div>
 
 <button id="helpBtn" onclick="toggleHelp()">💬 Helpline</button>
-
 <div id="helpBox">
-<div class="waHead">
-<span style="font-size:26px">🟢</span>
-<b>INS Helpline</b>
-<button onclick="deleteMyChat()">🗑</button>
-<button onclick="toggleHelp()">✕</button>
-</div>
-<div class="waId">
-<input id="chatIdentity" placeholder="Qari ID or Mobile No" onchange="loadChat()">
-</div>
-<div class="chat" id="chatMsgs"></div>
-<div id="emojiBox"></div>
-<p id="mediaMsg"></p>
-<div class="waBar">
-<div class="waInput">
+<div class="waHead"><span style="font-size:26px">🟢</span><b>INS Helpline</b>
+<button onclick="deleteMyChat()">🗑</button><button onclick="toggleHelp()">✕</button></div>
+<div class="waId"><input id="chatIdentity" placeholder="Mobile Number likhen" onchange="loadChat()"></div>
+<div class="chat" id="chatMsgs"></div><div id="emojiBox"></div><p id="mediaMsg"></p>
+<div class="waBar"><div class="waInput">
 <button class="iconBtn" onclick="toggleEmoji()">😊</button>
 <input id="chatText" placeholder="Message" onkeydown="if(event.key=='Enter')sendChat()">
 <button class="iconBtn" onclick="chatFile.click()">📎</button>
-<button class="iconBtn" onclick="chatCam.click()">📷</button>
-</div>
-<button id="recBtn" onclick="toggleRecord()">🎤</button>
-<button id="sendBtn" onclick="sendChat()">➤</button>
-</div>
+<button class="iconBtn" onclick="chatCam.click()">📷</button></div>
+<button id="recBtn" onclick="toggleRecord()">🎤</button><button id="sendBtn" onclick="sendChat()">➤</button></div>
 <input id="chatFile" type="file" accept="image/*,video/*,audio/*,.pdf" style="display:none" onchange="filePicked()">
 <input id="chatCam" type="file" accept="image/*,video/*" capture="environment" style="display:none" onchange="camPicked()">
 </div>
+<div id="viewer" onclick="closeViewer()"><button id="viewerClose">✕</button><div id="viewerBody"></div></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-firebase.initializeApp({
-apiKey:"AIzaSyDt_jU5Q9ygBdIYyD371E0-UlpCmWlkNI8",
-authDomain:"ins-digital-network.firebaseapp.com",
-projectId:"ins-digital-network",
-storageBucket:"ins-digital-network.firebasestorage.app",
-messagingSenderId:"653022256355",
-appId:"1:653022256355:web:38ea8b5dd65014c19eb9d6"
-});
-var db=firebase.firestore();
-var me=null;
-var boxes=["homeBox","otherBox","qariHome","loginBox","signup1","signup2","signup3","dashBox","createBox"];
-function show(id){
-boxes.forEach(function(b){document.getElementById(b).style.display=b==id?"block":"none"});
-window.scrollTo(0,0);
-}
+firebase.initializeApp({apiKey:"AIzaSyDt_jU5Q9ygBdIYyD371E0-UlpCmWlkNI8",authDomain:"ins-digital-network.firebaseapp.com",projectId:"ins-digital-network",storageBucket:"ins-digital-network.firebasestorage.app",messagingSenderId:"653022256355",appId:"1:653022256355:web:38ea8b5dd65014c19eb9d6"});
+var db=firebase.firestore(),me=null,taxMonth="",taxCount=0,taxAmount=0,chatData={};
+var boxes=["homeBox","otherBox","qariHome","loginBox","signup1","signup2","signup3","dashBox","taxBox","createBox"];
+function show(id){boxes.forEach(function(b){document.getElementById(b).style.display=b==id?"block":"none"});window.scrollTo(0,0)}
 function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function verifiedName(st){return (st=="Paid"||st=="Verified")?"Verified":"Unverified"}
 var mobiles=["JazzCash","EasyPaisa","Raast","SadaPay","NayaPay","UPaisa","Other Mobile Account"];
 var banks=["Meezan Bank","HBL","MCB Bank","UBL","Allied Bank","Bank Alfalah","Faysal Bank","Askari Bank","Bank of Punjab","National Bank of Pakistan","Habib Metropolitan Bank","JS Bank","Soneri Bank","Summit Bank","BankIslami","Dubai Islamic Bank","Al Baraka Bank","Standard Chartered","Other Bank"];
-function fillProviders(){
-var list=acctype.value=="Mobile Account"?mobiles:banks;
-accprovider.innerHTML="";
-list.forEach(function(x){accprovider.innerHTML+="<option>"+x+"</option>"});
-}
+function fillProviders(){var list=acctype.value=="Mobile Account"?mobiles:banks;accprovider.innerHTML="";list.forEach(function(x){accprovider.innerHTML+="<option>"+x+"</option>"})}
 fillProviders();
-function exists(field,value){
-return db.collection("qaris").where(field,"==",value).get().then(function(s){return !s.empty});
-}
+function exists(f,v){return db.collection("qaris").where(f,"==",v).get().then(function(s){return !s.empty})}
 function step1(){
 msg1.innerText="";
 if(!semail.value||!spass.value){msg1.innerText="Gmail and Password likhen";return}
 if(spass.value!=spass2.value){msg1.innerText="Password and Confirm Password same nahi hain";return}
 msg1.innerText="Please wait...";
-exists("email",semail.value.trim().toLowerCase()).then(function(found){
-if(found){msg1.innerText="Error: This Gmail is already registered"}
-else{msg1.innerText="";show("signup2")}
+exists("email",semail.value.trim().toLowerCase()).then(function(f){
+if(f)msg1.innerText="Error: This Gmail is already registered";else{msg1.innerText="";show("signup2")}
 }).catch(function(e){msg1.innerText="Error: "+e.message});
 }
 function step2(){
 msg2.innerText="";
-if(!fname.value||!father.value||!dob.value||!cnic.value||!mobile.value||!education.value||!address.value||!city.value||!district.value||!acctitle.value||!accnumber.value){
-msg2.innerText="Tamam maloomat likhen";return;
-}
+if(!fname.value||!father.value||!dob.value||!cnic.value||!mobile.value||!education.value||!address.value||!city.value||!district.value||!acctitle.value||!accnumber.value){msg2.innerText="Tamam maloomat likhen";return}
 msg2.innerText="Please wait...";
-exists("mobile",mobile.value.trim()).then(function(foundM){
-if(foundM){msg2.innerText="Error: This Mobile Number is already registered";return}
-return exists("cnic",cnic.value.trim()).then(function(foundC){
-if(foundC){msg2.innerText="Error: This CNIC / B-Form is already registered"}
-else{msg2.innerText="";show("signup3")}
+exists("mobile",mobile.value.trim()).then(function(f){
+if(f){msg2.innerText="Error: This Mobile Number is already registered";return}
+return exists("cnic",cnic.value.trim()).then(function(c){
+if(c)msg2.innerText="Error: This CNIC / B-Form is already registered";else{msg2.innerText="";show("signup3")}
 });
 }).catch(function(e){msg2.innerText="Error: "+e.message});
 }
@@ -301,60 +186,28 @@ function readImg(input){
 return new Promise(function(resolve,reject){
 if(!input.files[0]){resolve("");return}
 var img=new Image(),reader=new FileReader();
-reader.onerror=function(){reject(new Error("Ek tasveer nahi khul rahi, woh badal kar lagayen"))};
+reader.onerror=function(){reject(new Error("Ek tasveer nahi khul rahi"))};
 reader.onload=function(){img.src=reader.result};
-img.onerror=function(){reject(new Error("Ek tasveer nahi khul rahi, woh badal kar lagayen"))};
+img.onerror=function(){reject(new Error("Ek tasveer nahi khul rahi"))};
 img.onload=function(){
-var scale=Math.min(1,900/img.width,1300/img.height);
-var quality=0.75,data="";
-for(var i=0;i<12;i++){
-var canvas=document.createElement("canvas");
-canvas.width=Math.max(1,Math.round(img.width*scale));
-canvas.height=Math.max(1,Math.round(img.height*scale));
-canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-data=canvas.toDataURL("image/jpeg",quality);
-if(data.length<=200000)break;
-if(quality>0.4)quality-=0.1;
-else scale*=0.85;
-}
+var scale=Math.min(1,900/img.width,1300/img.height),quality=0.75,data="";
+for(var i=0;i<12;i++){var canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);data=canvas.toDataURL("image/jpeg",quality);if(data.length<=200000)break;if(quality>0.4)quality-=0.1;else scale*=0.85}
 resolve(data);
 };
 reader.readAsDataURL(input.files[0]);
 });
 }
 function submitQari(){
-if(!photo.files[0]||!cnicfront.files[0]||!cnicback.files[0]||!tid.value||!feeslip.files[0]||!feedate.value){
-msg3.style.color="red";
-msg3.innerText="Tamam tasaveer, TID aur Date lazmi hain";return;
-}
-submitBtn.disabled=true;
-msg3.style.color="green";
-msg3.innerText="Please wait... Your request is being submitted.";
+if(!photo.files[0]||!cnicfront.files[0]||!cnicback.files[0]||!tid.value||!feeslip.files[0]||!feedate.value){msg3.style.color="red";msg3.innerText="Tamam tasaveer, TID aur Date lazmi hain";return}
+submitBtn.disabled=true;msg3.style.color="green";msg3.innerText="Please wait...";
 Promise.all([readImg(photo),readImg(cnicfront),readImg(cnicback),readImg(feeslip)]).then(function(imgs){
 return db.collection("qaris").get().then(function(s){
-var used={};
-s.forEach(function(d){
-var id=Number(d.data().qariId);
-if(id)used[id]=1;
+var used={};s.forEach(function(d){var id=Number(d.data().qariId);if(id)used[id]=1});
+var qid=2501;while(used[qid])qid++;
+return db.collection("qaris").add({qariId:qid,email:semail.value.trim().toLowerCase(),password:spass.value,fullName:fname.value,fatherName:father.value,dob:dob.value,cnic:cnic.value.trim(),mobile:mobile.value.trim(),education:education.value,address:address.value,city:city.value,district:district.value,accountType:acctype.value,accountProvider:accprovider.value,accountTitle:acctitle.value,accountNumber:accnumber.value,photo:imgs[0],cnicFront:imgs[1],cnicBack:imgs[2],feeSlip:imgs[3],tid:tid.value,feeDate:feedate.value,status:"pending",t:Date.now()})
+.then(function(){msg3.innerText="Request submitted. Please wait for Owner approval. Your Qari ID is: "+qid});
 });
-var qid=2501;
-while(used[qid])qid++;
-return db.collection("qaris").add({
-qariId:qid,email:semail.value.trim().toLowerCase(),password:spass.value,
-fullName:fname.value,fatherName:father.value,dob:dob.value,cnic:cnic.value.trim(),
-mobile:mobile.value.trim(),education:education.value,address:address.value,
-city:city.value,district:district.value,accountType:acctype.value,
-accountProvider:accprovider.value,accountTitle:acctitle.value,accountNumber:accnumber.value,
-photo:imgs[0],cnicFront:imgs[1],cnicBack:imgs[2],feeSlip:imgs[3],
-tid:tid.value,feeDate:feedate.value,status:"pending",t:Date.now()
-}).then(function(){
-msg3.innerText="Request submitted. Please wait for Owner approval. Your Qari ID is: "+qid;
-});
-});
-}).catch(function(e){
-submitBtn.disabled=false;
-msg3.style.color="red";msg3.innerText="Error: "+e.message;
-});
+}).catch(function(e){submitBtn.disabled=false;msg3.style.color="red";msg3.innerText="Error: "+e.message});
 }
 function qariLogin(){
 lmsg.innerText="Please wait...";
@@ -363,37 +216,29 @@ if(s.empty){lmsg.innerText="Wrong Gmail or Password";return}
 var d=s.docs[0],q=d.data();q.id=d.id;
 if(q.password!=lpass.value){lmsg.innerText="Wrong Gmail or Password";return}
 if(q.status!="approved"){lmsg.innerText="Please wait. Owner approval is pending. Your Qari ID is: "+q.qariId;return}
-me=q;localStorage.setItem("qariDocId",q.id);
-openDash();
+me=q;localStorage.setItem("qariDocId",q.id);openDash();
 }).catch(function(e){lmsg.innerText="Error: "+e.message});
 }
-function openDash(){
-qname.innerText=me.fullName;
-activeBox.innerHTML="";
-show("dashBox");
-}
+function openDash(){qname.innerText=me.fullName+" ("+me.qariId+")";activeBox.innerHTML="";show("dashBox");activeStatus()}
 function qariLogout(){me=null;localStorage.removeItem("qariDocId");show("homeBox")}
 var savedId=localStorage.getItem("qariDocId");
-if(savedId){
-db.collection("qaris").doc(savedId).get().then(function(d){
-if(d.exists&&d.data().status=="approved"){me=d.data();me.id=d.id;openDash()}
-});
-}
+if(savedId)db.collection("qaris").doc(savedId).get().then(function(d){if(d.exists&&d.data().status=="approved"){me=d.data();me.id=d.id;openDash()}});
+function thisMonth(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
 function activeStatus(){
 activeBox.innerHTML="Please wait...";
 Promise.all([
 db.collection("students").where("qariId","==",me.qariId).get(),
 db.collection("qariPayments").where("qariId","==",String(me.qariId)).get(),
-db.collection("qariIncome").where("qariId","==",String(me.qariId)).get()
+db.collection("qariIncome").where("qariId","==",String(me.qariId)).get(),
+db.collection("taxRequests").where("qariId","==",String(me.qariId)).get()
 ]).then(function(res){
-var studs=[],pays=[],incs=[];
+var studs=[],pays=[],incs=[],taxes=[];
 res[0].forEach(function(d){var s=d.data();if(s.status=="approved")studs.push(s)});
 res[1].forEach(function(d){pays.push(d.data())});
 res[2].forEach(function(d){incs.push(d.data())});
+res[3].forEach(function(d){taxes.push(d.data())});
 studs.sort(function(a,b){return a.studentNo-b.studentNo});
-var months={};
-pays.forEach(function(p){months[p.month]=1});
-incs.forEach(function(p){months[p.month]=1});
+var months={};pays.forEach(function(p){months[p.month]=1});incs.forEach(function(p){months[p.month]=1});
 var monthList=Object.keys(months).sort().reverse();
 var h="<div class='card'><b>Active Status</b><br>";
 h+=studs.length?"":"No approved Student yet";
@@ -402,86 +247,143 @@ h+="<br><b>Student No. "+s.studentNo+": "+esc(s.studentName)+"</b><br>"+esc(s.st
 if(!monthList.length)h+="No monthly record yet<br>";
 monthList.forEach(function(m){
 var p=pays.filter(function(x){return x.month==m&&Number(x.studentNo)==Number(s.studentNo)})[0];
-h+=m+": "+(p?esc(p.status):"Unpaid")+"<br>";
+h+=m+": "+verifiedName(p?p.status:"")+"<br>";
 });
 });
-h+="</div><div class='card'><b>Monthly Income</b><br>";
-h+=incs.length?"":"No income record yet";
-incs.sort(function(a,b){return b.month.localeCompare(a.month)}).forEach(function(i){
-h+=esc(i.month)+": "+esc(i.status)+" - Rs "+esc(i.amount)+"<br>";
+h+="</div>";
+var cm=thisMonth();
+var allVerified=studs.length>0&&studs.every(function(s){
+var p=pays.filter(function(x){return x.month==cm&&Number(x.studentNo)==Number(s.studentNo)})[0];
+return p&&verifiedName(p.status)=="Verified";
 });
+var tax=taxes.filter(function(t){return t.month==cm})[0];
+var inc=incs.filter(function(i){return i.month==cm})[0];
+if(allVerified&&(!tax||tax.status=="rejected")){
+taxMonth=cm;taxCount=studs.length;taxAmount=studs.length*100;
+h+="<div class='card'><b>🔔 Income Tax Notification</b><br>";
+h+="Mubarak! "+cm+" ke tamam "+studs.length+" Student Verified ho gaye hain.<br>";
+h+="Salary se pehle Income Tax: <b>Rs "+taxAmount+"</b> ("+studs.length+" x 100)</div>";
+h+="<button class='taxBtn' onclick='openTax()'>🧾 Income Tax — Rs "+taxAmount+"</button>";
+}else if(tax&&tax.status=="pending"){
+h+="<div class='card'><b>🧾 Income Tax Submitted</b><br>"+cm+" — Rs "+esc(tax.amount)+"<br>Owner approval ka intezar karen.</div>";
+}else if(tax&&tax.status=="approved"){
+h+="<div class='card'><b>✅ Income Tax Approved</b><br>"+cm+" — Rs "+esc(tax.amount)+"</div>";
+h+="<button class='salaryBtn' onclick=\"alert('Salary stage: Owner Monthly Salary save karega to yahan nazar aayegi')\">💰 Salary</button>";
+h+="<div class='card'><b>💰 Monthly Salary</b><br>";
+h+=inc?esc(inc.status)+" — Rs "+esc(inc.amount):"Salary abhi Owner ki taraf se save nahi hui";
+h+="</div>";
+}
+h+="<div class='card'><b>Monthly Salary Record</b><br>";
+h+=incs.length?"":"No salary record yet";
+incs.sort(function(a,b){return b.month.localeCompare(a.month)}).forEach(function(i){h+=esc(i.month)+": "+esc(i.status)+" - Rs "+esc(i.amount)+"<br>"});
 activeBox.innerHTML=h+"</div>";
 }).catch(function(e){activeBox.innerHTML="Error: "+esc(e.message)});
 }
+function openTax(){
+taxInfo.innerHTML="<div class='card'><b>Month: "+esc(taxMonth)+"</b><br>Students: "+taxCount+"<br>Income Tax: <b>Rs "+taxAmount+"</b> ("+taxCount+" x 100)</div>";
+taxPayText.innerText="Scan and pay Income Tax Rs "+taxAmount;
+taxMsg.innerText="";taxTid.value="";taxSlip.value="";
+show("taxBox");
+}
+function submitTax(){
+if(!taxTid.value||!taxSlip.files[0]){taxMsg.style.color="#ffb3b3";taxMsg.innerText="TID aur Tax Slip lazmi hain";return}
+taxSubmitBtn.disabled=true;taxMsg.style.color="#7dffb0";taxMsg.innerText="Please wait...";
+readImg(taxSlip).then(function(img){
+return db.collection("taxRequests").doc(me.qariId+"_"+taxMonth).set({
+qariId:String(me.qariId),qariName:me.fullName,month:taxMonth,
+studentCount:taxCount,amount:taxAmount,tid:taxTid.value.trim(),slip:img,
+status:"pending",t:Date.now()
+});
+}).then(function(){
+taxMsg.innerText="Income Tax submitted. Owner approval ka intezar karen.";
+setTimeout(function(){taxSubmitBtn.disabled=false;show("dashBox");activeStatus()},1200);
+}).catch(function(e){taxSubmitBtn.disabled=false;taxMsg.style.color="#ffb3b3";taxMsg.innerText="Error: "+e.message});
+}
 function openCreate(){
-stqariid.value=me.qariId;
-stqariname.value=me.fullName;
-stmsg.innerText="Please wait...";
+stqariid.value=me.qariId;stqariname.value=me.fullName;stmsg.innerText="Please wait...";
 db.collection("students").where("qariId","==",me.qariId).get().then(function(s){
-var max=0;
-s.forEach(function(d){max=Math.max(max,Number(d.data().studentNo||0))});
-stno.value=max+1;stmsg.innerText="";
-show("createBox");
+var max=0;s.forEach(function(d){max=Math.max(max,Number(d.data().studentNo||0))});
+stno.value=max+1;stmsg.innerText="";show("createBox");
 }).catch(function(e){stmsg.innerText="Error: "+e.message});
 }
 function submitStudent(){
 if(!stname.value||!stnumber.value){stmsg.innerText="Student Name and Number likhen";return}
 stmsg.style.color="green";stmsg.innerText="Please wait...";
-db.collection("students").add({
-qariId:me.qariId,studentNo:Number(stno.value),studentName:stname.value,
-studentMobile:stcode.value.split(" ")[0]+" "+stnumber.value,
-qariName:me.fullName,status:"pending",t:Date.now()
-}).then(function(){
-stmsg.innerText="Student request submitted. Please wait for Owner approval.";
-stname.value="";stnumber.value="";
-}).catch(function(e){stmsg.style.color="red";stmsg.innerText="Error: "+e.message});
+db.collection("students").add({qariId:me.qariId,studentNo:Number(stno.value),studentName:stname.value,studentMobile:stcode.value.split(" ")[0]+" "+stnumber.value,qariName:me.fullName,status:"pending",t:Date.now()})
+.then(function(){stmsg.innerText="Student request submitted. Please wait for Owner approval.";stname.value="";stnumber.value=""})
+.catch(function(e){stmsg.style.color="red";stmsg.innerText="Error: "+e.message});
 }
-function identityValue(){return chatIdentity.value.trim()}
-function chatId(){
-var v=identityValue().replace(/[^0-9]/g,"");
-return v?"identity_"+v:"";
+function identityValue(){return me?String(me.qariId):chatIdentity.value.trim()}
+function identityDigits(){return identityValue().replace(/[^0-9]/g,"")}
+function validIdentity(){
+if(me)return true;
+var v=identityDigits();
+return v.length>=10&&v.length<=15;
 }
+function chatId(){var v=identityDigits();return v?"identity_"+v:""}
 function toggleHelp(){
 helpBox.style.display=helpBox.style.display=="block"?"none":"block";
 if(helpBox.style.display=="block"){
-if(!chatIdentity.value){
-chatIdentity.value=me?me.qariId:(localStorage.getItem("helplineIdentity")||"");
-}
+if(me){chatIdentity.value=me.qariId+" - "+me.fullName;chatIdentity.readOnly=true}
+else{chatIdentity.readOnly=false;chatIdentity.placeholder="Mobile Number likhen (lazmi)";if(!chatIdentity.value)chatIdentity.value=localStorage.getItem("helplineMobile")||""}
 loadChat();
 }
 }
 var emojis="😀 😁 😂 🤣 😊 😍 😘 😎 🤔 😢 😭 😡 👍 👎 👏 🙏 🤲 ❤️ 💚 🔥 ⭐ ✅ ❌ 📚 📖 🕌 🌙 ☀️ 🎉 💯 👀 ✍️ 📞";
-emojiBox.innerHTML=emojis.split(" ").map(function(e){
-return "<span onclick=\"addEmoji('"+e+"')\">"+e+"</span>";
-}).join(" ");
+emojiBox.innerHTML=emojis.split(" ").map(function(e){return "<span onclick=\"addEmoji('"+e+"')\">"+e+"</span>"}).join(" ");
 function toggleEmoji(){emojiBox.style.display=emojiBox.style.display=="block"?"none":"block"}
 function addEmoji(e){chatText.value+=e;chatText.focus()}
-function filePicked(){
-if(chatFile.files[0])mediaMsg.innerText="📎 "+chatFile.files[0].name+" — ab ➤ dabayen";
+function filePicked(){if(chatFile.files[0])mediaMsg.innerText="📎 "+chatFile.files[0].name+" — ab ➤ dabayen"}
+function camPicked(){if(chatCam.files[0])mediaMsg.innerText="📷 "+chatCam.files[0].name+" — ab ➤ dabayen"}
+function tapMedia(el){
+if(el.classList.contains("blurMedia")){el.classList.remove("blurMedia");var hint=el.parentNode.querySelector(".mediaHint");if(hint)hint.style.display="none";return}
+viewerBody.innerHTML="";var copy=el.cloneNode(true);copy.removeAttribute("class");copy.removeAttribute("onclick");
+if(copy.tagName=="VIDEO")copy.controls=true;
+viewerBody.appendChild(copy);viewer.style.display="flex";
 }
-function camPicked(){
-if(chatCam.files[0])mediaMsg.innerText="📷 "+chatCam.files[0].name+" — ab ➤ dabayen";
-}
+function closeViewer(){viewer.style.display="none";viewerBody.innerHTML=""}
 function mediaHtml(m){
+if(m.deleted)return "<span class='deletedMsg'>🚫 This message was deleted</span>";
 var d=m["data"]||"";
-if(m.type=="image")return "<img src='"+d+"'>"+esc(m.text||"");
-if(m.type=="video")return "<video controls src='"+d+"'></video>"+esc(m.text||"");
+if(m.type=="image")return "<div class='mediaWrap'><img class='blurMedia' src='"+d+"' onclick='tapMedia(this)'><div class='mediaHint'>👁 Tap to view</div></div>"+esc(m.text||"");
+if(m.type=="video")return "<div class='mediaWrap'><video class='blurMedia' src='"+d+"' onclick='tapMedia(this)'></video><div class='mediaHint'>👁 Tap to view</div></div>"+esc(m.text||"");
 if(m.type=="audio")return "🎤 <audio controls src='"+d+"'></audio>"+esc(m.text||"");
 if(m.type=="pdf")return "<a href='"+d+"' download='file.pdf' style='color:#075e54;font-weight:bold'>📄 PDF File — Open / Download</a><br>"+esc(m.text||"");
 return esc(m.text||"");
 }
+function tickHtml(m){
+if(m.from=="owner")return "";
+if((chatData.ownerDeliveredAt||0)>=m.t)return "<span class='tick'>✓✓</span>";
+return "<span class='tick'>✓</span>";
+}
+function deleteForMe(msgId){
+if(!confirm("Delete for me?"))return;
+db.collection("helplineChats").doc(chatId()).collection("messages").doc(msgId).update({deletedForUser:true}).then(loadChat);
+}
+function deleteForEveryone(msgId){
+if(!confirm("Delete for everyone?"))return;
+var upd={deleted:true,text:"",type:"text"};upd["data"]="";
+db.collection("helplineChats").doc(chatId()).collection("messages").doc(msgId).update(upd).then(loadChat);
+}
 function loadChat(){
+if(!validIdentity()){chatMsgs.innerHTML="📱 Pehle apna Mobile Number likhen. Qari ID sirf login ke baad khud aayegi.";return}
 var id=chatId();
-if(!id){chatMsgs.innerHTML="Enter Qari ID or Mobile No";return}
-localStorage.setItem("helplineIdentity",identityValue());
+if(!me)localStorage.setItem("helplineMobile",identityValue());
 chatMsgs.innerHTML="Please wait...";
 db.collection("helplineChats").doc(id).get().then(function(doc){
-var cleared=doc.exists?(doc.data().userClearedAt||0):0;
-return db.collection("helplineChats").doc(id).collection("messages").orderBy("t").get().then(function(ms){
+chatData=doc.exists?doc.data():{};
+if(chatData.blocked){chatMsgs.innerHTML="🚫 You are blocked by Owner";return}
+var cleared=chatData.userClearedAt||0,now=Date.now();
+var mark=doc.exists?db.collection("helplineChats").doc(id).update({userDeliveredAt:now,userSeenAt:now}).catch(function(){}):Promise.resolve();
+return mark.then(function(){return db.collection("helplineChats").doc(id).collection("messages").orderBy("t").get()}).then(function(ms){
 var h="";
 ms.forEach(function(d){var m=d.data();
-if(m.t>cleared)h+="<div class='"+(m.from=="owner"?"their":"mine")+"'>"+mediaHtml(m)+"</div>";
-});
+if(m.t>cleared&&!m.deletedForUser){
+h+="<div class='"+(m.from=="owner"?"their":"mine")+"'>"+mediaHtml(m)+tickHtml(m);
+h+="<div style='clear:both'></div><button class='msgDel' onclick=\"deleteForMe('"+d.id+"')\">🗑 Delete for me</button>";
+if(m.from!="owner"&&!m.deleted)h+="<button class='msgDel' onclick=\"deleteForEveryone('"+d.id+"')\">🌐 Delete for everyone</button>";
+h+="</div>";
+}});
 chatMsgs.innerHTML=h||"No message yet";
 chatMsgs.scrollTop=chatMsgs.scrollHeight;
 });
@@ -491,20 +393,10 @@ var recorder=null,voiceChunks=[],voiceBlob=null;
 function toggleRecord(){
 if(recorder&&recorder.state=="recording"){recorder.stop();return}
 navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
-voiceChunks=[];voiceBlob=null;
-recorder=new MediaRecorder(stream);
+voiceChunks=[];voiceBlob=null;recorder=new MediaRecorder(stream);
 recorder.ondataavailable=function(e){voiceChunks.push(e.data)};
-recorder.onstop=function(){
-voiceBlob=new Blob(voiceChunks,{type:recorder.mimeType||"audio/webm"});
-stream.getTracks().forEach(function(t){t.stop()});
-recBtn.innerText="🎤";
-recBtn.style.background="#25d366";
-mediaMsg.innerText="🎤 Voice ready — ab ➤ dabayen";
-};
-recorder.start();
-recBtn.innerText="⏹";
-recBtn.style.background="#d32f2f";
-mediaMsg.innerText="🔴 Recording... rokne ke liye ⏹ dabayen";
+recorder.onstop=function(){voiceBlob=new Blob(voiceChunks,{type:recorder.mimeType||"audio/webm"});stream.getTracks().forEach(function(t){t.stop()});recBtn.innerText="🎤";recBtn.style.background="#25d366";mediaMsg.innerText="🎤 Voice ready — ab ➤ dabayen"};
+recorder.start();recBtn.innerText="⏹";recBtn.style.background="#d32f2f";mediaMsg.innerText="🔴 Recording...";
 setTimeout(function(){if(recorder&&recorder.state=="recording")recorder.stop()},60000);
 }).catch(function(){alert("Mic ki ijazat den")});
 }
@@ -512,65 +404,41 @@ function fileToData(file){
 return new Promise(function(resolve,reject){
 if(file.type&&file.type.indexOf("image")==0){readImg({files:[file]}).then(resolve,reject);return}
 if(file.size>700000){reject(new Error("File bohat bari hai, choti bhejen"));return}
-var r=new FileReader();
-r.onload=function(){resolve(r.result)};
-r.onerror=function(){reject(new Error("File nahi khul rahi"))};
-r.readAsDataURL(file);
+var r=new FileReader();r.onload=function(){resolve(r.result)};r.onerror=function(){reject(new Error("File nahi khul rahi"))};r.readAsDataURL(file);
 });
 }
 function sendChat(){
-var identity=identityValue();
-var text=chatText.value.trim();
-var file=chatFile.files[0]||chatCam.files[0];
-if(!identity){alert("Enter Qari ID or Mobile No");return}
+var text=chatText.value.trim(),file=chatFile.files[0]||chatCam.files[0];
+if(!validIdentity()){alert("📱 Mobile Number likhen. Qari ID sirf login ke baad khud aayegi.");return}
 if(!text&&!file&&!voiceBlob){alert("Message likhen ya file lagayen");return}
-var id=chatId();
-localStorage.setItem("helplineIdentity",identity);
+var id=chatId(),identity=identityValue();
+if(!me)localStorage.setItem("helplineMobile",identity);
 mediaMsg.innerText="Please wait...";
+db.collection("helplineChats").doc(id).get().then(function(doc){
+if(doc.exists&&doc.data().blocked){mediaMsg.innerText="";alert("🚫 You are blocked by Owner");return null}
 var prep;
-if(voiceBlob){
-prep=fileToData(voiceBlob).then(function(d){return ["audio",d]});
-}else if(file){
-prep=fileToData(file).then(function(d){
-var t="audio";
-if(file.type.indexOf("image")==0)t="image";
-else if(file.type.indexOf("video")==0)t="video";
-else if(file.type.indexOf("pdf")>=0)t="pdf";
-return [t,d];
-});
-}else{
-prep=Promise.resolve(["text",""]);
-}
-prep.then(function(media){
-return db.collection("helplineChats").doc(id).get().then(function(doc){
+if(voiceBlob)prep=fileToData(voiceBlob).then(function(d){return ["audio",d]});
+else if(file)prep=fileToData(file).then(function(d){var t=file.type.indexOf("image")==0?"image":file.type.indexOf("video")==0?"video":file.type.indexOf("pdf")>=0?"pdf":"audio";return [t,d]});
+else prep=Promise.resolve(["text",""]);
+return prep.then(function(media){
 var unread=doc.exists?Number(doc.data().unreadOwner||0):0;
 return db.collection("helplineChats").doc(id).set({
-identity:identity,
-name:me?me.fullName:identity,
-email:me?me.email:"",
-mobile:me?me.mobile:identity,
-qariId:me?me.qariId:identity,
-lastMessage:text||media[0],updatedAt:Date.now(),ownerDeleted:false,
-unreadOwner:unread+1
-},{merge:true});
-}).then(function(){
-var msg={from:"user",text:text,type:media[0],t:Date.now()};
-msg["data"]=media[1];
+identity:identity,name:me?me.fullName:identity,email:me?me.email:"",
+mobile:me?me.mobile:identity,qariId:me?me.qariId:"",
+lastMessage:text||media[0],updatedAt:Date.now(),ownerDeleted:false,unreadOwner:unread+1
+},{merge:true}).then(function(){
+var msg={from:"user",text:text,type:media[0],t:Date.now()};msg["data"]=media[1];
 return db.collection("helplineChats").doc(id).collection("messages").add(msg);
 });
-}).then(function(){
-chatText.value="";chatFile.value="";chatCam.value="";
-voiceBlob=null;mediaMsg.innerText="";
-emojiBox.style.display="none";
-loadChat();
+});
+}).then(function(result){
+if(result===null)return;
+chatText.value="";chatFile.value="";chatCam.value="";voiceBlob=null;mediaMsg.innerText="";emojiBox.style.display="none";loadChat();
 }).catch(function(e){mediaMsg.innerText="";alert("Error: "+e.message)});
 }
 function deleteMyChat(){
-var id=chatId();
-if(!id){alert("Enter Qari ID or Mobile No");return}
-if(confirm("Delete chat from your side?")){
-db.collection("helplineChats").doc(id).set({userClearedAt:Date.now()},{merge:true}).then(loadChat);
-}
+if(!validIdentity()){alert("📱 Mobile Number likhen");return}
+if(confirm("Delete chat from your side?"))db.collection("helplineChats").doc(chatId()).set({userClearedAt:Date.now()},{merge:true}).then(loadChat);
 }
 </script>
 </body>
