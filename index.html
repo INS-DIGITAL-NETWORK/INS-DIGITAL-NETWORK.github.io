@@ -109,10 +109,14 @@ label{display:block;text-align:left;margin:8px 3% 0;font-weight:bold;color:#f5d7
 <button class="grey" onclick="show('signup2')">Back</button></div>
 
 <div class="box" id="dashBox" style="display:none"><h2 id="qname"></h2>
-<button onclick="activeStatus()">Active Status</button>
+<button onclick="openStatus()">Active Status</button>
 <button class="green" onclick="openCreate()">Create New Student</button>
 <button class="grey" onclick="qariLogout()">Logout</button>
-<div id="activeBox"></div></div>
+</div>
+
+<div class="box" id="statusBox" style="display:none"><h2>Active Status</h2>
+<div id="activeBox"></div>
+<button class="grey" onclick="show('dashBox')">Back</button></div>
 
 <div class="box" id="taxBox" style="display:none">
 <h2>🧾 Income Tax</h2>
@@ -125,7 +129,7 @@ label{display:block;text-align:left;margin:8px 3% 0;font-weight:bold;color:#f5d7
 <input id="taxSlip" type="file" accept="image/jpeg,image/png,image/webp" style="display:none" onchange="picked('taxSlip','taxSlipOk')">
 <button class="green" id="taxSubmitBtn" onclick="submitTax()">Submit Income Tax</button>
 <p class="msg" id="taxMsg"></p>
-<button class="grey" onclick="show('dashBox');activeStatus()">Back</button>
+<button class="grey" onclick="openStatus()">Back</button>
 </div>
 
 <div class="box" id="createBox" style="display:none"><h2>Create New Student</h2>
@@ -165,8 +169,9 @@ label{display:block;text-align:left;margin:8px 3% 0;font-weight:bold;color:#f5d7
 <script>
 firebase.initializeApp({apiKey:"AIzaSyDt_jU5Q9ygBdIYyD371E0-UlpCmWlkNI8",authDomain:"ins-digital-network.firebaseapp.com",projectId:"ins-digital-network",storageBucket:"ins-digital-network.firebasestorage.app",messagingSenderId:"653022256355",appId:"1:653022256355:web:38ea8b5dd65014c19eb9d6"});
 var db=firebase.firestore(),me=null,taxMonth="",taxCount=0,taxAmount=0,chatData={};
-var boxes=["homeBox","otherBox","qariHome","loginBox","signup1","signup2","signup3","dashBox","taxBox","createBox"];
+var boxes=["homeBox","otherBox","qariHome","loginBox","signup1","signup2","signup3","dashBox","statusBox","taxBox","createBox"];
 function show(id){boxes.forEach(function(b){document.getElementById(b).style.display=b==id?"block":"none"});window.scrollTo(0,0)}
+function openStatus(){show("statusBox");activeStatus()}
 function picked(inputId,okId){var f=document.getElementById(inputId).files[0];document.getElementById(okId).innerText=f?"✅ Select ho gayi":""}
 function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function verifiedName(st){return (st=="Paid"||st=="Verified")?"Verified":"Unverified"}
@@ -232,7 +237,7 @@ if(q.status!="approved"){lmsg.innerText="Please wait. Owner approval is pending.
 me=q;localStorage.setItem("qariDocId",q.id);openDash();
 }).catch(function(e){lmsg.innerText="Error: "+e.message});
 }
-function openDash(){qname.innerText=me.fullName+" ("+me.qariId+")";activeBox.innerHTML="";show("dashBox");activeStatus()}
+function openDash(){qname.innerText=me.fullName+" ("+me.qariId+")";activeBox.innerHTML="";show("dashBox")}
 function qariLogout(){me=null;localStorage.removeItem("qariDocId");show("homeBox")}
 var savedId=localStorage.getItem("qariDocId");
 if(savedId)db.collection("qaris").doc(savedId).get().then(function(d){if(d.exists&&d.data().status=="approved"){me=d.data();me.id=d.id;openDash()}});
@@ -309,7 +314,7 @@ status:"pending",t:Date.now()
 });
 }).then(function(){
 taxMsg.innerText="Income Tax submitted. Owner approval ka intezar karen.";
-setTimeout(function(){taxSubmitBtn.disabled=false;show("dashBox");activeStatus()},1200);
+setTimeout(function(){taxSubmitBtn.disabled=false;openStatus()},1200);
 }).catch(function(e){taxSubmitBtn.disabled=false;taxMsg.style.color="#ffb3b3";taxMsg.innerText="Error: "+e.message});
 }
 function openCreate(){
