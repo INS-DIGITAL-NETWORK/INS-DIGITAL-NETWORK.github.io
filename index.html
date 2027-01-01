@@ -14,6 +14,8 @@ input,select,button,textarea{width:94%;padding:13px;margin:6px;font-size:16px;bo
 input,select,textarea{border:1px solid rgba(212,175,55,.7);background:rgba(255,255,255,.92);color:#111}
 button{background:linear-gradient(135deg,#123c8c,#0b6e4f);color:#fff;border:1px solid rgba(212,175,55,.6);font-weight:bold;box-shadow:0 6px 14px rgba(0,0,0,.35);cursor:pointer}
 .green{background:linear-gradient(135deg,#0f9d58,#0b6e4f)}.red{background:linear-gradient(135deg,#d32f2f,#8e1414)}.grey{background:linear-gradient(135deg,#667085,#344054)}
+.upBtn{background:rgba(255,255,255,.14);border:2px dashed rgba(212,175,55,.9);padding:17px;font-size:17px}
+.upOk{color:#7dffb0;font-weight:bold;margin:2px}
 .taxBtn{background:linear-gradient(135deg,#dc2626,#7f1d1d);font-size:18px;padding:17px}
 .salaryBtn{background:linear-gradient(135deg,#f59e0b,#92400e);font-size:18px;padding:17px}
 .card{border:1px solid rgba(212,175,55,.6);border-radius:14px;padding:12px;margin:8px;text-align:left;line-height:1.7;background:rgba(255,255,255,.12);color:#fff}
@@ -86,14 +88,22 @@ label{display:block;text-align:left;margin:8px 3% 0;font-weight:bold;color:#f5d7
 <button class="grey" onclick="show('signup1')">Back</button></div>
 
 <div class="box" id="signup3" style="display:none"><h2>Sign Up - Step 3</h2>
-<label>Your Picture</label><input id="photo" type="file" accept="image/*">
-<label>CNIC Front</label><input id="cnicfront" type="file" accept="image/*">
-<label>CNIC Back</label><input id="cnicback" type="file" accept="image/*">
+<button type="button" class="upBtn" onclick="photo.click()">📷 Your Picture Select Karen</button>
+<p class="upOk" id="photoOk"></p>
+<input id="photo" type="file" accept="image/jpeg,image/png,image/webp" style="display:none" onchange="picked('photo','photoOk')">
+<button type="button" class="upBtn" onclick="cnicfront.click()">🪪 CNIC Front Select Karen</button>
+<p class="upOk" id="cnicfrontOk"></p>
+<input id="cnicfront" type="file" accept="image/jpeg,image/png,image/webp" style="display:none" onchange="picked('cnicfront','cnicfrontOk')">
+<button type="button" class="upBtn" onclick="cnicback.click()">🪪 CNIC Back Select Karen</button>
+<p class="upOk" id="cnicbackOk"></p>
+<input id="cnicback" type="file" accept="image/jpeg,image/png,image/webp" style="display:none" onchange="picked('cnicback','cnicbackOk')">
 <h3>Admission Fee Rs. 500</h3>
 <img class="scan" src="QR%20Image.png" onerror="this.style.display='none'">
 <p>Scan and pay Admission Fee Rs. 500</p>
 <input id="tid" placeholder="TID">
-<label>Fee Slip Picture</label><input id="feeslip" type="file" accept="image/*">
+<button type="button" class="upBtn" onclick="feeslip.click()">🧾 Fee Slip Select Karen</button>
+<p class="upOk" id="feeslipOk"></p>
+<input id="feeslip" type="file" accept="image/jpeg,image/png,image/webp" style="display:none" onchange="picked('feeslip','feeslipOk')">
 <label>Date</label><input id="feedate" type="date">
 <button class="green" id="submitBtn" onclick="submitQari()">Submit</button><p class="msg" id="msg3"></p>
 <button class="grey" onclick="show('signup2')">Back</button></div>
@@ -110,7 +120,9 @@ label{display:block;text-align:left;margin:8px 3% 0;font-weight:bold;color:#f5d7
 <img class="scan" src="QR%20Image.png" onerror="this.style.display='none'">
 <p id="taxPayText"></p>
 <input id="taxTid" placeholder="Transaction ID (TID)">
-<label>Tax Slip Picture</label><input id="taxSlip" type="file" accept="image/*">
+<button type="button" class="upBtn" onclick="taxSlip.click()">🧾 Tax Slip Select Karen</button>
+<p class="upOk" id="taxSlipOk"></p>
+<input id="taxSlip" type="file" accept="image/jpeg,image/png,image/webp" style="display:none" onchange="picked('taxSlip','taxSlipOk')">
 <button class="green" id="taxSubmitBtn" onclick="submitTax()">Submit Income Tax</button>
 <p class="msg" id="taxMsg"></p>
 <button class="grey" onclick="show('dashBox');activeStatus()">Back</button>
@@ -155,6 +167,7 @@ firebase.initializeApp({apiKey:"AIzaSyDt_jU5Q9ygBdIYyD371E0-UlpCmWlkNI8",authDom
 var db=firebase.firestore(),me=null,taxMonth="",taxCount=0,taxAmount=0,chatData={};
 var boxes=["homeBox","otherBox","qariHome","loginBox","signup1","signup2","signup3","dashBox","taxBox","createBox"];
 function show(id){boxes.forEach(function(b){document.getElementById(b).style.display=b==id?"block":"none"});window.scrollTo(0,0)}
+function picked(inputId,okId){var f=document.getElementById(inputId).files[0];document.getElementById(okId).innerText=f?"✅ Select ho gayi":""}
 function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function verifiedName(st){return (st=="Paid"||st=="Verified")?"Verified":"Unverified"}
 var mobiles=["JazzCash","EasyPaisa","Raast","SadaPay","NayaPay","UPaisa","Other Mobile Account"];
@@ -282,7 +295,7 @@ activeBox.innerHTML=h+"</div>";
 function openTax(){
 taxInfo.innerHTML="<div class='card'><b>Month: "+esc(taxMonth)+"</b><br>Students: "+taxCount+"<br>Income Tax: <b>Rs "+taxAmount+"</b> ("+taxCount+" x 100)</div>";
 taxPayText.innerText="Scan and pay Income Tax Rs "+taxAmount;
-taxMsg.innerText="";taxTid.value="";taxSlip.value="";
+taxMsg.innerText="";taxTid.value="";taxSlip.value="";taxSlipOk.innerText="";
 show("taxBox");
 }
 function submitTax(){
