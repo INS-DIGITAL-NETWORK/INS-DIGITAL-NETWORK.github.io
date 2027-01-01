@@ -43,7 +43,10 @@ label{display:block;text-align:left;margin:8px 3% 0;font-weight:bold;color:#f5d7
 .mine{background:#dcf8c6;border-radius:10px;padding:8px;margin:6px 0 6px 55px;box-shadow:0 1px 1px rgba(0,0,0,.2);word-break:break-word}
 .their{background:#fff;border-radius:10px;padding:8px;margin:6px 55px 6px 0;box-shadow:0 1px 1px rgba(0,0,0,.2);word-break:break-word}
 .mine img,.their img,.mine video,.their video{width:100%;border-radius:8px}.mine audio,.their audio{width:230px;max-width:100%}
-.msgDel{width:auto;margin:4px 0 0;padding:2px 8px;border-radius:12px;float:right;background:rgba(0,0,0,.06);border:0;box-shadow:none;font-size:14px;color:#d32f2f}
+.msgDel{width:auto;margin:4px 2px 0;padding:3px 8px;border-radius:12px;background:rgba(0,0,0,.06);border:0;box-shadow:none;font-size:12px;color:#d32f2f}
+.tick{float:right;font-size:13px;color:#8696a0;margin:4px 2px 0 8px;font-weight:bold}
+.tickSeen{color:#53bdeb}
+.deletedMsg{color:#8696a0;font-style:italic}
 .blurMedia{filter:blur(22px);cursor:pointer}.mediaWrap{position:relative;overflow:hidden;border-radius:8px;clear:both}
 .mediaHint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.65);color:#fff;padding:10px 16px;border-radius:25px;font-size:15px;font-weight:bold;pointer-events:none;text-align:center}
 #viewer{position:fixed;left:0;right:0;top:0;bottom:0;background:#000;z-index:99;display:none;align-items:center;justify-content:center}
@@ -152,7 +155,7 @@ label{display:block;text-align:left;margin:8px 3% 0;font-weight:bold;color:#f5d7
 <script>
 firebase.initializeApp({apiKey:"AIzaSyDt_jU5Q9ygBdIYyD371E0-UlpCmWlkNI8",authDomain:"ins-digital-network.firebaseapp.com",projectId:"ins-digital-network",storageBucket:"ins-digital-network.firebasestorage.app",messagingSenderId:"653022256355",appId:"1:653022256355:web:38ea8b5dd65014c19eb9d6"});
 var db=firebase.firestore(),ownerEmail="insdigitalnetwork@gmail.com";
-var qaris=[],students=[],openChatId="";
+var qaris=[],students=[],openChatId="",openChatData={};
 var isApply=window.location.search.indexOf("apply")>-1;
 if(isApply){applyBox.style.display="block";loginBox.style.display="none"}
 function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
@@ -314,8 +317,11 @@ function saveNotes(){db.collection("ownerNotes").doc("main").set({text:notes.val
 function lastText(c){var t=c.lastMessage||"";if(t=="image")return "📷 Photo";if(t=="video")return "🎥 Video";if(t=="audio")return "🎤 Voice message";if(t=="pdf")return "📄 PDF File";return t}
 function loadChats(){
 db.collection("helplineChats").get().then(function(cs){
-var list=[],total=0;
-cs.forEach(function(d){var c=d.data();c.id=d.id;if(!c.ownerDeleted){list.push(c);total+=Number(c.unreadOwner||0)}});
+var list=[],total=0,now=Date.now(),batch=db.batch(),any=false;
+cs.forEach(function(d){var c=d.data();c.id=d.id;
+batch.update(db.collection("helplineChats").doc(d.id),{ownerDeliveredAt:now});any=true;
+if(!c.ownerDeleted){list.push(c);total+=Number(c.unreadOwner||0)}});
+if(any)batch.commit().catch(function(){});
 setBadge("bHelp",total);
 list.sort(function(a,b){return (b.updatedAt||0)-(a.updatedAt||0)});
 chats.innerHTML=list.length?"":"<p style='padding:16px;color:#667781'>No Helpline message yet</p>";
@@ -333,6 +339,7 @@ viewerBody.appendChild(copy);viewer.style.display="flex";
 }
 function closeViewer(){viewer.style.display="none";viewerBody.innerHTML=""}
 function mediaHtml(m){
+if(m.deleted)return "<span class='deletedMsg'>🚫 This message was deleted</span>";
 var d=m["data"]||"";
 if(m.type=="image")return "<div class='mediaWrap'><img class='blurMedia' src='"+d+"' onclick='tapMedia(this)'><div class='mediaHint'>👁 Tap to view</div></div>"+esc(m.text||"");
 if(m.type=="video")return "<div class='mediaWrap'><video class='blurMedia' src='"+d+"' onclick='tapMedia(this)'></video><div class='mediaHint'>👁 Tap to view</div></div>"+esc(m.text||"");
@@ -340,16 +347,36 @@ if(m.type=="audio")return "🎤 <audio controls src='"+d+"'></audio>"+esc(m.text
 if(m.type=="pdf")return "<a href='"+d+"' download='file.pdf' style='color:#075e54;font-weight:bold'>📄 PDF File — Open / Download</a><br>"+esc(m.text||"");
 return esc(m.text||"");
 }
-function deleteOneMsg(id){if(!confirm("Delete this message?"))return;db.collection("helplineChats").doc(openChatId).collection("messages").doc(id).delete().then(function(){openChat(openChatId)})}
+function tickHtml(m){
+if(m.from!="owner")return "";
+if((openChatData.userSeenAt||0)>=m.t)return "<span class='tick tickSeen'>✓✓</span>";
+if((openChatData.userDeliveredAt||0)>=m.t)return "<span class='tick'>✓✓</span>";
+return "<span class='tick'>✓</span>";
+}
+function deleteForMe(id){
+if(!confirm("Delete for me?"))return;
+db.collection("helplineChats").doc(openChatId).collection("messages").doc(id).update({deletedForOwner:true}).then(function(){openChat(openChatId)});
+}
+function deleteForEveryone(id){
+if(!confirm("Delete for everyone?"))return;
+var upd={deleted:true,text:"",type:"text"};upd["data"]="";
+db.collection("helplineChats").doc(openChatId).collection("messages").doc(id).update(upd).then(function(){openChat(openChatId)});
+}
 function openChat(id){
 openChatId=id;showPage("chatBox");chatMsgsO.innerHTML="Please wait...";
 db.collection("helplineChats").doc(id).get().then(function(doc){
-var c=doc.exists?doc.data():{};
-chatTitle.innerText=(c.identity||c.qariId||c.mobile||c.name||"Helpline Chat")+(c.blocked?" 🚫 Blocked":"");
-return db.collection("helplineChats").doc(id).update({unreadOwner:0}).catch(function(){});
+openChatData=doc.exists?doc.data():{};
+chatTitle.innerText=(openChatData.identity||openChatData.qariId||openChatData.mobile||openChatData.name||"Helpline Chat")+(openChatData.blocked?" 🚫 Blocked":"");
+var now=Date.now();
+return db.collection("helplineChats").doc(id).update({unreadOwner:0,ownerDeliveredAt:now,ownerSeenAt:now}).catch(function(){});
 }).then(function(){return db.collection("helplineChats").doc(id).collection("messages").orderBy("t").get()})
 .then(function(ms){
-var h="";ms.forEach(function(d){var m=d.data();h+="<div class='"+(m.from=="owner"?"mine":"their")+"'>"+mediaHtml(m)+"<br><button class='msgDel' onclick=\"deleteOneMsg('"+d.id+"')\">🗑 Delete</button><div style='clear:both'></div></div>"});
+var h="";ms.forEach(function(d){var m=d.data();
+if(m.deletedForOwner)return;
+h+="<div class='"+(m.from=="owner"?"mine":"their")+"'>"+mediaHtml(m)+tickHtml(m);
+h+="<div style='clear:both'></div><button class='msgDel' onclick=\"deleteForMe('"+d.id+"')\">🗑 Delete for me</button>";
+if(m.from=="owner"&&!m.deleted)h+="<button class='msgDel' onclick=\"deleteForEveryone('"+d.id+"')\">🌐 Delete for everyone</button>";
+h+="</div>"});
 chatMsgsO.innerHTML=h||"No message yet";chatMsgsO.scrollTop=chatMsgsO.scrollHeight;loadChats();
 }).catch(function(e){chatMsgsO.innerHTML="Error: "+esc(e.message)});
 }
